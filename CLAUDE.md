@@ -1,6 +1,6 @@
 # persiapan-ub
 
-Baca dulu (urut): `../../INDEX.md` → `../../workflow.md` → `../../projects/persiapan-ub/STATE.md` → `../../projects/persiapan-ub/NEXT.md`.
+Catatan lintas proyek ada di vault. Di laptop: `../../INDEX.md`, `../../workflow.md`, `../../projects/persiapan-ub/STATE.md`, `../../projects/persiapan-ub/NEXT.md`. Di luar laptop (path `../../` tidak ada): tambahkan repo private `zer0braincell-001/vault` ke sesi dan baca file yang sama di sana. Memori kerja utama proyek ini tetap file CLAUDE.md ini; vault hanya ringkasan. Kalau sesi mengubah status atau keputusan besar proyek, di akhir sesi perbarui juga `projects/persiapan-ub/STATE.md` + `NEXT.md` di repo vault (git pull --rebase dulu, push sesudah, tanpa force; keputusan + alasan + status + bola di siapa; tanpa riwayat, tanpa data pribadi).
 
 Project: dashboard "Persiapan UB" — hub web belajar FK, nampung banyak quiz recall per blok (sekarang Blok 1.1, 1.2, dan 1.3).
 Single `index.html` (shell home + daftar quiz + engine quiz), data bank soal per-quiz di `data/<id>.js`.
