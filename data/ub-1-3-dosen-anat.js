@@ -1,7 +1,12 @@
-/* Bank soal Blok 1.3 — MATERI DOSEN: Anatomi Tractus Digestivus (Siti Munawaroh, Dept. Anatomi FK UNS), PDF 47 halaman.
-   Disusun sendiri dari teks + render halaman bergambar. Bukan naskah asli; kunci dari analisis PDF.
+/* Bank soal Blok 1.3 — MATERI DOSEN: Anatomi Tractus Digestivus (Siti Munawaroh, Dept. Anatomi FK UNS).
+   n 1–97: disusun dari versi PDF 47 halaman. n 98–112: ditambahkan dari versi PPTX 47 slide (isi sama) + butir UB asli.
+   Bukan naskah asli; kunci dari analisis berkas. Butir UB asli ditandai [UB asli · UB 1.3 #n] (#2, #5, #46, #71, #92).
    Bank aslab ub-1-3-responsi-anat (n 95–121) juga memakai "PDF dosen"; tidak ada catatan md5 berkas lama, jadi tidak bisa dipastikan sama.
-   Skema engine: { n, modul, q, opsi[], kunciIndex, kunci, rationale } + { grup, bahas, diskriminator }.
+   Ditandai **Catatan:** UB #46 kunci kating "sulcus terminalis" dikoreksi (oropharynx sampai tepi atas epiglottis);
+   UB #92 batang kating "bronchus dexter" dikoreksi jadi sinister; UB #71 batang rancu dirapikan.
+   Field level (easy/medium/hard) ditambahkan ke semua soal; n/q/opsi/kunci soal lama tidak diubah, kecuali satu teks
+   pengecoh #87 ("Skuamosa berlapis" → "Skuamosa berlapis tanpa keratin") karena prefiks opsi lain; kunci & posisinya tetap.
+   Skema engine: { n, modul, q, opsi[], kunciIndex, kunci, rationale } + { grup, bahas, diskriminator, level }.
    Markup **tebal** saja (bukan HTML). Nomor n jangan diubah: progres localStorage dikunci per n. */
 window.QUIZ_BANK = window.QUIZ_BANK || {};
 window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
@@ -21,7 +26,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Peta segmen: pharynx ±12–15 cm, oesophagus ±25 cm, duodenum ±25 cm, rectum ±12–15 cm, canalis analis ±3–4 cm.  —  **Diskriminator:** oesophagus dan duodenum sama-sama ±25 cm.",
   "grup": "Kerangka Umum",
   "bahas": "Peta segmen: pharynx ±12–15 cm, oesophagus ±25 cm, duodenum ±25 cm, rectum ±12–15 cm, canalis analis ±3–4 cm.",
-  "diskriminator": "oesophagus dan duodenum sama-sama ±25 cm."
+  "diskriminator": "oesophagus dan duodenum sama-sama ±25 cm.",
+  "level": "easy"
  },
  {
   "n": 2,
@@ -39,7 +45,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Peta segmen: intestinum tenue total ±6–7 m; intestinum crassum total ±1,5 m.  —  **Diskriminator:** usus halus panjang tapi sempit; usus besar pendek tapi lebar.",
   "grup": "Kerangka Umum",
   "bahas": "Peta segmen: intestinum tenue total ±6–7 m; intestinum crassum total ±1,5 m.",
-  "diskriminator": "usus halus panjang tapi sempit; usus besar pendek tapi lebar."
+  "diskriminator": "usus halus panjang tapi sempit; usus besar pendek tapi lebar.",
+  "level": "easy"
  },
  {
   "n": 3,
@@ -57,7 +64,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: batas foregut–midgut ada di duodenum pars descendens (papilla duodeni major); batas midgut–hindgut di 2/3 proksimal–1/3 distal colon transversum.  —  **Diskriminator:** muara empedu = turunan foregut (hepar) → papilla major = batasnya.",
   "grup": "Kerangka Umum",
   "bahas": "Kuliah: batas foregut–midgut ada di duodenum pars descendens (papilla duodeni major); batas midgut–hindgut di 2/3 proksimal–1/3 distal colon transversum.",
-  "diskriminator": "muara empedu = turunan foregut (hepar) → papilla major = batasnya."
+  "diskriminator": "muara empedu = turunan foregut (hepar) → papilla major = batasnya.",
+  "level": "medium"
  },
  {
   "n": 4,
@@ -75,7 +83,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: batas midgut–hindgut di 2/3 proksimal–1/3 distal colon transversum.  —  **Diskriminator:** batasnya di TENGAH-kiri colon transversum, bukan di flexura.",
   "grup": "Kerangka Umum",
   "bahas": "Kuliah: batas midgut–hindgut di 2/3 proksimal–1/3 distal colon transversum.",
-  "diskriminator": "batasnya di TENGAH-kiri colon transversum, bukan di flexura."
+  "diskriminator": "batasnya di TENGAH-kiri colon transversum, bukan di flexura.",
+  "level": "medium"
  },
  {
   "n": 5,
@@ -93,7 +102,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel foregut–midgut–hindgut: truncus coeliacus (T12), a. mesenterica superior (L1), a. mesenterica inferior (L3).  —  **Diskriminator:** urutan turun: T12 → L1 → L3 = fore → mid → hind.",
   "grup": "Kerangka Umum",
   "bahas": "Tabel foregut–midgut–hindgut: truncus coeliacus (T12), a. mesenterica superior (L1), a. mesenterica inferior (L3).",
-  "diskriminator": "urutan turun: T12 → L1 → L3 = fore → mid → hind."
+  "diskriminator": "urutan turun: T12 → L1 → L3 = fore → mid → hind.",
+  "level": "easy"
  },
  {
   "n": 6,
@@ -111,7 +121,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "A. mesenterica inferior setinggi L3 memperdarahi hindgut.  —  **Diskriminator:** hindgut = cabang paling bawah.",
   "grup": "Kerangka Umum",
   "bahas": "A. mesenterica inferior setinggi L3 memperdarahi hindgut.",
-  "diskriminator": "hindgut = cabang paling bawah."
+  "diskriminator": "hindgut = cabang paling bawah.",
+  "level": "medium"
  },
  {
   "n": 7,
@@ -129,7 +140,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: parasimpatis foregut dan midgut = n. vagus; hindgut = nn. splanchnici pelvici (S2–S4).  —  **Diskriminator:** vagus berhenti di batas midgut–hindgut; sisanya sakral.",
   "grup": "Kerangka Umum",
   "bahas": "Tabel: parasimpatis foregut dan midgut = n. vagus; hindgut = nn. splanchnici pelvici (S2–S4).",
-  "diskriminator": "vagus berhenti di batas midgut–hindgut; sisanya sakral."
+  "diskriminator": "vagus berhenti di batas midgut–hindgut; sisanya sakral.",
+  "level": "easy"
  },
  {
   "n": 8,
@@ -147,7 +159,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: nyeri alih foregut → epigastrium, midgut → regio umbilicalis, hindgut → hypogastrium (suprapubik).  —  **Diskriminator:** fore-mid-hind = atas-tengah-bawah garis tengah perut.",
   "grup": "Kerangka Umum",
   "bahas": "Tabel: nyeri alih foregut → epigastrium, midgut → regio umbilicalis, hindgut → hypogastrium (suprapubik).",
-  "diskriminator": "fore-mid-hind = atas-tengah-bawah garis tengah perut."
+  "diskriminator": "fore-mid-hind = atas-tengah-bawah garis tengah perut.",
+  "level": "easy"
  },
  {
   "n": 9,
@@ -165,7 +178,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel turunan foregut: pharynx, oesophagus, gaster, duodenum proksimal papilla; hepar, pancreas, vesica biliaris.  —  **Diskriminator:** kelenjar aksesori bermuara di duodenum proksimal → foregut.",
   "grup": "Kerangka Umum",
   "bahas": "Tabel turunan foregut: pharynx, oesophagus, gaster, duodenum proksimal papilla; hepar, pancreas, vesica biliaris.",
-  "diskriminator": "kelenjar aksesori bermuara di duodenum proksimal → foregut."
+  "diskriminator": "kelenjar aksesori bermuara di duodenum proksimal → foregut.",
+  "level": "medium"
  },
  {
   "n": 10,
@@ -183,7 +197,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel midgut: duodenum distal papilla, jejunum, ileum, caecum, appendix, colon ascendens, 2/3 proksimal colon transversum.  —  **Diskriminator:** caecum–appendix–ascendens = midgut → nyeri awal appendicitis periumbilikal.",
   "grup": "Kerangka Umum",
   "bahas": "Tabel midgut: duodenum distal papilla, jejunum, ileum, caecum, appendix, colon ascendens, 2/3 proksimal colon transversum.",
-  "diskriminator": "caecum–appendix–ascendens = midgut → nyeri awal appendicitis periumbilikal."
+  "diskriminator": "caecum–appendix–ascendens = midgut → nyeri awal appendicitis periumbilikal.",
+  "level": "easy"
  },
  {
   "n": 11,
@@ -201,7 +216,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: tela submucosa berisi plexus submucosus (Meissner); tunica muscularis (circulare dalam, longitudinale luar) dengan plexus myentericus (Auerbach) di antaranya.  —  **Diskriminator:** **M**eissner = sub**m**ucosa; **A**uerbach = di **a**ntara otot.",
   "grup": "Kerangka Umum",
   "bahas": "Kuliah: tela submucosa berisi plexus submucosus (Meissner); tunica muscularis (circulare dalam, longitudinale luar) dengan plexus myentericus (Auerbach) di antaranya.",
-  "diskriminator": "**M**eissner = sub**m**ucosa; **A**uerbach = di **a**ntara otot."
+  "diskriminator": "**M**eissner = sub**m**ucosa; **A**uerbach = di **a**ntara otot.",
+  "level": "medium"
  },
  {
   "n": 12,
@@ -219,7 +235,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: serosa bila dilapisi peritoneum; adventitia bila tidak (mis. oesophagus thoracalis).  —  **Diskriminator:** serosa = ada mesotel peritoneum; adventitia = jaringan ikat menyatu dengan sekitar.",
   "grup": "Kerangka Umum",
   "bahas": "Kuliah: serosa bila dilapisi peritoneum; adventitia bila tidak (mis. oesophagus thoracalis).",
-  "diskriminator": "serosa = ada mesotel peritoneum; adventitia = jaringan ikat menyatu dengan sekitar."
+  "diskriminator": "serosa = ada mesotel peritoneum; adventitia = jaringan ikat menyatu dengan sekitar.",
+  "level": "easy"
  },
  {
   "n": 13,
@@ -237,7 +254,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis kuliah: Hirschsprung = sel ganglion plexus myentericus tidak terbentuk di colon distal → segmen aganglionik tidak berperistaltik.  —  **Diskriminator:** peristaltik butuh plexus myentericus; tanpa ganglion = segmen kaku menyempit.",
   "grup": "Kerangka Umum",
   "bahas": "Korelasi klinis kuliah: Hirschsprung = sel ganglion plexus myentericus tidak terbentuk di colon distal → segmen aganglionik tidak berperistaltik.",
-  "diskriminator": "peristaltik butuh plexus myentericus; tanpa ganglion = segmen kaku menyempit."
+  "diskriminator": "peristaltik butuh plexus myentericus; tanpa ganglion = segmen kaku menyempit.",
+  "level": "hard"
  },
  {
   "n": 14,
@@ -255,7 +273,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: intraperitoneal = gaster, duodenum pars superior ±2 cm awal, jejunum-ileum, caecum dan appendix, colon transversum, colon sigmoideum, 1/3 atas rectum (sebagian). Retroperitoneal sekunder = duodenum lainnya, colon ascendens, descendens, 2/3 bawah rectum.  —  **Diskriminator:** bermesenterium/mesokolon (transversum, sigmoideum) = intraperitoneal; ascendens & descendens menempel dinding = retroperitoneal.",
   "grup": "Kerangka Umum",
   "bahas": "Kuliah: intraperitoneal = gaster, duodenum pars superior ±2 cm awal, jejunum-ileum, caecum dan appendix, colon transversum, colon sigmoideum, 1/3 atas rectum (sebagian). Retroperitoneal sekunder = duodenum lainnya, colon ascendens, descendens, 2/3 bawah rectum.",
-  "diskriminator": "bermesenterium/mesokolon (transversum, sigmoideum) = intraperitoneal; ascendens & descendens menempel dinding = retroperitoneal."
+  "diskriminator": "bermesenterium/mesokolon (transversum, sigmoideum) = intraperitoneal; ascendens & descendens menempel dinding = retroperitoneal.",
+  "level": "easy"
  },
  {
   "n": 15,
@@ -273,7 +292,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: retroperitoneal sekunder = awalnya bermesenterium, lalu melekat ke dinding posterior.  —  **Diskriminator:** 'sekunder' = menjadi retroperitoneal belakangan, setelah mesenteriumnya berfusi.",
   "grup": "Kerangka Umum",
   "bahas": "Kuliah: retroperitoneal sekunder = awalnya bermesenterium, lalu melekat ke dinding posterior.",
-  "diskriminator": "'sekunder' = menjadi retroperitoneal belakangan, setelah mesenteriumnya berfusi."
+  "diskriminator": "'sekunder' = menjadi retroperitoneal belakangan, setelah mesenteriumnya berfusi.",
+  "level": "medium"
  },
  {
   "n": 16,
@@ -291,7 +311,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah 'mengapa penting': organ bermesenterium dapat terpuntir (volvulus), misalnya colon sigmoideum pada lansia.  —  **Diskriminator:** bisa berputar hanya bila punya tangkai (mesenterium).",
   "grup": "Kerangka Umum",
   "bahas": "Kuliah 'mengapa penting': organ bermesenterium dapat terpuntir (volvulus), misalnya colon sigmoideum pada lansia.",
-  "diskriminator": "bisa berputar hanya bila punya tangkai (mesenterium)."
+  "diskriminator": "bisa berputar hanya bila punya tangkai (mesenterium).",
+  "level": "hard"
  },
  {
   "n": 17,
@@ -309,7 +330,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: perforasi organ retroperitoneal (mis. duodenum pars descendens akibat trauma) sering tidak memberi tanda peritonitis awal.  —  **Diskriminator:** isi bocor ke retroperitoneum, bukan ke cavum peritonei.",
   "grup": "Kerangka Umum",
   "bahas": "Kuliah: perforasi organ retroperitoneal (mis. duodenum pars descendens akibat trauma) sering tidak memberi tanda peritonitis awal.",
-  "diskriminator": "isi bocor ke retroperitoneum, bukan ke cavum peritonei."
+  "diskriminator": "isi bocor ke retroperitoneum, bukan ke cavum peritonei.",
+  "level": "hard"
  },
  {
   "n": 18,
@@ -327,7 +349,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: ductus parotideus bermuara di vestibulum, setinggi molar II atas.  —  **Diskriminator:** parotis → vestibulum (celah pipi–gigi); submandibularis & sublingualis → dasar mulut.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: ductus parotideus bermuara di vestibulum, setinggi molar II atas.",
-  "diskriminator": "parotis → vestibulum (celah pipi–gigi); submandibularis & sublingualis → dasar mulut."
+  "diskriminator": "parotis → vestibulum (celah pipi–gigi); submandibularis & sublingualis → dasar mulut.",
+  "level": "easy"
  },
  {
   "n": 19,
@@ -345,7 +368,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: batas posterior cavum oris = isthmus faucium (arcus palatoglossus) menuju oropharynx.  —  **Diskriminator:** choanae = pintu hidung, aditus laryngis = pintu larynx.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: batas posterior cavum oris = isthmus faucium (arcus palatoglossus) menuju oropharynx.",
-  "diskriminator": "choanae = pintu hidung, aditus laryngis = pintu larynx."
+  "diskriminator": "choanae = pintu hidung, aditus laryngis = pintu larynx.",
+  "level": "medium"
  },
  {
   "n": 20,
@@ -363,7 +387,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: m. buccinator (n. facialis) menjaga makanan tetap di antara gigi; pada parese n. VII makanan terkumpul di vestibulum sisi lesi.  —  **Diskriminator:** buccinator = otot pipi, saraf VII (bukan V meski di area kunyah).",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: m. buccinator (n. facialis) menjaga makanan tetap di antara gigi; pada parese n. VII makanan terkumpul di vestibulum sisi lesi.",
-  "diskriminator": "buccinator = otot pipi, saraf VII (bukan V meski di area kunyah)."
+  "diskriminator": "buccinator = otot pipi, saraf VII (bukan V meski di area kunyah).",
+  "level": "hard"
  },
  {
   "n": 21,
@@ -381,7 +406,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: palatum durum: 2/3 anterior processus palatinus maxillae, 1/3 posterior lamina horizontalis ossis palatini.  —  **Diskriminator:** maxilla di depan (lebih besar), os palatinum di belakang.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: palatum durum: 2/3 anterior processus palatinus maxillae, 1/3 posterior lamina horizontalis ossis palatini.",
-  "diskriminator": "maxilla di depan (lebih besar), os palatinum di belakang."
+  "diskriminator": "maxilla di depan (lebih besar), os palatinum di belakang.",
+  "level": "medium"
  },
  {
   "n": 22,
@@ -399,7 +425,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: tensor veli palatini → n. mandibularis (V3); levator veli palatini, uvulae, palatoglossus, palatopharyngeus → plexus pharyngeus (X).  —  **Diskriminator:** satu-satunya otot palatum bukan dari X = **tensor** (V3), sama seperti tensor tympani.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Tabel: tensor veli palatini → n. mandibularis (V3); levator veli palatini, uvulae, palatoglossus, palatopharyngeus → plexus pharyngeus (X).",
-  "diskriminator": "satu-satunya otot palatum bukan dari X = **tensor** (V3), sama seperti tensor tympani."
+  "diskriminator": "satu-satunya otot palatum bukan dari X = **tensor** (V3), sama seperti tensor tympani.",
+  "level": "easy"
  },
  {
   "n": 23,
@@ -417,7 +444,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: tensor veli palatini menegangkan palatum, membuka tuba auditiva; levator mengangkat palatum; uvulae memendekkan uvula; palatoglossus menutup isthmus faucium; palatopharyngeus mengangkat pharynx-larynx.  —  **Diskriminator:** nama otot = kerjanya (tensor = tegang, levator = angkat).",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Tabel: tensor veli palatini menegangkan palatum, membuka tuba auditiva; levator mengangkat palatum; uvulae memendekkan uvula; palatoglossus menutup isthmus faucium; palatopharyngeus mengangkat pharynx-larynx.",
-  "diskriminator": "nama otot = kerjanya (tensor = tegang, levator = angkat)."
+  "diskriminator": "nama otot = kerjanya (tensor = tegang, levator = angkat).",
+  "level": "medium"
  },
  {
   "n": 24,
@@ -435,7 +463,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis kuliah: lesi n. vagus satu sisi → uvula tertarik ke sisi sehat saat mengucap 'aaa'.  —  **Diskriminator:** otot palatum yang masih bekerja (sisi sehat) menarik uvula ke arahnya — kebalikan lidah.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Korelasi klinis kuliah: lesi n. vagus satu sisi → uvula tertarik ke sisi sehat saat mengucap 'aaa'.",
-  "diskriminator": "otot palatum yang masih bekerja (sisi sehat) menarik uvula ke arahnya — kebalikan lidah."
+  "diskriminator": "otot palatum yang masih bekerja (sisi sehat) menarik uvula ke arahnya — kebalikan lidah.",
+  "level": "hard"
  },
  {
   "n": 25,
@@ -453,7 +482,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: sulcus terminalis membagi pars presulcalis (2/3 anterior) dan pars postsulcalis (1/3 posterior).  —  **Diskriminator:** 2/3 depan di mulut, 1/3 belakang menghadap oropharynx.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: sulcus terminalis membagi pars presulcalis (2/3 anterior) dan pars postsulcalis (1/3 posterior).",
-  "diskriminator": "2/3 depan di mulut, 1/3 belakang menghadap oropharynx."
+  "diskriminator": "2/3 depan di mulut, 1/3 belakang menghadap oropharynx.",
+  "level": "easy"
  },
  {
   "n": 26,
@@ -471,7 +501,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: foramen caecum di apex sulcus terminalis, asal turunnya glandula thyroidea.  —  **Diskriminator:** jejak embrio ductus thyroglossus.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: foramen caecum di apex sulcus terminalis, asal turunnya glandula thyroidea.",
-  "diskriminator": "jejak embrio ductus thyroglossus."
+  "diskriminator": "jejak embrio ductus thyroglossus.",
+  "level": "medium"
  },
  {
   "n": 27,
@@ -489,7 +520,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: papillae filiformes (terbanyak, tanpa kuncup kecap), fungiformes, vallatae (8–12, depan sulcus terminalis), foliatae.  —  **Diskriminator:** filiform = benang, fungsi mekanis; kecap ada di fungiform, vallata, foliata.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: papillae filiformes (terbanyak, tanpa kuncup kecap), fungiformes, vallatae (8–12, depan sulcus terminalis), foliatae.",
-  "diskriminator": "filiform = benang, fungsi mekanis; kecap ada di fungiform, vallata, foliata."
+  "diskriminator": "filiform = benang, fungsi mekanis; kecap ada di fungiform, vallata, foliata.",
+  "level": "easy"
  },
  {
   "n": 28,
@@ -507,7 +539,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: vallatae (8–12, depan sulcus terminalis). Foliatae di tepi lateral; tonsilla lingualis di 1/3 posterior.  —  **Diskriminator:** vallatae = papilla terbesar, garis V di depan sulcus.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: vallatae (8–12, depan sulcus terminalis). Foliatae di tepi lateral; tonsilla lingualis di 1/3 posterior.",
-  "diskriminator": "vallatae = papilla terbesar, garis V di depan sulcus."
+  "diskriminator": "vallatae = papilla terbesar, garis V di depan sulcus.",
+  "level": "medium"
  },
  {
   "n": 29,
@@ -525,7 +558,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: genioglossus menjulurkan (protrusi); hyoglossus depresi; styloglossus menarik ke atas–belakang; palatoglossus mengangkat pangkal lidah.  —  **Diskriminator:** genio- (dagu) di depan → menarik lidah maju.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Tabel: genioglossus menjulurkan (protrusi); hyoglossus depresi; styloglossus menarik ke atas–belakang; palatoglossus mengangkat pangkal lidah.",
-  "diskriminator": "genio- (dagu) di depan → menarik lidah maju."
+  "diskriminator": "genio- (dagu) di depan → menarik lidah maju.",
+  "level": "easy"
  },
  {
   "n": 30,
@@ -543,7 +577,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: inervasi motorik semua oleh n. hypoglossus (XII), kecuali m. palatoglossus (n. X).  —  **Diskriminator:** palatoglossus secara fungsi otot palatum → ikut plexus pharyngeus (X).",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: inervasi motorik semua oleh n. hypoglossus (XII), kecuali m. palatoglossus (n. X).",
-  "diskriminator": "palatoglossus secara fungsi otot palatum → ikut plexus pharyngeus (X)."
+  "diskriminator": "palatoglossus secara fungsi otot palatum → ikut plexus pharyngeus (X).",
+  "level": "medium"
  },
  {
   "n": 31,
@@ -561,7 +596,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: lesi n. XII perifer → lidah menyimpang ke sisi lesi saat dijulurkan (genioglossus sisi sehat mendorong tanpa lawan).  —  **Diskriminator:** lidah 'menjilat lesi'; uvula menjauhi lesi.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Korelasi klinis: lesi n. XII perifer → lidah menyimpang ke sisi lesi saat dijulurkan (genioglossus sisi sehat mendorong tanpa lawan).",
-  "diskriminator": "lidah 'menjilat lesi'; uvula menjauhi lesi."
+  "diskriminator": "lidah 'menjilat lesi'; uvula menjauhi lesi.",
+  "level": "hard"
  },
  {
   "n": 32,
@@ -579,7 +615,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Soal uji diri kuliah. Lesi n. XII perifer → lidah menyimpang ke sisi lesi; menyimpang ke kiri = n. XII kiri.  —  **Diskriminator:** deviasi lidah = sisi lesi.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Soal uji diri kuliah. Lesi n. XII perifer → lidah menyimpang ke sisi lesi; menyimpang ke kiri = n. XII kiri.",
-  "diskriminator": "deviasi lidah = sisi lesi."
+  "diskriminator": "deviasi lidah = sisi lesi.",
+  "level": "hard"
  },
  {
   "n": 33,
@@ -597,7 +634,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel inervasi lingua: 2/3 anterior: sensibilitas umum n. lingualis (V3), pengecapan chorda tympani (VII) via n. lingualis, motorik n. XII.  —  **Diskriminator:** raba = V3; kecap 2/3 depan = VII; motor = XII.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Tabel inervasi lingua: 2/3 anterior: sensibilitas umum n. lingualis (V3), pengecapan chorda tympani (VII) via n. lingualis, motorik n. XII.",
-  "diskriminator": "raba = V3; kecap 2/3 depan = VII; motor = XII."
+  "diskriminator": "raba = V3; kecap 2/3 depan = VII; motor = XII.",
+  "level": "easy"
  },
  {
   "n": 34,
@@ -615,7 +653,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: pengecapan 2/3 anterior = chorda tympani (VII) melalui n. lingualis.  —  **Diskriminator:** chorda tympani menumpang pada n. lingualis.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Tabel: pengecapan 2/3 anterior = chorda tympani (VII) melalui n. lingualis.",
-  "diskriminator": "chorda tympani menumpang pada n. lingualis."
+  "diskriminator": "chorda tympani menumpang pada n. lingualis.",
+  "level": "medium"
  },
  {
   "n": 35,
@@ -633,7 +672,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: 1/3 posterior → sensibilitas umum dan pengecapan n. glossopharyngeus (IX); pangkal dekat epiglottis → n. laryngeus internus (X).  —  **Diskriminator:** 1/3 belakang: satu saraf (IX) untuk raba dan kecap.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Tabel: 1/3 posterior → sensibilitas umum dan pengecapan n. glossopharyngeus (IX); pangkal dekat epiglottis → n. laryngeus internus (X).",
-  "diskriminator": "1/3 belakang: satu saraf (IX) untuk raba dan kecap."
+  "diskriminator": "1/3 belakang: satu saraf (IX) untuk raba dan kecap.",
+  "level": "medium"
  },
  {
   "n": 36,
@@ -651,7 +691,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: pencabutan molar III bawah atau blok n. alveolaris inferior dapat mencederai n. lingualis → mati rasa dan gangguan kecap 2/3 anterior.  —  **Diskriminator:** n. lingualis membawa raba (V3) dan serabut kecap chorda tympani → keduanya hilang.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Korelasi klinis: pencabutan molar III bawah atau blok n. alveolaris inferior dapat mencederai n. lingualis → mati rasa dan gangguan kecap 2/3 anterior.",
-  "diskriminator": "n. lingualis membawa raba (V3) dan serabut kecap chorda tympani → keduanya hilang."
+  "diskriminator": "n. lingualis membawa raba (V3) dan serabut kecap chorda tympani → keduanya hilang.",
+  "level": "hard"
  },
  {
   "n": 37,
@@ -669,7 +710,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: dentes decidui 20, rumus per kuadran I2 C1 M2; dentes permanentes 32, I2 C1 P2 M3.  —  **Diskriminator:** gigi susu tidak punya premolar.",
   "grup": "Cavum Oris & Lingua",
   "bahas": "Kuliah: dentes decidui 20, rumus per kuadran I2 C1 M2; dentes permanentes 32, I2 C1 P2 M3.",
-  "diskriminator": "gigi susu tidak punya premolar."
+  "diskriminator": "gigi susu tidak punya premolar.",
+  "level": "easy"
  },
  {
   "n": 38,
@@ -687,7 +729,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel batas pharynx: cranial corpus ossis sphenoidalis & pars basilaris ossis occipitalis; caudal C6 (tepi bawah cartilago cricoidea), lanjut ke oesophagus.  —  **Diskriminator:** C6 = awal oesophagus = penyempitan pertama.",
   "grup": "Pharynx & Menelan",
   "bahas": "Tabel batas pharynx: cranial corpus ossis sphenoidalis & pars basilaris ossis occipitalis; caudal C6 (tepi bawah cartilago cricoidea), lanjut ke oesophagus.",
-  "diskriminator": "C6 = awal oesophagus = penyempitan pertama."
+  "diskriminator": "C6 = awal oesophagus = penyempitan pertama.",
+  "level": "easy"
  },
  {
   "n": 39,
@@ -705,7 +748,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: recessus pharyngeus (fossa Rosenmüller) di nasopharynx = lokasi tersering karsinoma nasopharynx.  —  **Diskriminator:** nasopharynx → Rosenmüller; laryngopharynx → piriformis.",
   "grup": "Pharynx & Menelan",
   "bahas": "Kuliah: recessus pharyngeus (fossa Rosenmüller) di nasopharynx = lokasi tersering karsinoma nasopharynx.",
-  "diskriminator": "nasopharynx → Rosenmüller; laryngopharynx → piriformis."
+  "diskriminator": "nasopharynx → Rosenmüller; laryngopharynx → piriformis.",
+  "level": "medium"
  },
  {
   "n": 40,
@@ -723,7 +767,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: recessus piriformis (laryngopharynx), n. laryngeus internus di bawah mukosanya; tempat duri ikan tersangkut.  —  **Diskriminator:** piriformis berdampingan dengan larynx → saraf sensorik larynx tepat di bawah mukosa.",
   "grup": "Pharynx & Menelan",
   "bahas": "Kuliah: recessus piriformis (laryngopharynx), n. laryngeus internus di bawah mukosanya; tempat duri ikan tersangkut.",
-  "diskriminator": "piriformis berdampingan dengan larynx → saraf sensorik larynx tepat di bawah mukosa."
+  "diskriminator": "piriformis berdampingan dengan larynx → saraf sensorik larynx tepat di bawah mukosa.",
+  "level": "medium"
  },
  {
   "n": 41,
@@ -741,7 +786,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: vallecula = tempat ujung laringoskop saat intubasi.  —  **Diskriminator:** vallecula = lekukan di depan epiglottis → bilah laringoskop menekannya untuk mengangkat epiglottis.",
   "grup": "Pharynx & Menelan",
   "bahas": "Kuliah: vallecula = tempat ujung laringoskop saat intubasi.",
-  "diskriminator": "vallecula = lekukan di depan epiglottis → bilah laringoskop menekannya untuk mengangkat epiglottis."
+  "diskriminator": "vallecula = lekukan di depan epiglottis → bilah laringoskop menekannya untuk mengangkat epiglottis.",
+  "level": "medium"
  },
  {
   "n": 42,
@@ -759,7 +805,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: tonsilla palatina di antara arcus palatoglossus dan palatopharyngeus (fossa tonsillaris, oropharynx).  —  **Diskriminator:** dua lengkung (pilar) depan dan belakang mengapit tonsil.",
   "grup": "Pharynx & Menelan",
   "bahas": "Kuliah: tonsilla palatina di antara arcus palatoglossus dan palatopharyngeus (fossa tonsillaris, oropharynx).",
-  "diskriminator": "dua lengkung (pilar) depan dan belakang mengapit tonsil."
+  "diskriminator": "dua lengkung (pilar) depan dan belakang mengapit tonsil.",
+  "level": "medium"
  },
  {
   "n": 43,
@@ -777,7 +824,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: 1 tonsilla pharyngea (adenoid, dinding posterior nasopharynx), 2 tubaria (sekitar ostium tuba), 3 palatina (fossa tonsillaris), 4 lingualis (1/3 posterior lidah).  —  **Diskriminator:** ikuti tingkat: nasopharynx (pharyngea, tubaria) → oropharynx (palatina) → pangkal lidah.",
   "grup": "Pharynx & Menelan",
   "bahas": "Kuliah: 1 tonsilla pharyngea (adenoid, dinding posterior nasopharynx), 2 tubaria (sekitar ostium tuba), 3 palatina (fossa tonsillaris), 4 lingualis (1/3 posterior lidah).",
-  "diskriminator": "ikuti tingkat: nasopharynx (pharyngea, tubaria) → oropharynx (palatina) → pangkal lidah."
+  "diskriminator": "ikuti tingkat: nasopharynx (pharyngea, tubaria) → oropharynx (palatina) → pangkal lidah.",
+  "level": "easy"
  },
  {
   "n": 44,
@@ -795,7 +843,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: hipertrofi adenoid → napas lewat mulut, mendengkur, otitis media efusi karena tuba auditiva tersumbat.  —  **Diskriminator:** adenoid di dinding nasopharynx dekat ostium tuba.",
   "grup": "Pharynx & Menelan",
   "bahas": "Korelasi klinis: hipertrofi adenoid → napas lewat mulut, mendengkur, otitis media efusi karena tuba auditiva tersumbat.",
-  "diskriminator": "adenoid di dinding nasopharynx dekat ostium tuba."
+  "diskriminator": "adenoid di dinding nasopharynx dekat ostium tuba.",
+  "level": "hard"
  },
  {
   "n": 45,
@@ -813,7 +862,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: inervasi otot pharynx = plexus pharyngeus (X), kecuali m. stylopharyngeus (IX).  —  **Diskriminator:** satu-satunya otot yang dipersarafi IX = stylopharyngeus.",
   "grup": "Pharynx & Menelan",
   "bahas": "Kuliah: inervasi otot pharynx = plexus pharyngeus (X), kecuali m. stylopharyngeus (IX).",
-  "diskriminator": "satu-satunya otot yang dipersarafi IX = stylopharyngeus."
+  "diskriminator": "satu-satunya otot yang dipersarafi IX = stylopharyngeus.",
+  "level": "medium"
  },
  {
   "n": 46,
@@ -831,7 +881,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: oral (volunter, lidah mendorong bolus), pharyngeal (refleks: palatum menutup nasopharynx, larynx naik, epiglottis menutup aditus), oesophageal (peristaltik).  —  **Diskriminator:** pharyngeal = refleks menutup dua jalan napas (hidung & larynx).",
   "grup": "Pharynx & Menelan",
   "bahas": "Kuliah: oral (volunter, lidah mendorong bolus), pharyngeal (refleks: palatum menutup nasopharynx, larynx naik, epiglottis menutup aditus), oesophageal (peristaltik).",
-  "diskriminator": "pharyngeal = refleks menutup dua jalan napas (hidung & larynx)."
+  "diskriminator": "pharyngeal = refleks menutup dua jalan napas (hidung & larynx).",
+  "level": "medium"
  },
  {
   "n": 47,
@@ -849,7 +900,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: divertikel Zenker melalui titik lemah Killian, di antara pars thyropharyngea dan pars cricopharyngea m. constrictor inferior, biasanya lansia.  —  **Diskriminator:** Killian = di constrictor INFERIOR, dua pars-nya.",
   "grup": "Pharynx & Menelan",
   "bahas": "Korelasi klinis: divertikel Zenker melalui titik lemah Killian, di antara pars thyropharyngea dan pars cricopharyngea m. constrictor inferior, biasanya lansia.",
-  "diskriminator": "Killian = di constrictor INFERIOR, dua pars-nya."
+  "diskriminator": "Killian = di constrictor INFERIOR, dua pars-nya.",
+  "level": "medium"
  },
  {
   "n": 48,
@@ -867,7 +919,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: oesophagus ±25 cm dari C6 sampai cardia (T11); menembus diaphragma di hiatus oesophageus setinggi T10.  —  **Diskriminator:** T8 vena cava, T10 oesophagus, T12 aorta.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Kuliah: oesophagus ±25 cm dari C6 sampai cardia (T11); menembus diaphragma di hiatus oesophageus setinggi T10.",
-  "diskriminator": "T8 vena cava, T10 oesophagus, T12 aorta."
+  "diskriminator": "T8 vena cava, T10 oesophagus, T12 aorta.",
+  "level": "easy"
  },
  {
   "n": 49,
@@ -885,7 +938,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: otot oesophagus 1/3 atas lurik, 1/3 tengah campuran, 1/3 bawah polos.  —  **Diskriminator:** dekat pharynx = lurik (lanjutan otot pharynx), dekat gaster = polos.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Kuliah: otot oesophagus 1/3 atas lurik, 1/3 tengah campuran, 1/3 bawah polos.",
-  "diskriminator": "dekat pharynx = lurik (lanjutan otot pharynx), dekat gaster = polos."
+  "diskriminator": "dekat pharynx = lurik (lanjutan otot pharynx), dekat gaster = polos.",
+  "level": "easy"
  },
  {
   "n": 50,
@@ -903,7 +957,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: sfingter atas = m. cricopharyngeus (anatomis); sfingter bawah fisiologis: crus dextrum diaphragma, sudut His, segmen intra-abdominal, lipatan mukosa.  —  **Diskriminator:** atas = anatomis (ada ototnya); bawah = fisiologis (gabungan mekanisme).",
   "grup": "Oesophagus & Gaster",
   "bahas": "Kuliah: sfingter atas = m. cricopharyngeus (anatomis); sfingter bawah fisiologis: crus dextrum diaphragma, sudut His, segmen intra-abdominal, lipatan mukosa.",
-  "diskriminator": "atas = anatomis (ada ototnya); bawah = fisiologis (gabungan mekanisme)."
+  "diskriminator": "atas = anatomis (ada ototnya); bawah = fisiologis (gabungan mekanisme).",
+  "level": "easy"
  },
  {
   "n": 51,
@@ -921,7 +976,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah empat penyempitan: 15 cm C6 (peralihan pharynx-oesophagus); 22 cm T4 (arcus aortae); 27 cm T5 (bronchus principalis sinister); 40 cm T10 (hiatus).  —  **Diskriminator:** 15–22–27–40 cm; aorta dulu baru bronchus.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Kuliah empat penyempitan: 15 cm C6 (peralihan pharynx-oesophagus); 22 cm T4 (arcus aortae); 27 cm T5 (bronchus principalis sinister); 40 cm T10 (hiatus).",
-  "diskriminator": "15–22–27–40 cm; aorta dulu baru bronchus."
+  "diskriminator": "15–22–27–40 cm; aorta dulu baru bronchus.",
+  "level": "medium"
  },
  {
   "n": 52,
@@ -939,7 +995,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: ±27 cm · T5 disilang bronchus principalis sinister. (Aslab Naufal sempat menulis 'dexter' — sudah ditandai keliru di bank aslab.)  —  **Diskriminator:** aorta dan bronchus kiri sama-sama di sisi KIRI oesophagus.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Kuliah: ±27 cm · T5 disilang bronchus principalis sinister. (Aslab Naufal sempat menulis 'dexter' — sudah ditandai keliru di bank aslab.)",
-  "diskriminator": "aorta dan bronchus kiri sama-sama di sisi KIRI oesophagus."
+  "diskriminator": "aorta dan bronchus kiri sama-sama di sisi KIRI oesophagus.",
+  "level": "medium"
  },
  {
   "n": 53,
@@ -957,7 +1014,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Soal uji diri kuliah. Benda asing tersangkut di penyempitan oesophagus; yang paling atas dan tersempit adalah peralihan pharynx–oesophagus (C6, m. cricopharyngeus).  —  **Diskriminator:** benda bulat lewat duluan → tersangkut di lubang tersempit pertama.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Soal uji diri kuliah. Benda asing tersangkut di penyempitan oesophagus; yang paling atas dan tersempit adalah peralihan pharynx–oesophagus (C6, m. cricopharyngeus).",
-  "diskriminator": "benda bulat lewat duluan → tersangkut di lubang tersempit pertama."
+  "diskriminator": "benda bulat lewat duluan → tersangkut di lubang tersempit pertama.",
+  "level": "hard"
  },
  {
   "n": 54,
@@ -975,7 +1033,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel vaskularisasi: cervicalis a. thyroidea inferior; thoracica aa. oesophageae (aorta), aa. bronchiales; abdominalis a. gastrica sinistra, a. phrenica inferior.  —  **Diskriminator:** pars abdominalis dekat gaster → ikut cabang gaster (gastrica sinistra).",
   "grup": "Oesophagus & Gaster",
   "bahas": "Tabel vaskularisasi: cervicalis a. thyroidea inferior; thoracica aa. oesophageae (aorta), aa. bronchiales; abdominalis a. gastrica sinistra, a. phrenica inferior.",
-  "diskriminator": "pars abdominalis dekat gaster → ikut cabang gaster (gastrica sinistra)."
+  "diskriminator": "pars abdominalis dekat gaster → ikut cabang gaster (gastrica sinistra).",
+  "level": "medium"
  },
  {
   "n": 55,
@@ -993,7 +1052,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: di oesophagus bawah, cabang v. gastrica sinistra (sistem porta) bertemu vv. oesophageae ke v. azygos (sistemik); pada hipertensi porta aliran berbalik → varises, dapat pecah → hematemesis masif.  —  **Diskriminator:** oesophagus bawah = pertemuan v. gastrica sinistra (porta) ↔ azygos (sistemik).",
   "grup": "Oesophagus & Gaster",
   "bahas": "Kuliah: di oesophagus bawah, cabang v. gastrica sinistra (sistem porta) bertemu vv. oesophageae ke v. azygos (sistemik); pada hipertensi porta aliran berbalik → varises, dapat pecah → hematemesis masif.",
-  "diskriminator": "oesophagus bawah = pertemuan v. gastrica sinistra (porta) ↔ azygos (sistemik)."
+  "diskriminator": "oesophagus bawah = pertemuan v. gastrica sinistra (porta) ↔ azygos (sistemik).",
+  "level": "medium"
  },
  {
   "n": 56,
@@ -1011,7 +1071,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Soal uji diri kuliah; jawabannya di halaman vaskularisasi oesophagus: sirosis → hipertensi porta → aliran berbalik ke anastomosis oesophagus bawah → varises pecah → hematemesis masif.  —  **Diskriminator:** sirosis + hematemesis = varises oesophagus.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Soal uji diri kuliah; jawabannya di halaman vaskularisasi oesophagus: sirosis → hipertensi porta → aliran berbalik ke anastomosis oesophagus bawah → varises pecah → hematemesis masif.",
-  "diskriminator": "sirosis + hematemesis = varises oesophagus."
+  "diskriminator": "sirosis + hematemesis = varises oesophagus.",
+  "level": "hard"
  },
  {
   "n": 57,
@@ -1029,7 +1090,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel gaster: fundus menonjol ke atas kiri, di bawah kubah diaphragma kiri; berisi udara pada foto tegak.  —  **Diskriminator:** udara naik ke bagian tertinggi = fundus.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Tabel gaster: fundus menonjol ke atas kiri, di bawah kubah diaphragma kiri; berisi udara pada foto tegak.",
-  "diskriminator": "udara naik ke bagian tertinggi = fundus."
+  "diskriminator": "udara naik ke bagian tertinggi = fundus.",
+  "level": "easy"
  },
  {
   "n": 58,
@@ -1047,7 +1109,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel gaster: pars cardiaca sekitar ostium cardiacum (T11); pars pylorica dengan m. sphincter pyloricus setinggi L1.  —  **Diskriminator:** pylorus = bidang transpylorica = L1.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Tabel gaster: pars cardiaca sekitar ostium cardiacum (T11); pars pylorica dengan m. sphincter pyloricus setinggi L1.",
-  "diskriminator": "pylorus = bidang transpylorica = L1."
+  "diskriminator": "pylorus = bidang transpylorica = L1.",
+  "level": "easy"
  },
  {
   "n": 59,
@@ -1065,7 +1128,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: stenosis pylorus hipertrofik pada bayi → muntah proyektil dan teraba massa 'olive'.  —  **Diskriminator:** olive = otot sphincter pyloricus yang menebal.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Korelasi klinis: stenosis pylorus hipertrofik pada bayi → muntah proyektil dan teraba massa 'olive'.",
-  "diskriminator": "olive = otot sphincter pyloricus yang menebal."
+  "diskriminator": "olive = otot sphincter pyloricus yang menebal.",
+  "level": "hard"
  },
  {
   "n": 60,
@@ -1083,7 +1147,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: curvatura minor (omentum minus) dengan incisura angularis; curvatura major (omentum majus, lig. gastrosplenicum).  —  **Diskriminator:** minor ↔ minus; major ↔ majus.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Kuliah: curvatura minor (omentum minus) dengan incisura angularis; curvatura major (omentum majus, lig. gastrosplenicum).",
-  "diskriminator": "minor ↔ minus; major ↔ majus."
+  "diskriminator": "minor ↔ minus; major ↔ majus.",
+  "level": "easy"
  },
  {
   "n": 61,
@@ -1101,7 +1166,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Bagan kuliah: a. hepatica communis → a. gastrica dextra dan a. gastroduodenalis → a. gastroomentalis dextra. A. splenica → aa. gastricae breves dan a. gastroomentalis sinistra.  —  **Diskriminator:** dextra-dextra dari sisi hepar; sinistra dari splenica.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Bagan kuliah: a. hepatica communis → a. gastrica dextra dan a. gastroduodenalis → a. gastroomentalis dextra. A. splenica → aa. gastricae breves dan a. gastroomentalis sinistra.",
-  "diskriminator": "dextra-dextra dari sisi hepar; sinistra dari splenica."
+  "diskriminator": "dextra-dextra dari sisi hepar; sinistra dari splenica.",
+  "level": "medium"
  },
  {
   "n": 62,
@@ -1119,7 +1185,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Bagan: a. splenica → aa. gastricae breves (fundus) → a. gastroomentalis sinistra.  —  **Diskriminator:** fundus di sisi kiri dekat lien → cabang pendek a. splenica.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Bagan: a. splenica → aa. gastricae breves (fundus) → a. gastroomentalis sinistra.",
-  "diskriminator": "fundus di sisi kiri dekat lien → cabang pendek a. splenica."
+  "diskriminator": "fundus di sisi kiri dekat lien → cabang pendek a. splenica.",
+  "level": "easy"
  },
  {
   "n": 63,
@@ -1137,7 +1204,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: ulkus di dinding posterior bulbus duodeni dapat mengerosi a. gastroduodenalis. Tabel duodenum juga menaruh a. gastroduodenalis di posterior pars superior.  —  **Diskriminator:** posterior bulbus = a. gastroduodenalis.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Korelasi klinis: ulkus di dinding posterior bulbus duodeni dapat mengerosi a. gastroduodenalis. Tabel duodenum juga menaruh a. gastroduodenalis di posterior pars superior.",
-  "diskriminator": "posterior bulbus = a. gastroduodenalis."
+  "diskriminator": "posterior bulbus = a. gastroduodenalis.",
+  "level": "hard"
  },
  {
   "n": 64,
@@ -1155,7 +1223,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: parasimpatis truncus vagalis anterior/posterior (sekresi asam, motilitas); simpatis T6–T9 via n. splanchnicus major dan ganglion coeliacum; nyeri viseral di epigastrium.  —  **Diskriminator:** foregut = T6–T9 = splanchnicus major = epigastrium.",
   "grup": "Oesophagus & Gaster",
   "bahas": "Kuliah: parasimpatis truncus vagalis anterior/posterior (sekresi asam, motilitas); simpatis T6–T9 via n. splanchnicus major dan ganglion coeliacum; nyeri viseral di epigastrium.",
-  "diskriminator": "foregut = T6–T9 = splanchnicus major = epigastrium."
+  "diskriminator": "foregut = T6–T9 = splanchnicus major = epigastrium.",
+  "level": "medium"
  },
  {
   "n": 65,
@@ -1173,7 +1242,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: pars superior paling sering terkena ulkus peptikum.  —  **Diskriminator:** bagian pertama yang menerima kimus asam = bulbus.",
   "grup": "Intestinum Tenue",
   "bahas": "Korelasi klinis: pars superior paling sering terkena ulkus peptikum.",
-  "diskriminator": "bagian pertama yang menerima kimus asam = bulbus."
+  "diskriminator": "bagian pertama yang menerima kimus asam = bulbus.",
+  "level": "easy"
  },
  {
   "n": 66,
@@ -1191,7 +1261,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel duodenum: pars descendens (±8 cm, L1–L3) berisi papilla duodeni major dan minor; posterior hilum ren dexter.  —  **Diskriminator:** muara empedu-pankreas di bagian yang turun.",
   "grup": "Intestinum Tenue",
   "bahas": "Tabel duodenum: pars descendens (±8 cm, L1–L3) berisi papilla duodeni major dan minor; posterior hilum ren dexter.",
-  "diskriminator": "muara empedu-pankreas di bagian yang turun."
+  "diskriminator": "muara empedu-pankreas di bagian yang turun.",
+  "level": "easy"
  },
  {
   "n": 67,
@@ -1209,7 +1280,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: pars inferior/horizontalis (±7 cm, L3) disilang anterior oleh a. & v. mesenterica superior; dapat terjepit antara a. mesenterica superior dan aorta.  —  **Diskriminator:** pars horizontalis berada di antara AMS (depan) dan aorta (belakang) → bisa terjepit.",
   "grup": "Intestinum Tenue",
   "bahas": "Tabel: pars inferior/horizontalis (±7 cm, L3) disilang anterior oleh a. & v. mesenterica superior; dapat terjepit antara a. mesenterica superior dan aorta.",
-  "diskriminator": "pars horizontalis berada di antara AMS (depan) dan aorta (belakang) → bisa terjepit."
+  "diskriminator": "pars horizontalis berada di antara AMS (depan) dan aorta (belakang) → bisa terjepit.",
+  "level": "medium"
  },
  {
   "n": 68,
@@ -1227,7 +1299,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: lig. Treitz (flexura duodenojejunalis, pars ascendens) menjadi batas perdarahan saluran cerna atas (hematemesis/melena) dan bawah (hematochezia).  —  **Diskriminator:** Treitz = batas klinis perdarahan; papilla major = batas embriologis fore–mid.",
   "grup": "Intestinum Tenue",
   "bahas": "Kuliah: lig. Treitz (flexura duodenojejunalis, pars ascendens) menjadi batas perdarahan saluran cerna atas (hematemesis/melena) dan bawah (hematochezia).",
-  "diskriminator": "Treitz = batas klinis perdarahan; papilla major = batas embriologis fore–mid."
+  "diskriminator": "Treitz = batas klinis perdarahan; papilla major = batas embriologis fore–mid.",
+  "level": "medium"
  },
  {
   "n": 69,
@@ -1245,7 +1318,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: ductus choledochus + ductus pancreaticus (Wirsung) → ampulla hepatopancreatica (Vater) → papilla duodeni major di pars descendens; diatur m. sphincter ampullae (Oddi).  —  **Diskriminator:** Wirsung → major (Vater); Santorini → minor.",
   "grup": "Intestinum Tenue",
   "bahas": "Kuliah: ductus choledochus + ductus pancreaticus (Wirsung) → ampulla hepatopancreatica (Vater) → papilla duodeni major di pars descendens; diatur m. sphincter ampullae (Oddi).",
-  "diskriminator": "Wirsung → major (Vater); Santorini → minor."
+  "diskriminator": "Wirsung → major (Vater); Santorini → minor.",
+  "level": "medium"
  },
  {
   "n": 70,
@@ -1263,7 +1337,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: ductus pancreaticus accessorius (Santorini) → papilla duodeni minor, sedikit di atas papilla major.  —  **Diskriminator:** accessorius → minor.",
   "grup": "Intestinum Tenue",
   "bahas": "Kuliah: ductus pancreaticus accessorius (Santorini) → papilla duodeni minor, sedikit di atas papilla major.",
-  "diskriminator": "accessorius → minor."
+  "diskriminator": "accessorius → minor.",
+  "level": "medium"
  },
  {
   "n": 71,
@@ -1281,7 +1356,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: batu di ampulla menyumbat dua saluran sekaligus → ikterus obstruktif dan pankreatitis bilier.  —  **Diskriminator:** ampulla = saluran bersama.",
   "grup": "Intestinum Tenue",
   "bahas": "Korelasi klinis: batu di ampulla menyumbat dua saluran sekaligus → ikterus obstruktif dan pankreatitis bilier.",
-  "diskriminator": "ampulla = saluran bersama."
+  "diskriminator": "ampulla = saluran bersama.",
+  "level": "hard"
  },
  {
   "n": 72,
@@ -1299,7 +1375,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: jejunum = kiri atas, lebar & tebal, plicae tinggi rapat, arkade 1–2, vasa recta panjang, lemak sedikit, limfoid sedikit. Ileum = kanan bawah, sempit tipis, plicae rendah jarang, arkade 3–5, vasa recta pendek, lemak banyak, plak Peyer menonjol.  —  **Diskriminator:** ileum: semua 'lebih banyak' (arkade, lemak, limfoid) kecuali ukuran dan vasa recta.",
   "grup": "Intestinum Tenue",
   "bahas": "Tabel: jejunum = kiri atas, lebar & tebal, plicae tinggi rapat, arkade 1–2, vasa recta panjang, lemak sedikit, limfoid sedikit. Ileum = kanan bawah, sempit tipis, plicae rendah jarang, arkade 3–5, vasa recta pendek, lemak banyak, plak Peyer menonjol.",
-  "diskriminator": "ileum: semua 'lebih banyak' (arkade, lemak, limfoid) kecuali ukuran dan vasa recta."
+  "diskriminator": "ileum: semua 'lebih banyak' (arkade, lemak, limfoid) kecuali ukuran dan vasa recta.",
+  "level": "medium"
  },
  {
   "n": 73,
@@ -1317,7 +1394,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: divertikel Meckel di ileum: ±2 % populasi, ±60 cm dari valva ileocaecalis, ±5 cm panjangnya.  —  **Diskriminator:** Meckel ada di ILEUM, dekat valva ileocaecalis.",
   "grup": "Intestinum Tenue",
   "bahas": "Korelasi klinis: divertikel Meckel di ileum: ±2 % populasi, ±60 cm dari valva ileocaecalis, ±5 cm panjangnya.",
-  "diskriminator": "Meckel ada di ILEUM, dekat valva ileocaecalis."
+  "diskriminator": "Meckel ada di ILEUM, dekat valva ileocaecalis.",
+  "level": "medium"
  },
  {
   "n": 74,
@@ -1335,7 +1413,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: taeniae coli (3 pita otot longitudinal, menyatu di pangkal appendix), haustra, appendices omentales, diameter lebih besar, tanpa vili dan plicae circulares.  —  **Diskriminator:** tiga ciri luar usus besar = taeniae, haustra, appendices omentales.",
   "grup": "Intestinum Crassum",
   "bahas": "Kuliah: taeniae coli (3 pita otot longitudinal, menyatu di pangkal appendix), haustra, appendices omentales, diameter lebih besar, tanpa vili dan plicae circulares.",
-  "diskriminator": "tiga ciri luar usus besar = taeniae, haustra, appendices omentales."
+  "diskriminator": "tiga ciri luar usus besar = taeniae, haustra, appendices omentales.",
+  "level": "easy"
  },
  {
   "n": 75,
@@ -1353,7 +1432,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: haustra = kantong-kantong akibat taeniae lebih pendek dari dindingnya.  —  **Diskriminator:** pita pendek menarik dinding yang lebih panjang → berkerut jadi kantong.",
   "grup": "Intestinum Crassum",
   "bahas": "Kuliah: haustra = kantong-kantong akibat taeniae lebih pendek dari dindingnya.",
-  "diskriminator": "pita pendek menarik dinding yang lebih panjang → berkerut jadi kantong."
+  "diskriminator": "pita pendek menarik dinding yang lebih panjang → berkerut jadi kantong.",
+  "level": "medium"
  },
  {
   "n": 76,
@@ -1371,7 +1451,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: flexura coli dextra di bawah hepar (flexura hepatica); flexura coli sinistra di bawah lien, lebih tinggi dari flexura dextra.  —  **Diskriminator:** hepar mendorong flexura kanan turun; kiri lebih tinggi.",
   "grup": "Intestinum Crassum",
   "bahas": "Kuliah: flexura coli dextra di bawah hepar (flexura hepatica); flexura coli sinistra di bawah lien, lebih tinggi dari flexura dextra.",
-  "diskriminator": "hepar mendorong flexura kanan turun; kiri lebih tinggi."
+  "diskriminator": "hepar mendorong flexura kanan turun; kiri lebih tinggi.",
+  "level": "medium"
  },
  {
   "n": 77,
@@ -1389,7 +1470,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: posisi bervariasi: retrocaecal (paling sering), pelvik, subcaecal, preileal, postileal.  —  **Diskriminator:** posisi menentukan tanda klinis: retrocaecal → psoas sign; pelvik → nyeri berkemih/colok dubur.",
   "grup": "Intestinum Crassum",
   "bahas": "Kuliah: posisi bervariasi: retrocaecal (paling sering), pelvik, subcaecal, preileal, postileal.",
-  "diskriminator": "posisi menentukan tanda klinis: retrocaecal → psoas sign; pelvik → nyeri berkemih/colok dubur."
+  "diskriminator": "posisi menentukan tanda klinis: retrocaecal → psoas sign; pelvik → nyeri berkemih/colok dubur.",
+  "level": "easy"
  },
  {
   "n": 78,
@@ -1407,7 +1489,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: retrocaecal → psoas sign positif; pelvik → nyeri saat berkemih atau nyeri pada colok dubur.  —  **Diskriminator:** retrocaecal menempel m. psoas di belakang; pelvik dekat vesica & rectum.",
   "grup": "Intestinum Crassum",
   "bahas": "Korelasi klinis: retrocaecal → psoas sign positif; pelvik → nyeri saat berkemih atau nyeri pada colok dubur.",
-  "diskriminator": "retrocaecal menempel m. psoas di belakang; pelvik dekat vesica & rectum."
+  "diskriminator": "retrocaecal menempel m. psoas di belakang; pelvik dekat vesica & rectum.",
+  "level": "hard"
  },
  {
   "n": 79,
@@ -1425,7 +1508,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: titik McBurney = 1/3 lateral garis dari SIAS dextra ke umbilicus, proyeksi pangkal appendix.  —  **Diskriminator:** lateral = dekat SIAS.",
   "grup": "Intestinum Crassum",
   "bahas": "Kuliah: titik McBurney = 1/3 lateral garis dari SIAS dextra ke umbilicus, proyeksi pangkal appendix.",
-  "diskriminator": "lateral = dekat SIAS."
+  "diskriminator": "lateral = dekat SIAS.",
+  "level": "easy"
  },
  {
   "n": 80,
@@ -1443,7 +1527,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: a. appendicularis (cabang a. ileocolica) di mesoappendix adalah end artery.  —  **Diskriminator:** ileocolica = arteri regio ileocaecal.",
   "grup": "Intestinum Crassum",
   "bahas": "Kuliah: a. appendicularis (cabang a. ileocolica) di mesoappendix adalah end artery.",
-  "diskriminator": "ileocolica = arteri regio ileocaecal."
+  "diskriminator": "ileocolica = arteri regio ileocaecal.",
+  "level": "medium"
  },
  {
   "n": 81,
@@ -1461,7 +1546,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kasus kuliah: a. appendicularis end artery; sumbatan dan edema → iskemia, gangren, perforasi.  —  **Diskriminator:** end artery = tanpa kolateral.",
   "grup": "Intestinum Crassum",
   "bahas": "Kasus kuliah: a. appendicularis end artery; sumbatan dan edema → iskemia, gangren, perforasi.",
-  "diskriminator": "end artery = tanpa kolateral."
+  "diskriminator": "end artery = tanpa kolateral.",
+  "level": "hard"
  },
  {
   "n": 82,
@@ -1479,7 +1565,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kasus kuliah: appendix dari midgut; aferen viseral masuk medula spinalis T10 → dirasakan periumbilikal. Kemudian radang mencapai peritoneum parietale (somatik) → nyeri tajam terlokalisasi di kanan bawah.  —  **Diskriminator:** awal = viseral (dermatom midgut T10); lanjut = somatik (lokal).",
   "grup": "Intestinum Crassum",
   "bahas": "Kasus kuliah: appendix dari midgut; aferen viseral masuk medula spinalis T10 → dirasakan periumbilikal. Kemudian radang mencapai peritoneum parietale (somatik) → nyeri tajam terlokalisasi di kanan bawah.",
-  "diskriminator": "awal = viseral (dermatom midgut T10); lanjut = somatik (lokal)."
+  "diskriminator": "awal = viseral (dermatom midgut T10); lanjut = somatik (lokal).",
+  "level": "hard"
  },
  {
   "n": 83,
@@ -1497,7 +1584,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kasus kuliah: radang mencapai peritoneum parietale (somatik) → nyeri tajam, terlokalisasi, bertambah saat batuk/berjalan.  —  **Diskriminator:** somatik = tajam, lokal, dipengaruhi gerak.",
   "grup": "Intestinum Crassum",
   "bahas": "Kasus kuliah: radang mencapai peritoneum parietale (somatik) → nyeri tajam, terlokalisasi, bertambah saat batuk/berjalan.",
-  "diskriminator": "somatik = tajam, lokal, dipengaruhi gerak."
+  "diskriminator": "somatik = tajam, lokal, dipengaruhi gerak.",
+  "level": "hard"
  },
  {
   "n": 84,
@@ -1515,7 +1603,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: rectum (±12–15 cm) mulai setinggi S3, tanpa taeniae, haustra, dan appendices omentales; plicae transversae recti ±3; ampulla recti menampung feses.  —  **Diskriminator:** taeniae menyebar menjadi lapisan longitudinal penuh di rectum.",
   "grup": "Intestinum Crassum",
   "bahas": "Kuliah: rectum (±12–15 cm) mulai setinggi S3, tanpa taeniae, haustra, dan appendices omentales; plicae transversae recti ±3; ampulla recti menampung feses.",
-  "diskriminator": "taeniae menyebar menjadi lapisan longitudinal penuh di rectum."
+  "diskriminator": "taeniae menyebar menjadi lapisan longitudinal penuh di rectum.",
+  "level": "easy"
  },
  {
   "n": 85,
@@ -1533,7 +1622,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: sphincter ani internus polos, involunter; externus lurik, n. pudendus; m. puborectalis membentuk sudut anorektal.  —  **Diskriminator:** internus = otot polos dinding; externus = lurik somatik.",
   "grup": "Intestinum Crassum",
   "bahas": "Kuliah: sphincter ani internus polos, involunter; externus lurik, n. pudendus; m. puborectalis membentuk sudut anorektal.",
-  "diskriminator": "internus = otot polos dinding; externus = lurik somatik."
+  "diskriminator": "internus = otot polos dinding; externus = lurik somatik.",
+  "level": "easy"
  },
  {
   "n": 86,
@@ -1551,7 +1641,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: cedera sfingter atau n. pudendus saat persalinan → inkontinensia feses.  —  **Diskriminator:** n. pudendus = saraf sfingter externus (kontrol sadar).",
   "grup": "Intestinum Crassum",
   "bahas": "Korelasi klinis: cedera sfingter atau n. pudendus saat persalinan → inkontinensia feses.",
-  "diskriminator": "n. pudendus = saraf sfingter externus (kontrol sadar)."
+  "diskriminator": "n. pudendus = saraf sfingter externus (kontrol sadar).",
+  "level": "hard"
  },
  {
   "n": 87,
@@ -1560,7 +1651,7 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "opsi": [
    "Silindris",
    "Transisional",
-   "Skuamosa berlapis",
+   "Skuamosa berlapis tanpa keratin",
    "Skuamosa berlapis berkeratin dengan rambut",
    "Kuboid berlapis"
   ],
@@ -1569,7 +1660,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel linea pectinata: di atas = endoderm (hindgut), epitel silindris; di bawah = ektoderm (proctodeum), skuamosa berlapis.  —  **Diskriminator:** atas = usus (endoderm); bawah = kulit (ektoderm).",
   "grup": "Linea Pectinata",
   "bahas": "Tabel linea pectinata: di atas = endoderm (hindgut), epitel silindris; di bawah = ektoderm (proctodeum), skuamosa berlapis.",
-  "diskriminator": "atas = usus (endoderm); bawah = kulit (ektoderm)."
+  "diskriminator": "atas = usus (endoderm); bawah = kulit (ektoderm).",
+  "level": "easy"
  },
  {
   "n": 88,
@@ -1587,7 +1679,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: di atas: v. rectalis superior → v. mesenterica inferior → v. portae; di bawah: v. rectalis inferior → v. pudenda interna → v. cava inferior.  —  **Diskriminator:** atas = porta; bawah = sistemik → anastomosis portosistemik.",
   "grup": "Linea Pectinata",
   "bahas": "Tabel: di atas: v. rectalis superior → v. mesenterica inferior → v. portae; di bawah: v. rectalis inferior → v. pudenda interna → v. cava inferior.",
-  "diskriminator": "atas = porta; bawah = sistemik → anastomosis portosistemik."
+  "diskriminator": "atas = porta; bawah = sistemik → anastomosis portosistemik.",
+  "level": "medium"
  },
  {
   "n": 89,
@@ -1605,7 +1698,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: limfe di atas → nll. iliaci interni, mesenterici inferiores; di bawah → nll. inguinales superficiales.  —  **Diskriminator:** bagian kulit → kelenjar kulit (inguinal superfisial).",
   "grup": "Linea Pectinata",
   "bahas": "Tabel: limfe di atas → nll. iliaci interni, mesenterici inferiores; di bawah → nll. inguinales superficiales.",
-  "diskriminator": "bagian kulit → kelenjar kulit (inguinal superfisial)."
+  "diskriminator": "bagian kulit → kelenjar kulit (inguinal superfisial).",
+  "level": "medium"
  },
  {
   "n": 90,
@@ -1623,7 +1717,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Tabel: di atas a. rectalis superior (a. mesenterica inferior); di bawah a. rectalis inferior (a. pudenda interna).  —  **Diskriminator:** hindgut = AMI.",
   "grup": "Linea Pectinata",
   "bahas": "Tabel: di atas a. rectalis superior (a. mesenterica inferior); di bawah a. rectalis inferior (a. pudenda interna).",
-  "diskriminator": "hindgut = AMI."
+  "diskriminator": "hindgut = AMI.",
+  "level": "easy"
  },
  {
   "n": 91,
@@ -1641,7 +1736,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Soal uji diri; tabel: di atas = saraf viseral, tidak nyeri tajam → hemoroid interna berdarah tanpa nyeri; di bawah = somatik (n. pudendus), sangat nyeri → hemoroid eksterna nyeri, trombosis.  —  **Diskriminator:** tidak nyeri = viseral = atas linea.",
   "grup": "Linea Pectinata",
   "bahas": "Soal uji diri; tabel: di atas = saraf viseral, tidak nyeri tajam → hemoroid interna berdarah tanpa nyeri; di bawah = somatik (n. pudendus), sangat nyeri → hemoroid eksterna nyeri, trombosis.",
-  "diskriminator": "tidak nyeri = viseral = atas linea."
+  "diskriminator": "tidak nyeri = viseral = atas linea.",
+  "level": "hard"
  },
  {
   "n": 92,
@@ -1659,7 +1755,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: AMS (L1) → a. pancreaticoduodenalis inferior, aa. jejunales et ileales, a. ileocolica, a. colica dextra, a. colica media. AMI (L3) → a. colica sinistra, aa. sigmoideae, a. rectalis superior.  —  **Diskriminator:** colica media masih midgut (AMS); colica sinistra sudah hindgut (AMI).",
   "grup": "Integrasi Klinis",
   "bahas": "Kuliah: AMS (L1) → a. pancreaticoduodenalis inferior, aa. jejunales et ileales, a. ileocolica, a. colica dextra, a. colica media. AMI (L3) → a. colica sinistra, aa. sigmoideae, a. rectalis superior.",
-  "diskriminator": "colica media masih midgut (AMS); colica sinistra sudah hindgut (AMI)."
+  "diskriminator": "colica media masih midgut (AMS); colica sinistra sudah hindgut (AMI).",
+  "level": "easy"
  },
  {
   "n": 93,
@@ -1677,7 +1774,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Korelasi klinis: iskemia mesenterika akut (mis. emboli ke AMS pada lansia dengan fibrilasi atrium): nyeri perut hebat yang tidak sebanding dengan pemeriksaan fisik.  —  **Diskriminator:** AF = sumber emboli; AMS keluar dengan sudut tajam → emboli mudah masuk.",
   "grup": "Integrasi Klinis",
   "bahas": "Korelasi klinis: iskemia mesenterika akut (mis. emboli ke AMS pada lansia dengan fibrilasi atrium): nyeri perut hebat yang tidak sebanding dengan pemeriksaan fisik.",
-  "diskriminator": "AF = sumber emboli; AMS keluar dengan sudut tajam → emboli mudah masuk."
+  "diskriminator": "AF = sumber emboli; AMS keluar dengan sudut tajam → emboli mudah masuk.",
+  "level": "hard"
  },
  {
   "n": 94,
@@ -1695,7 +1793,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: v. portae dibentuk di belakang collum pancreatis oleh v. mesenterica superior dan v. splenica; v. mesenterica inferior umumnya bermuara ke v. splenica.  —  **Diskriminator:** VMI biasanya tidak langsung ke porta, tapi ke v. splenica.",
   "grup": "Integrasi Klinis",
   "bahas": "Kuliah: v. portae dibentuk di belakang collum pancreatis oleh v. mesenterica superior dan v. splenica; v. mesenterica inferior umumnya bermuara ke v. splenica.",
-  "diskriminator": "VMI biasanya tidak langsung ke porta, tapi ke v. splenica."
+  "diskriminator": "VMI biasanya tidak langsung ke porta, tapi ke v. splenica.",
+  "level": "medium"
  },
  {
   "n": 95,
@@ -1713,7 +1812,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah empat lokasi anastomosis: oesophagus bawah (varises oesophagus), rectum-canalis analis (varises anorektal), periumbilikal/vv. paraumbilicales (caput medusae), retroperitoneal (kolateral dinding posterior).  —  **Diskriminator:** medusa = ular di sekeliling kepala → vena melebar di sekeliling pusar.",
   "grup": "Integrasi Klinis",
   "bahas": "Kuliah empat lokasi anastomosis: oesophagus bawah (varises oesophagus), rectum-canalis analis (varises anorektal), periumbilikal/vv. paraumbilicales (caput medusae), retroperitoneal (kolateral dinding posterior).",
-  "diskriminator": "medusa = ular di sekeliling kepala → vena melebar di sekeliling pusar."
+  "diskriminator": "medusa = ular di sekeliling kepala → vena melebar di sekeliling pusar.",
+  "level": "hard"
  },
  {
   "n": 96,
@@ -1731,7 +1831,8 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: epigastrium = foregut T6–T9 (splanchnicus major); umbilicalis = midgut T10–T11 (splanchnicus minor); hypogastrium = hindgut T12–L2 (splanchnici lumbales).  —  **Diskriminator:** major–minor–lumbales mengikuti fore–mid–hind.",
   "grup": "Integrasi Klinis",
   "bahas": "Kuliah: epigastrium = foregut T6–T9 (splanchnicus major); umbilicalis = midgut T10–T11 (splanchnicus minor); hypogastrium = hindgut T12–L2 (splanchnici lumbales).",
-  "diskriminator": "major–minor–lumbales mengikuti fore–mid–hind."
+  "diskriminator": "major–minor–lumbales mengikuti fore–mid–hind.",
+  "level": "medium"
  },
  {
   "n": 97,
@@ -1749,6 +1850,302 @@ window.QUIZ_BANK["ub-1-3-dosen-anat"] = [
   "rationale": "Kuliah: viseral = tumpul, sulit dilokalisasi, garis tengah, disertai mual; somatik (peritoneum parietale) = tajam, terlokalisasi, bertambah saat bergerak/batuk.  —  **Diskriminator:** viseral = organ berpasangan saraf bilateral → terasa di tengah.",
   "grup": "Integrasi Klinis",
   "bahas": "Kuliah: viseral = tumpul, sulit dilokalisasi, garis tengah, disertai mual; somatik (peritoneum parietale) = tajam, terlokalisasi, bertambah saat bergerak/batuk.",
-  "diskriminator": "viseral = organ berpasangan saraf bilateral → terasa di tengah."
+  "diskriminator": "viseral = organ berpasangan saraf bilateral → terasa di tengah.",
+  "level": "medium"
+ },
+ {
+  "n": 98,
+  "modul": "Anatomi · Cavum Oris & Lingua",
+  "q": "Processus palatinus ossis maxillae membentuk bagian palatum durum sebelah mana?",
+  "opsi": [
+   "Sepertiga anterior",
+   "Sepertiga lateral",
+   "Duapertiga anterior",
+   "Seluruh permukaan superficial",
+   "Sepertiga posterior"
+  ],
+  "kunciIndex": 2,
+  "kunci": "Duapertiga anterior",
+  "rationale": "**[UB asli · UB 1.3 #2]** Kuliah (slide Palatum durum dan palatum molle): palatum durum = 2/3 anterior processus palatinus maxillae, 1/3 posterior lamina horizontalis ossis palatini. Sepertiga posterior milik os palatinum, bukan maxilla. Kunci kating (duapertiga anterior) sesuai; satu opsi ditambahkan agar lima.  —  **Diskriminator:** Maxilla (tulang besar) = 2/3 depan; os palatinum = 1/3 belakang.",
+  "grup": "Cavum Oris & Lingua",
+  "bahas": "**[UB asli · UB 1.3 #2]** Kuliah (slide Palatum durum dan palatum molle): palatum durum = 2/3 anterior processus palatinus maxillae, 1/3 posterior lamina horizontalis ossis palatini. Sepertiga posterior milik os palatinum, bukan maxilla. Kunci kating (duapertiga anterior) sesuai; satu opsi ditambahkan agar lima.",
+  "diskriminator": "Maxilla (tulang besar) = 2/3 depan; os palatinum = 1/3 belakang.",
+  "level": "easy",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #2"
+ },
+ {
+  "n": 99,
+  "modul": "Anatomi · Pharynx & Menelan",
+  "q": "Batas inferior oropharynx adalah…",
+  "opsi": [
+   "Palatum molle",
+   "Sulcus terminalis",
+   "Arcus palatoglossus",
+   "Tepi bawah cartilago cricoidea (C6)",
+   "Tepi atas epiglottis"
+  ],
+  "kunciIndex": 4,
+  "kunci": "Tepi atas epiglottis",
+  "rationale": "**[UB asli · UB 1.3 #46]** Kuliah (slide Tiga bagian pharynx): oropharynx terbentang dari palatum molle sampai tepi atas epiglottis; laryngopharynx dari epiglottis sampai C6. Palatum molle = batas superior; arcus palatoglossus (isthmus faucium) = pintu anterior ke cavum oris; tepi bawah cartilago cricoidea = batas bawah seluruh pharynx. **Catatan:** kunci kating 'sulcus terminalis' dikoreksi, karena sulcus terminalis hanya membagi lidah 2/3 anterior dan 1/3 posterior; bagian postsulcalis lidah membentuk dinding DEPAN oropharynx, bukan batas bawahnya. Opsi kating 'aditus larynx' diganti 'tepi atas epiglottis' karena tepi atas epiglottis sekaligus tepi atas aditus laryngis, sehingga keduanya akan sama-sama benar.  —  **Diskriminator:** Lantai tengah 'rumah tiga lantai': dari palatum molle sampai tepi atas epiglottis.",
+  "grup": "Pharynx & Menelan",
+  "bahas": "**[UB asli · UB 1.3 #46]** Kuliah (slide Tiga bagian pharynx): oropharynx terbentang dari palatum molle sampai tepi atas epiglottis; laryngopharynx dari epiglottis sampai C6. Palatum molle = batas superior; arcus palatoglossus (isthmus faucium) = pintu anterior ke cavum oris; tepi bawah cartilago cricoidea = batas bawah seluruh pharynx. **Catatan:** kunci kating 'sulcus terminalis' dikoreksi, karena sulcus terminalis hanya membagi lidah 2/3 anterior dan 1/3 posterior; bagian postsulcalis lidah membentuk dinding DEPAN oropharynx, bukan batas bawahnya. Opsi kating 'aditus larynx' diganti 'tepi atas epiglottis' karena tepi atas epiglottis sekaligus tepi atas aditus laryngis, sehingga keduanya akan sama-sama benar.",
+  "diskriminator": "Lantai tengah 'rumah tiga lantai': dari palatum molle sampai tepi atas epiglottis.",
+  "level": "hard",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #46"
+ },
+ {
+  "n": 100,
+  "modul": "Anatomi · Pharynx & Menelan",
+  "q": "Perdarahan pascatonsilektomi menurut kuliah sering berasal dari…",
+  "opsi": [
+   "A. lingualis profunda",
+   "V. jugularis interna",
+   "A. carotis interna",
+   "V. palatina externa",
+   "V. lingualis dorsalis"
+  ],
+  "kunciIndex": 3,
+  "kunci": "V. palatina externa",
+  "rationale": "Kuliah (slide Cincin limfatik Waldeyer): perdarahan pascatonsilektomi sering berasal dari v. palatina externa (paratonsillaris), yang berjalan di dinding lateral fossa tonsillaris. Tonsilla palatina berada di oropharynx, di antara arcus palatoglossus dan palatopharyngeus.  —  **Diskriminator:** Perdarahan tonsilektomi = vena di dasar fossa tonsillaris (v. palatina externa).",
+  "grup": "Pharynx & Menelan",
+  "bahas": "Kuliah (slide Cincin limfatik Waldeyer): perdarahan pascatonsilektomi sering berasal dari v. palatina externa (paratonsillaris), yang berjalan di dinding lateral fossa tonsillaris. Tonsilla palatina berada di oropharynx, di antara arcus palatoglossus dan palatopharyngeus.",
+  "diskriminator": "Perdarahan tonsilektomi = vena di dasar fossa tonsillaris (v. palatina externa).",
+  "level": "medium"
+ },
+ {
+  "n": 101,
+  "modul": "Anatomi · Oesophagus & Gaster",
+  "q": "Penyempitan oesophagus yang disebabkan desakan bronchus principalis SINISTER disebut…",
+  "opsi": [
+   "Angustia media",
+   "Angustia superior",
+   "Angustia inferior",
+   "Hiatus oesophageus",
+   "Ostium cardiacum"
+  ],
+  "kunciIndex": 0,
+  "kunci": "Angustia media",
+  "rationale": "**[UB asli · UB 1.3 #92]** Penyempitan oesophagus klasik: angustia superior (cricoidea, C6), angustia media (bronchoaortica: arcus aortae dan bronchus principalis sinister, T4–T5), angustia inferior (diaphragmatica, T10). Kuliah memecah angustia media menjadi dua titik: ±22 cm arcus aortae (T4) dan ±27 cm bronchus principalis sinister (T5). **Catatan:** batang soal kating menulis 'bronchus primarius dexter'; dikoreksi menjadi sinister, sesuai kuliah dan literatur — oesophagus berada di kiri-belakang trachea sehingga yang menyilangnya bronchus kiri. Kekeliruan 'dexter' berasal dari PPT asistensi aslab (Naufal), yang sudah ditandai di bank aslab. Kunci kating (angustia media) tetap benar.  —  **Diskriminator:** Penekan oesophagus di thorax ada di KIRI: arcus aortae dan bronchus sinister.",
+  "grup": "Oesophagus & Gaster",
+  "bahas": "**[UB asli · UB 1.3 #92]** Penyempitan oesophagus klasik: angustia superior (cricoidea, C6), angustia media (bronchoaortica: arcus aortae dan bronchus principalis sinister, T4–T5), angustia inferior (diaphragmatica, T10). Kuliah memecah angustia media menjadi dua titik: ±22 cm arcus aortae (T4) dan ±27 cm bronchus principalis sinister (T5). **Catatan:** batang soal kating menulis 'bronchus primarius dexter'; dikoreksi menjadi sinister, sesuai kuliah dan literatur — oesophagus berada di kiri-belakang trachea sehingga yang menyilangnya bronchus kiri. Kekeliruan 'dexter' berasal dari PPT asistensi aslab (Naufal), yang sudah ditandai di bank aslab. Kunci kating (angustia media) tetap benar.",
+  "diskriminator": "Penekan oesophagus di thorax ada di KIRI: arcus aortae dan bronchus sinister.",
+  "level": "easy",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #92"
+ },
+ {
+  "n": 102,
+  "modul": "Anatomi · Oesophagus & Gaster",
+  "q": "Mekanisme sfingter bawah oesophagus menurut kuliah bersifat fisiologis dan dibentuk oleh…",
+  "opsi": [
+   "M. cricopharyngeus, sudut His, dan cincin cartilago cricoidea",
+   "Crus dextrum diaphragma, sudut His, segmen intra-abdominal, dan lipatan mukosa",
+   "M. sphincter pyloricus dan lipatan mukosa di sekitar cardia",
+   "Cincin otot lurik tebal yang dipersarafi n. phrenicus kiri-kanan",
+   "Arcus aortae dan bronchus principalis sinister yang menekan dari luar"
+  ],
+  "kunciIndex": 1,
+  "kunci": "Crus dextrum diaphragma, sudut His, segmen intra-abdominal, dan lipatan mukosa",
+  "rationale": "Kuliah: sfingter atas = m. cricopharyngeus (anatomis); sfingter bawah fisiologis = crus dextrum diaphragma, sudut His, segmen intra-abdominal, lipatan mukosa. Kelemahannya menimbulkan GERD. Arcus aortae dan bronchus sinister hanya menimbulkan penyempitan, bukan sfingter.  —  **Diskriminator:** Atas = anatomis (cricopharyngeus); bawah = fisiologis (gabungan beberapa mekanisme).",
+  "grup": "Oesophagus & Gaster",
+  "bahas": "Kuliah: sfingter atas = m. cricopharyngeus (anatomis); sfingter bawah fisiologis = crus dextrum diaphragma, sudut His, segmen intra-abdominal, lipatan mukosa. Kelemahannya menimbulkan GERD. Arcus aortae dan bronchus sinister hanya menimbulkan penyempitan, bukan sfingter.",
+  "diskriminator": "Atas = anatomis (cricopharyngeus); bawah = fisiologis (gabungan beberapa mekanisme).",
+  "level": "medium"
+ },
+ {
+  "n": 103,
+  "modul": "Anatomi · Oesophagus & Gaster",
+  "q": "Tipe hernia hiatus yang paling sering menurut kuliah adalah…",
+  "opsi": [
+   "Tipe sliding",
+   "Tipe paraoesophageal",
+   "Tipe inguinal direk",
+   "Tipe umbilikal",
+   "Tipe femoral"
+  ],
+  "kunciIndex": 0,
+  "kunci": "Tipe sliding",
+  "rationale": "Kuliah: hernia hiatus = gaster naik melalui hiatus oesophageus, tipe sliding (tersering) atau paraoesophageal. Hernia inguinal, umbilikal, dan femoral adalah hernia dinding abdomen, bukan hernia hiatus.  —  **Diskriminator:** Hernia hiatus: sliding (tersering) vs paraoesophageal (fundus menggulung di samping oesophagus).",
+  "grup": "Oesophagus & Gaster",
+  "bahas": "Kuliah: hernia hiatus = gaster naik melalui hiatus oesophageus, tipe sliding (tersering) atau paraoesophageal. Hernia inguinal, umbilikal, dan femoral adalah hernia dinding abdomen, bukan hernia hiatus.",
+  "diskriminator": "Hernia hiatus: sliding (tersering) vs paraoesophageal (fundus menggulung di samping oesophagus).",
+  "level": "easy"
+ },
+ {
+  "n": 104,
+  "modul": "Anatomi · Intestinum Tenue",
+  "q": "Seorang perempuan 20 tahun yang berat badannya turun drastis mengeluh muntah berulang setelah makan. Pemeriksaan menunjukkan duodenum terjepit di antara dua pembuluh besar. Bagian duodenum dan pembuluhnya adalah…",
+  "opsi": [
+   "Pars superior, di antara a. gastroduodenalis dan v. portae",
+   "Pars descendens, di antara hilum ren dexter dan v. cava inferior",
+   "Pars ascendens, di antara a. mesenterica inferior dan aorta",
+   "Pars horizontalis, di antara a. mesenterica inferior dan v. cava inferior",
+   "Pars horizontalis, di antara a. mesenterica superior dan aorta"
+  ],
+  "kunciIndex": 4,
+  "kunci": "Pars horizontalis, di antara a. mesenterica superior dan aorta",
+  "rationale": "Kuliah (tabel duodenum): pars inferior/horizontalis (L3) disilang di anterior oleh a. & v. mesenterica superior dan dapat terjepit antara a. mesenterica superior dan aorta. Penurunan berat badan menghilangkan bantalan lemak di sudut a. mesenterica superior–aorta sehingga sudutnya menyempit (literatur). A. mesenterica inferior keluar lebih rendah dan tidak menyilang duodenum.  —  **Diskriminator:** Duodenum L3 lewat di 'gunting' a. mesenterica superior (depan) dan aorta (belakang).",
+  "grup": "Intestinum Tenue",
+  "bahas": "Kuliah (tabel duodenum): pars inferior/horizontalis (L3) disilang di anterior oleh a. & v. mesenterica superior dan dapat terjepit antara a. mesenterica superior dan aorta. Penurunan berat badan menghilangkan bantalan lemak di sudut a. mesenterica superior–aorta sehingga sudutnya menyempit (literatur). A. mesenterica inferior keluar lebih rendah dan tidak menyilang duodenum.",
+  "diskriminator": "Duodenum L3 lewat di 'gunting' a. mesenterica superior (depan) dan aorta (belakang).",
+  "level": "hard"
+ },
+ {
+  "n": 105,
+  "modul": "Anatomi · Intestinum Tenue",
+  "q": "Seorang anak 2 tahun buang air besar berdarah merah tanpa nyeri. Ditemukan kantong buntu di ileum ±60 cm dari valva ileocaecalis yang berisi mukosa gaster ektopik. Kelainan ini merupakan sisa…",
+  "opsi": [
+   "Urachus (allantois)",
+   "Ductus vitellinus (omphaloentericus)",
+   "Ductus thyroglossus",
+   "Ductus venosus",
+   "Ductus arteriosus"
+  ],
+  "kunciIndex": 1,
+  "kunci": "Ductus vitellinus (omphaloentericus)",
+  "rationale": "Kuliah (slide jejunum–ileum): divertikel Meckel di ileum, 'aturan 2' (±2 % populasi, ±60 cm dari valva ileocaecalis, ±5 cm), sisa ductus vitellinus; dapat menyerupai appendicitis atau berdarah pada anak bila berisi mukosa gaster ektopik. Urachus adalah sisa allantois di dinding vesica urinaria, bukan di ileum.  —  **Diskriminator:** Kantong di ileum dengan mukosa gaster = Meckel = sisa ductus vitellinus.",
+  "grup": "Intestinum Tenue",
+  "bahas": "Kuliah (slide jejunum–ileum): divertikel Meckel di ileum, 'aturan 2' (±2 % populasi, ±60 cm dari valva ileocaecalis, ±5 cm), sisa ductus vitellinus; dapat menyerupai appendicitis atau berdarah pada anak bila berisi mukosa gaster ektopik. Urachus adalah sisa allantois di dinding vesica urinaria, bukan di ileum.",
+  "diskriminator": "Kantong di ileum dengan mukosa gaster = Meckel = sisa ductus vitellinus.",
+  "level": "hard"
+ },
+ {
+  "n": 106,
+  "modul": "Anatomi · Intestinum Crassum",
+  "q": "Taeniae coli di bagian distal menyebar dan berlanjut menjadi lapisan otot polos longitudinal yang utuh pada…",
+  "opsi": [
+   "Caecum",
+   "Colon ascendens",
+   "Canalis analis",
+   "Rectum",
+   "Colon descendens"
+  ],
+  "kunciIndex": 3,
+  "kunci": "Rectum",
+  "rationale": "**[UB asli · UB 1.3 #5]** Kuliah: taeniae coli adalah tiga pita otot longitudinal, ciri khas intestinum crassum; rectum TIDAK memiliki taeniae, haustra, dan appendices omentales. Taeniae menghilang karena menyebar menjadi lapisan longitudinal yang utuh mulai peralihan rectosigmoid (literatur). Caecum dan colon masih memiliki taeniae sebagai pita terpisah; di proksimal, taeniae menyatu di pangkal appendix. Kunci kating (rektum) sesuai; batang soal dirapikan.  —  **Diskriminator:** Taeniae ada = colon/caecum; taeniae menyatu jadi lapisan utuh = rectum (dan appendix).",
+  "grup": "Intestinum Crassum",
+  "bahas": "**[UB asli · UB 1.3 #5]** Kuliah: taeniae coli adalah tiga pita otot longitudinal, ciri khas intestinum crassum; rectum TIDAK memiliki taeniae, haustra, dan appendices omentales. Taeniae menghilang karena menyebar menjadi lapisan longitudinal yang utuh mulai peralihan rectosigmoid (literatur). Caecum dan colon masih memiliki taeniae sebagai pita terpisah; di proksimal, taeniae menyatu di pangkal appendix. Kunci kating (rektum) sesuai; batang soal dirapikan.",
+  "diskriminator": "Taeniae ada = colon/caecum; taeniae menyatu jadi lapisan utuh = rectum (dan appendix).",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #5"
+ },
+ {
+  "n": 107,
+  "modul": "Anatomi · Intestinum Crassum",
+  "q": "Pada foto polos abdomen, usus halus yang distensi dibedakan dari colon karena…",
+  "opsi": [
+   "Haustra melintasi seluruh lebar lumen, sedangkan plicae circulares tidak",
+   "Usus halus tampak memiliki tiga pita taeniae coli di dindingnya",
+   "Plicae circulares melintasi seluruh lebar lumen, sedangkan haustra tidak",
+   "Usus halus tampak bergelembung karena appendices omentales",
+   "Plicae circulares hanya tampak di colon, tidak di usus halus"
+  ],
+  "kunciIndex": 2,
+  "kunci": "Plicae circulares melintasi seluruh lebar lumen, sedangkan haustra tidak",
+  "rationale": "Kuliah (notes slide ciri intestinum crassum): pada foto polos, haustra tidak melintasi seluruh lebar lumen, sedangkan plicae circulares usus halus melintasi seluruh lumen (gambaran tumpukan koin). Taeniae, haustra, dan appendices omentales adalah ciri colon, bukan usus halus.  —  **Diskriminator:** Garis melintang PENUH = usus halus (plicae); garis TIDAK penuh = colon (haustra).",
+  "grup": "Intestinum Crassum",
+  "bahas": "Kuliah (notes slide ciri intestinum crassum): pada foto polos, haustra tidak melintasi seluruh lebar lumen, sedangkan plicae circulares usus halus melintasi seluruh lumen (gambaran tumpukan koin). Taeniae, haustra, dan appendices omentales adalah ciri colon, bukan usus halus.",
+  "diskriminator": "Garis melintang PENUH = usus halus (plicae); garis TIDAK penuh = colon (haustra).",
+  "level": "hard"
+ },
+ {
+  "n": 108,
+  "modul": "Anatomi · Intestinum Crassum",
+  "q": "Flexura coli sinistra rentan mengalami kolitis iskemik karena…",
+  "opsi": [
+   "Merupakan watershed area perdarahan arteri midgut dan hindgut",
+   "Merupakan flexura terendah sehingga darah mudah tertahan",
+   "Hanya diperdarahi a. colica dextra yang berupa end artery",
+   "Terletak intraperitoneal sehingga mudah terpuntir",
+   "Diperdarahi langsung truncus coeliacus yang sering tersumbat"
+  ],
+  "kunciIndex": 0,
+  "kunci": "Merupakan watershed area perdarahan arteri midgut dan hindgut",
+  "rationale": "Kuliah (notes slide perjalanan colon): flexura coli sinistra adalah watershed area perdarahan arteri sehingga rentan kolitis iskemik — daerah perbatasan cabang a. mesenterica superior (a. colica media) dan a. mesenterica inferior (a. colica sinistra). Flexura sinistra justru LEBIH TINGGI dari flexura dextra, di bawah lien.  —  **Diskriminator:** Iskemia suka daerah perbatasan dua arteri (watershed).",
+  "grup": "Intestinum Crassum",
+  "bahas": "Kuliah (notes slide perjalanan colon): flexura coli sinistra adalah watershed area perdarahan arteri sehingga rentan kolitis iskemik — daerah perbatasan cabang a. mesenterica superior (a. colica media) dan a. mesenterica inferior (a. colica sinistra). Flexura sinistra justru LEBIH TINGGI dari flexura dextra, di bawah lien.",
+  "diskriminator": "Iskemia suka daerah perbatasan dua arteri (watershed).",
+  "level": "medium"
+ },
+ {
+  "n": 109,
+  "modul": "Anatomi · Intestinum Crassum",
+  "q": "Menurut kuliah, kontinensia feses dijaga terutama oleh kedua sfingter ani dan…",
+  "opsi": [
+   "Plicae transversae recti di ampulla recti",
+   "Taeniae coli yang berlanjut ke canalis analis",
+   "Lig. suspensorium duodeni (Treitz)",
+   "Valva ileocaecalis di ujung ileum",
+   "Sudut anorektal yang dibentuk m. puborectalis"
+  ],
+  "kunciIndex": 4,
+  "kunci": "Sudut anorektal yang dibentuk m. puborectalis",
+  "rationale": "Kuliah (slide rectum dan canalis analis): m. puborectalis membentuk sudut anorektal; notes: kontinensia feses dijaga terutama oleh sudut anorektal dan kedua sfingter. Plicae transversae recti (±3) ada di rectum, tetapi tidak disebut sebagai mekanisme kontinensia.  —  **Diskriminator:** Puborectalis = 'tali gendongan' yang menekuk rectum menjadi sudut anorektal.",
+  "grup": "Intestinum Crassum",
+  "bahas": "Kuliah (slide rectum dan canalis analis): m. puborectalis membentuk sudut anorektal; notes: kontinensia feses dijaga terutama oleh sudut anorektal dan kedua sfingter. Plicae transversae recti (±3) ada di rectum, tetapi tidak disebut sebagai mekanisme kontinensia.",
+  "diskriminator": "Puborectalis = 'tali gendongan' yang menekuk rectum menjadi sudut anorektal.",
+  "level": "medium"
+ },
+ {
+  "n": 110,
+  "modul": "Anatomi · Integrasi Klinis",
+  "q": "Cabang a. mesenterica inferior menurut kuliah adalah…",
+  "opsi": [
+   "A. colica dextra, a. colica media, dan a. ileocolica",
+   "A. colica sinistra, aa. sigmoideae, dan a. rectalis superior",
+   "A. gastrica sinistra, a. splenica, dan a. hepatica communis",
+   "A. colica sinistra, a. colica media, dan a. rectalis inferior",
+   "Aa. jejunales, aa. ileales, dan a. pancreaticoduodenalis inferior"
+  ],
+  "kunciIndex": 1,
+  "kunci": "A. colica sinistra, aa. sigmoideae, dan a. rectalis superior",
+  "rationale": "Kuliah (slide tiga cabang ventral aorta abdominalis): truncus coeliacus (T12) → a. gastrica sinistra, a. splenica, a. hepatica communis; a. mesenterica superior (L1) → a. pancreaticoduodenalis inferior, aa. jejunales et ileales, a. ileocolica, a. colica dextra, a. colica media; a. mesenterica inferior (L3) → a. colica sinistra, aa. sigmoideae, a. rectalis superior. A. rectalis inferior berasal dari a. pudenda interna.  —  **Diskriminator:** Colica media = SMA (midgut); colica sinistra = IMA (hindgut).",
+  "grup": "Integrasi Klinis",
+  "bahas": "Kuliah (slide tiga cabang ventral aorta abdominalis): truncus coeliacus (T12) → a. gastrica sinistra, a. splenica, a. hepatica communis; a. mesenterica superior (L1) → a. pancreaticoduodenalis inferior, aa. jejunales et ileales, a. ileocolica, a. colica dextra, a. colica media; a. mesenterica inferior (L3) → a. colica sinistra, aa. sigmoideae, a. rectalis superior. A. rectalis inferior berasal dari a. pudenda interna.",
+  "diskriminator": "Colica media = SMA (midgut); colica sinistra = IMA (hindgut).",
+  "level": "easy"
+ },
+ {
+  "n": 111,
+  "modul": "Anatomi · Integrasi Klinis",
+  "q": "V. mesenterica inferior menurut kuliah umumnya bermuara ke…",
+  "opsi": [
+   "V. cava inferior",
+   "V. renalis sinistra",
+   "V. splenica",
+   "V. mesenterica superior di depan duodenum",
+   "V. iliaca communis sinistra"
+  ],
+  "kunciIndex": 2,
+  "kunci": "V. splenica",
+  "rationale": "Kuliah (slide sistem vena porta): v. portae hepatis dibentuk di belakang collum pancreatis oleh v. mesenterica superior dan v. splenica; v. mesenterica inferior umumnya bermuara ke v. splenica. Variasi muara ke v. mesenterica superior ada, tetapi bukan pola umum menurut kuliah. V. cava inferior adalah sistem sistemik, bukan porta.  —  **Diskriminator:** Semua vena usus mengalir ke sistem porta; IMV menumpang v. splenica.",
+  "grup": "Integrasi Klinis",
+  "bahas": "Kuliah (slide sistem vena porta): v. portae hepatis dibentuk di belakang collum pancreatis oleh v. mesenterica superior dan v. splenica; v. mesenterica inferior umumnya bermuara ke v. splenica. Variasi muara ke v. mesenterica superior ada, tetapi bukan pola umum menurut kuliah. V. cava inferior adalah sistem sistemik, bukan porta.",
+  "diskriminator": "Semua vena usus mengalir ke sistem porta; IMV menumpang v. splenica.",
+  "level": "medium"
+ },
+ {
+  "n": 112,
+  "modul": "Anatomi · Integrasi Klinis",
+  "q": "Pernyataan yang BENAR tentang aorta abdominalis adalah…",
+  "opsi": [
+   "Terletak di lateral corpus vertebrae, sejajar processus transversus",
+   "Terletak di kanan garis tengah, di sisi kanan v. cava inferior",
+   "Masuk abdomen melalui hiatus oesophageus setinggi T10",
+   "Terletak di anterior corpus vertebrae, sedikit di kiri garis tengah",
+   "Mempercabangkan a. mesenterica inferior setinggi L1"
+  ],
+  "kunciIndex": 3,
+  "kunci": "Terletak di anterior corpus vertebrae, sedikit di kiri garis tengah",
+  "rationale": "**[UB asli · UB 1.3 #71]** Aorta abdominalis masuk melalui hiatus aorticus setinggi T12, berjalan di depan corpus vertebrae lumbales sedikit di kiri garis tengah, dengan v. cava inferior di sebelah kanannya, lalu bercabang menjadi aa. iliacae communes setinggi L4 (literatur). Kuliah: cabang ventralnya truncus coeliacus (T12), a. mesenterica superior (L1), a. mesenterica inferior (L3). Ruptur aneurismanya menimbulkan syok hipovolemik (literatur). **Catatan:** batang soal kating rancu ('Arteri abdominalis, fakta yang salah?') dan hanya memuat dua opsi; kuncinya 'terletak di lateralis vertebrae' sebagai pernyataan salah. Soal dirapikan menjadi pertanyaan pernyataan benar dengan pokok yang sama: aorta di ANTERIOR, bukan lateral, corpus vertebrae.  —  **Diskriminator:** Aorta di depan-kiri corpus vertebrae; VCI di depan-kanan.",
+  "grup": "Integrasi Klinis",
+  "bahas": "**[UB asli · UB 1.3 #71]** Aorta abdominalis masuk melalui hiatus aorticus setinggi T12, berjalan di depan corpus vertebrae lumbales sedikit di kiri garis tengah, dengan v. cava inferior di sebelah kanannya, lalu bercabang menjadi aa. iliacae communes setinggi L4 (literatur). Kuliah: cabang ventralnya truncus coeliacus (T12), a. mesenterica superior (L1), a. mesenterica inferior (L3). Ruptur aneurismanya menimbulkan syok hipovolemik (literatur). **Catatan:** batang soal kating rancu ('Arteri abdominalis, fakta yang salah?') dan hanya memuat dua opsi; kuncinya 'terletak di lateralis vertebrae' sebagai pernyataan salah. Soal dirapikan menjadi pertanyaan pernyataan benar dengan pokok yang sama: aorta di ANTERIOR, bukan lateral, corpus vertebrae.",
+  "diskriminator": "Aorta di depan-kiri corpus vertebrae; VCI di depan-kanan.",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #71"
  }
 ];
