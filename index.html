@@ -472,6 +472,7 @@
     </div>
 
     <!-- Lapis 1: sumber materi. Lapis 2: mata kuliah. Pilihan disimpan di app.b13. -->
+    <div id="b13ub"></div>
     <div class="b3seg" role="tablist" aria-label="Sumber materi" id="b13src"></div>
     <div class="b3mtabs" role="tablist" aria-label="Mata kuliah" id="b13mapel"></div>
     <div id="b13panel" role="tabpanel"></div>
@@ -494,6 +495,8 @@
       <select id="fModul"></select>
       <span id="fPolaWrap" hidden><label class="flab" for="fPola">Pola</label>
       <select id="fPola"></select></span>
+      <span id="fLevelWrap" hidden><label class="flab" for="fLevel">Tingkat</label>
+      <select id="fLevel"></select></span>
       <span class="fcount" id="fCount"></span>
     </div>
 
@@ -563,6 +566,16 @@
 <script src="data/ub-1-3-dosen-fisio.js"></script>
 <script src="data/ub-1-3-dosen-histo-git.js"></script>
 <script src="data/ub-1-3-dosen-histo-acc.js"></script>
+<script src="data/ub-1-3-ub-asli.js"></script>
+<script src="data/ub-1-3-dosen-fisio-acc.js"></script>
+<script src="data/ub-1-3-dosen-absorpsi.js"></script>
+<script src="data/ub-1-3-dosen-xenobiotik.js"></script>
+<script src="data/ub-1-3-dosen-vitmin.js"></script>
+<script src="data/ub-1-3-dosen-nukleat-porfirin.js"></script>
+<script src="data/ub-1-3-dosen-protein.js"></script>
+<script src="data/ub-1-3-dosen-lipid.js"></script>
+<script src="data/ub-1-3-dosen-regulasi.js"></script>
+<script src="data/ub-1-3-dosen-anat-acc.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
 <script>
@@ -614,18 +627,38 @@ const QUIZZES = [
     jumlahSoal:105, status:"siap", kind:"internal", sembunyi:true },
   { id:"ub-1-3-post-histo", judul:"Posttest Histologi GIT (naskah asli)", topik:"Anconeus 2021 + kompilasi \u00b7 50 soal",
     jumlahSoal:50, status:"siap", kind:"internal", sembunyi:true },
-  { id:"ub-1-3-dosen-anat", judul:"Anatomi Tractus Digestivus (materi dosen)", topik:"Blok 1.3 \u00b7 Siti Munawaroh \u00b7 97 soal",
-    jumlahSoal:97, status:"siap", kind:"internal", sembunyi:true },
-  { id:"ub-1-3-dosen-metkh", judul:"Metabolisme Karbohidrat (materi dosen)", topik:"Blok 1.3 \u00b7 Jarot Subandono \u00b7 61 soal",
-    jumlahSoal:61, status:"siap", kind:"internal", sembunyi:true },
-  { id:"ub-1-3-dosen-pencernaan", judul:"Biokimia Pencernaan (materi dosen)", topik:"Blok 1.3 \u00b7 Jarot Subandono \u00b7 64 soal",
-    jumlahSoal:64, status:"siap", kind:"internal", sembunyi:true },
-  { id:"ub-1-3-dosen-fisio", judul:"Faal Sistem Pencernaan (materi dosen)", topik:"Blok 1.3 \u00b7 Sinu Andhi Jusup \u00b7 97 soal",
-    jumlahSoal:97, status:"siap", kind:"internal", sembunyi:true },
-  { id:"ub-1-3-dosen-histo-git", judul:"Histologi Tractus Digestivus (materi dosen)", topik:"Blok 1.3 \u00b7 Suyatmi \u00b7 63 soal",
-    jumlahSoal:63, status:"siap", kind:"internal", sembunyi:true },
-  { id:"ub-1-3-dosen-histo-acc", judul:"Histologi Organa Assesoria (materi dosen)", topik:"Blok 1.3 \u00b7 Lies \u00b7 47 soal",
-    jumlahSoal:47, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-anat", judul:"Anatomi Tractus Digestivus (materi dosen)", topik:"Blok 1.3 \u00b7 Siti Munawaroh \u00b7 112 soal",
+    jumlahSoal:112, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-metkh", judul:"Metabolisme Karbohidrat (materi dosen)", topik:"Blok 1.3 \u00b7 Jarot Subandono \u00b7 85 soal",
+    jumlahSoal:85, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-pencernaan", judul:"Biokimia Pencernaan (materi dosen)", topik:"Blok 1.3 \u00b7 Jarot Subandono \u00b7 85 soal",
+    jumlahSoal:85, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-fisio", judul:"Mekanika Saluran Pencernaan (materi dosen)", topik:"Blok 1.3 \u00b7 Sinu Andhi Jusup \u00b7 107 soal",
+    jumlahSoal:107, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-histo-git", judul:"Histologi Tractus Digestivus (materi dosen)", topik:"Blok 1.3 \u00b7 Suyatmi \u00b7 83 soal",
+    jumlahSoal:83, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-histo-acc", judul:"Histologi Organa Assesoria (materi dosen)", topik:"Blok 1.3 \u00b7 Lies \u00b7 80 soal",
+    jumlahSoal:80, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-anat-acc", judul:"Anatomi Organa Digestiva Accessoria (materi dosen)", topik:"Blok 1.3 \u00b7 Muthmainah \u00b7 89 soal",
+    jumlahSoal:89, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-regulasi", judul:"Regulasi Metabolisme (materi dosen)", topik:"Blok 1.3 \u00b7 Sri Wulandari \u00b7 87 soal",
+    jumlahSoal:87, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-lipid", judul:"Metabolisme Lipid (materi dosen)", topik:"Blok 1.3 \u00b7 Ida \u00b7 88 soal",
+    jumlahSoal:88, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-protein", judul:"Metabolisme Protein (materi dosen)", topik:"Blok 1.3 \u00b7 Jarot Subandono \u00b7 85 soal",
+    jumlahSoal:85, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-nukleat-porfirin", judul:"Metabolisme Asam Nukleat & Porfirin (materi dosen)", topik:"Blok 1.3 \u00b7 Veronika Ika Budiastuti \u00b7 83 soal",
+    jumlahSoal:83, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-vitmin", judul:"Metabolisme Vitamin & Mineral (materi dosen)", topik:"Blok 1.3 \u00b7 Danus Hermawan \u00b7 90 soal",
+    jumlahSoal:90, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-xenobiotik", judul:"Xenobiotik & Metabolisme Redoks (materi dosen)", topik:"Blok 1.3 \u00b7 Ida \u00b7 85 soal",
+    jumlahSoal:85, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-absorpsi", judul:"Absorpsi & Pengaturan Saraf-Hormon (materi dosen)", topik:"Blok 1.3 \u00b7 Sinu Andhi Jusup \u00b7 83 soal",
+    jumlahSoal:83, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-dosen-fisio-acc", judul:"Fisiologi Organa Accessoria (materi dosen)", topik:"Blok 1.3 \u00b7 Sri Wulandari \u00b7 88 soal",
+    jumlahSoal:88, status:"siap", kind:"internal", sembunyi:true },
+  { id:"ub-1-3-ub-asli", judul:"UB 1.3 kakak tingkat (naskah asli)", topik:"Blok 1.3 \u00b7 semua mata kuliah \u00b7 105 soal",
+    jumlahSoal:105, status:"siap", kind:"internal", sembunyi:true },
   { id:"recall-blok-1-1", judul:"Recall Integratif Blok 1.1", topik:"Blok 1.1 · 10 modul",
     jumlahSoal:100, status:"siap", kind:"internal" },
   { id:"hemoglobinopati", judul:"Hemoglobinopati", topik:"Genetika Molekuler",
@@ -822,6 +855,7 @@ function loadQuizStore(id){
   if(typeof st.ppt !== "string") st.ppt = "*";      // filter per-PPT (tab Blok 1.2)
   if(typeof st.pola !== "string") st.pola = "*";    // filter per-pola soal
   if(typeof st.only !== "string") st.only = "*";    // *|todo|wrong|flag
+  if(typeof st.level !== "string") st.level = "*";  // filter tingkat kesulitan: *|easy|medium|hard
   if(!Array.isArray(st.undo)) st.undo = [];        // riwayat utk tombol Pulihkan (maks 3)
   return st;
 }
@@ -837,6 +871,7 @@ function scopeLabel(){
   if(st.ppt   !== "*") b.push("PPT " + st.ppt);
   if(st.modul !== "*") b.push(st.modul);
   if(st.pola  !== "*") b.push("pola " + st.pola);
+  if(st.level !== "*") b.push("tingkat " + (LEVEL_LABEL[st.level] || st.level));
   if(st.only  !== "*") b.push({todo:"belum dikerjakan", wrong:"pernah salah", flag:"ditandai"}[st.only] || st.only);
   return b.length ? b.join(" \u00b7 ") : "SEMUA PPT";
 }
@@ -876,6 +911,7 @@ function filteredIdx(){
     if(st.modul !== "*" && it.modul !== st.modul) return false;
     if(st.ppt   !== "*" && String(it.ppt)  !== st.ppt)  return false;
     if(st.pola  !== "*" && String(it.pola) !== st.pola) return false;
+    if(st.level !== "*" && it.level !== st.level) return false;
     if(st.only !== "*"){
       const rec = st.answers[it.n];
       if(st.only === "todo"  && rec) return false;
@@ -956,7 +992,27 @@ function buildExtraFilters(){
     if(!c.has(P.st.pola)) P.st.pola = "*";
     sel.value = P.st.pola;
   } else P.st.pola = "*";
+
+  // Tingkat kesulitan: hanya tampil kalau bank punya field level (bank materi dosen 1.3).
+  const punyaLevel = P.bank.some(it => it.level != null);
+  $("#fLevelWrap").hidden = !punyaLevel;
+  if(punyaLevel){
+    const sel = $("#fLevel"); sel.innerHTML = "";
+    const c = new Map();
+    P.bank.forEach(it => { if(it.level) c.set(it.level, (c.get(it.level) || 0) + 1); });
+    const all = document.createElement("option");
+    all.value = "*"; all.textContent = "Semua tingkat (" + P.bank.length + ")";
+    sel.appendChild(all);
+    ["easy","medium","hard"].filter(k => c.has(k)).forEach(k => {
+      const o = document.createElement("option");
+      o.value = k; o.textContent = LEVEL_LABEL[k] + " (" + c.get(k) + ")";
+      sel.appendChild(o);
+    });
+    if(!c.has(P.st.level)) P.st.level = "*";
+    sel.value = P.st.level;
+  } else P.st.level = "*";
 }
+const LEVEL_LABEL = { easy:"Easy", medium:"Medium", hard:"Hard" };
 
 function buildGrid(){
   const grid = $("#grid");
@@ -1011,6 +1067,10 @@ function renderStage(){
   if(P.st.modul === "*"){
     const md = document.createElement("span"); md.className = "qmod";
     md.textContent = it.modul.split(":")[0]; head.appendChild(md);
+  }
+  if(it.level && P.st.level === "*"){
+    const lv = document.createElement("span"); lv.className = "qmod";
+    lv.textContent = LEVEL_LABEL[it.level] || it.level; head.appendChild(lv);
   }
   if(reveal){
     const st = document.createElement("span");
@@ -1182,6 +1242,7 @@ function gantiFilter(key, val){
 }
 $("#fPpt").addEventListener("change", e => gantiFilter("ppt", e.target.value));
 $("#fPola").addEventListener("change", e => gantiFilter("pola", e.target.value));
+$("#fLevel").addEventListener("change", e => gantiFilter("level", e.target.value));
 
 $("#tFlagFilter").addEventListener("click", e => {
   if(!P) return;
@@ -1281,7 +1342,7 @@ function startQuiz(id, preset){
   markOpened(id);
 
   if(preset){
-    ["ppt","pola","modul","only"].forEach(k => {
+    ["ppt","pola","modul","only","level"].forEach(k => {
       if(preset[k] != null){ P.st[k] = String(preset[k]); }
     });
     saveQuiz();
@@ -1492,23 +1553,32 @@ const B13 = {
       asli:[ { id:"ub-1-3-resp-anat",     nama:"Responsi Anatomi 1.3",       ket:"isian diubah ke pilihan ganda" },
              { id:"ub-1-3-resp-anat-fix", nama:"Soal Responsi Anatomi FIX",  ket:"isian diubah ke pilihan ganda" },
              { id:"ub-1-3-pre-digest",    nama:"Pretes Digestivus Inferior", ket:"3 pembahasan sumber dikoreksi" } ],
-      dosen:[ { id:"ub-1-3-dosen-anat", nama:"Anatomi Tractus Digestivus", ket:"Siti Munawaroh: fore/mid/hindgut, cavum oris–anus, porta, nyeri alih" } ] },
-    { key:"biokim", nama:"Biokimia", topik:"Lipid, karbohidrat & pencernaan",
+      dosen:[ { id:"ub-1-3-dosen-anat", nama:"Anatomi Tractus Digestivus", ket:"Siti Munawaroh: fore/mid/hindgut, cavum oris–anus, porta, nyeri alih" },
+             { id:"ub-1-3-dosen-anat-acc", nama:"Anatomi Organa Digestiva Accessoria", ket:"dentes, lingua, glandula saliva, hepar, vesica fellea, pancreas" } ] },
+    { key:"biokim", nama:"Biokimia", topik:"Pencernaan, metabolisme makro-mikro & xenobiotik",
       aslab:[ { id:"ub-1-3-responsi-biokim", nama:"Responsi Biokimia",
                 ket:"4 PPT aslab: teori & praktikum lipid, teori & praktikum karbohidrat" } ],
       asli:[ { id:"ub-1-3-resp-asli", nama:"Responsi Biokimia 1.3", ket:"naskah responsi" },
              { id:"ub-1-3-azytralis", nama:"AZYTRALIS 2022",        ket:"responsi + pembahasan" },
              { id:"ub-1-3-latsol",    nama:"LATSOL Pre-Test 2026",  ket:"latihan soal pretest" } ],
-      dosen:[ { id:"ub-1-3-dosen-metkh", nama:"Metabolisme Karbohidrat", ket:"Jarot S.: glukoneogenesis, siklus Krebs, gula darah, DM" },
-             { id:"ub-1-3-dosen-pencernaan", nama:"Biokimia Pencernaan", ket:"Jarot S.: enzim, zimogen, protease, empedu, absorpsi" } ] },
-    { key:"fisio", nama:"Fisiologi", topik:"Termoregulasi & faal pencernaan",
+      dosen:[ { id:"ub-1-3-dosen-pencernaan", nama:"Biokimia Pencernaan", ket:"Jarot S.: enzim, zimogen, protease, empedu, absorpsi" },
+             { id:"ub-1-3-dosen-metkh", nama:"Metabolisme Karbohidrat", ket:"Jarot S.: glukoneogenesis, siklus Krebs, gula darah, DM" },
+             { id:"ub-1-3-dosen-regulasi", nama:"Regulasi Metabolisme", ket:"makan vs puasa, insulin–glukagon, enzim kunci, integrasi organ" },
+             { id:"ub-1-3-dosen-lipid", nama:"Metabolisme Lipid", ket:"Ida: beta-oksidasi, benda keton, lipoprotein, kolesterol" },
+             { id:"ub-1-3-dosen-protein", nama:"Metabolisme Protein", ket:"Jarot S.: transaminasi, siklus urea, asam amino glukogenik/ketogenik" },
+             { id:"ub-1-3-dosen-nukleat-porfirin", nama:"Asam Nukleat & Porfirin", ket:"sintesis heme, bilirubin & ikterus, porfiria; purin–pirimidin" },
+             { id:"ub-1-3-dosen-vitmin", nama:"Vitamin & Mineral", ket:"Danus: vitamin larut air, larut lemak, mineral" },
+             { id:"ub-1-3-dosen-xenobiotik", nama:"Xenobiotik & Redoks", ket:"Ida: fase I–II, sitokrom P450, konjugasi, radikal bebas, antioksidan" } ] },
+    { key:"fisio", nama:"Fisiologi", topik:"Termoregulasi, faal pencernaan & organa accessoria",
       aslab:[ { id:"ub-1-3-responsi-fisio", nama:"Responsi Fisiologi",
                 ket:"3 PPT aslab: termoregulasi, praktikum, kelainan termoregulasi" } ],
       asli:[ { id:"ub-1-3-pre-termo", nama:"Pretest Termoregulasi",      ket:"kunci disorot di sumber" },
              { id:"ub-1-3-pre-2021",  nama:"Pretest Anconeus 2021",      ket:"kunci + pembahasan" },
              { id:"ub-1-3-pre-2023",  nama:"Pretest Fisiologi 2023",     ket:"kunci + pembahasan" },
              { id:"ub-1-3-pre-2018",  nama:"Pretest Termoregulasi 2018", ket:"tanpa kunci, hasil analisis" } ],
-      dosen:[ { id:"ub-1-3-dosen-fisio", nama:"Faal Sistem Pencernaan", ket:"Sinu Andhi: motilitas, hormon GI, sekresi lambung, absorpsi" } ] },
+      dosen:[ { id:"ub-1-3-dosen-fisio", nama:"Mekanika Saluran Pencernaan", ket:"Sinu Andhi: motilitas, sekresi lambung, usus, kolon & defekasi" },
+             { id:"ub-1-3-dosen-absorpsi", nama:"Absorpsi & Pengaturan Saraf-Hormon", ket:"Sinu Andhi: persarafan, hormon GI, refleks, digesti & absorpsi" },
+             { id:"ub-1-3-dosen-fisio-acc", nama:"Fisiologi Organa Accessoria", ket:"Sri Wulandari: saliva, pankreas eksokrin, hati & empedu" } ] },
     { key:"histo", nama:"Histologi", topik:"GIT & organa assesoria",
       panduan:{ href:"histologi-1-3.html", judul:"Panduan belajar histologi",
                 ket:"Peta bobot posttest, tabel pembanding per preparat, algoritma identifikasi, koreksi sumber" },
@@ -1521,7 +1591,8 @@ const B13 = {
       asli:[ { id:"ub-1-3-post-histo", nama:"Posttest Histologi GIT", ket:"Anconeus 2021 + kompilasi, 4 kunci kating dikoreksi" } ],
       dosen:[ { id:"ub-1-3-dosen-histo-git", nama:"Histologi Tractus Digestivus", ket:"Suyatmi: mulut–anus, sel enteroendokrin, GALT" },
              { id:"ub-1-3-dosen-histo-acc", nama:"Histologi Organa Assesoria", ket:"Lies: kelenjar saliva, hepar, vesica fellea, pankreas" } ] }
-  ]
+  ],
+  ub:[ { id:"ub-1-3-ub-asli", nama:"Naskah UB 1.3 kakak tingkat", ket:"105 soal semua mata kuliah, pakai sebagai try out; kunci kating yang keliru dikoreksi" } ]
 };
 const B13_ASLI_NOTE = "Disajikan apa adanya. Banyak butir di sumber tidak memuat opsi lengkap dan beberapa kuncinya " +
   "bertentangan dengan PPT, jadi tiap soal mencatat apakah opsinya utuh dari sumber dan dari mana kuncinya berasal.";
@@ -1583,12 +1654,16 @@ function b13set(patch){
 function renderB13(){
   const st = b13state();
   const srcList = m => st.src === "aslab" ? m.aslab.concat(m.asli) : m.dosen;
-  const all = B13.mapel.reduce((a, m) => a.concat(m.aslab, m.asli, m.dosen), []);
+  const all = B13.mapel.reduce((a, m) => a.concat(m.aslab, m.asli, m.dosen), []).concat(B13.ub);
   const tot = b13sum(all);
   const nBank = all.filter(b => bankOf(b.id)).length;
   $("#b13sub").textContent = tot.total
     ? tot.total + " soal · " + nBank + " bank · " + Math.round(tot.dik / tot.total * 100) + "% dikerjakan"
     : "Belum ada soal. Bank akan muncul setelah PPT-nya diolah.";
+
+  /* Naskah UB kating: lintas mata kuliah, jadi di atas tab */
+  const ub = $("#b13ub"); ub.innerHTML = "";
+  if(B13.ub.some(b => bankOf(b.id))) ub.appendChild(b13group("Naskah UB 1.3 kakak tingkat", B13.ub, true));
 
   /* Lapis 1: sumber */
   const seg = $("#b13src"); seg.innerHTML = "";
