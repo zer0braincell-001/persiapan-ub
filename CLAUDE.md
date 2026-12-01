@@ -144,6 +144,12 @@ abdomen dr. Muthmainah TIDAK dikirim, hanya tercakup bank aslab) · 3 Mekanika �
   Fisio accessoria — triad porta "hepatic vein", pepsinogen sebagai zimogen pankreas. Absorpsi — misel = emulsifikasi, dua set angka
   absorpsi air. Anatomi accessoria — rumus gigi susu, VF "menghasilkan kalsium". Histo assesoria — gastrin "hormon pulau Langerhans".
 - Berkas sumber tidak disimpan di repo (sama seperti sebelumnya). Generator per bank ada di scratchpad sesi, tidak di repo.
+- **Kurikulum berubah mulai angkatan 25 (info user, 1 Des 2026):** naskah kating angkatan SEBELUM 25 memuat farmakologi, sedangkan
+  mulai angkatan 25 blok ini tidak ada farmakologi. Jadi naskah angkatan lama kurang relevan: butir farmakologinya jangan dijadikan
+  peta bobot atau soal, dan naskah angkatan 25 diprioritaskan. Naskah PEMBAHASAN UB 1.3 tampaknya angkatan 25 (mengutip materi 2025/2026).
+  Naskah responsi/pretest 1.3 yang sudah ada (2018–2023) praktis tanpa butir farmakologi, jadi tidak ada yang dibuang.
+- Berkas `notes Anatomi Organa digestivus assesoria-2024 2.pdf` yang dikirim belakangan identik (md5 `bd1cfd34…`) dengan versi "1"
+  yang sudah dipakai `dosen-anat-acc`.
 
 ### Bank materi dosen Blok 1.3 (`ub-1-3-dosen-*`) — 12 Nov 2026
 Satu bank per berkas dosen, **masing-masing < 100 soal** (permintaan user: "dibawah 100", prioritas soal yang kalau
