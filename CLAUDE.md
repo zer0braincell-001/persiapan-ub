@@ -37,6 +37,16 @@ jadi satu `id` = satu catatan jawaban. Dengan filter, soal yang dijawab di view 
 terhitung juga di "Semua PPT". Kalau tiap PPT dibuat quiz terpisah, user harus mengerjakan ulang.
 
 Dimensi filter di `P.st` (semua ikut `filteredIdx()`): `modul` · `ppt` · `pola` · `only` (`*|todo|wrong|flag`) · `level` (`*|easy|medium|hard`, hanya bank yang punya field `level`).
+## Mode scroll (`st.view`) — 7 Des 2026
+Tombol `#tView` ("Mode scroll") mengganti tampilan satu-soal-per-layar dengan daftar semua soal hasil `filteredIdx()` berurutan
+(`#scrollList`, kelas `body.vscroll` menyembunyikan grid, pager, dan `#stage`). Disimpan per quiz di `st.view` (`quiz|scroll`),
+preset URL `?view=scroll`. Kartu dibuat `buildCard(bi,pos)` (dipakai juga oleh `renderStage`), dimuat bertahap per
+`SCROLL_CHUNK` = 25 lewat IntersectionObserver + tombol "Muat lagi" (bank 1213 soal tidak membekukan halaman).
+Menjawab/menandai di mode scroll hanya merender ulang kartu itu (`refreshItem`), jadi posisi scroll tetap; jawaban masuk store
+yang sama (per `n`), progres identik dengan mode kuis. `#tPeek` ("Buka semua kunci", `P.peek`, tidak disimpan) = mode baca:
+kunci + pembahasan tampil tanpa mencatat jawaban; nonaktif saat Mode Ujian belum dikoreksi (`peekOn()` memakai `revealNow()`).
+Tautan dari luar sebaiknya selalu mengirim `modul=*&level=*&only=*` juga, karena preset disimpan ke `st` dan filter lama bisa tertinggal.
+
 ## Ulangi bercakupan & Pulihkan
 Tombol **Ulangi** (`#tReset`) TIDAK menghapus seluruh bank. Ia hanya menghapus soal yang
 sedang tampil, yaitu hasil `filteredIdx()` — jadi "Ulangi" saat filter PPT 16 aktif hanya
@@ -150,6 +160,22 @@ abdomen dr. Muthmainah TIDAK dikirim, hanya tercakup bank aslab) · 3 Mekanika �
   Naskah responsi/pretest 1.3 yang sudah ada (2018–2023) praktis tanpa butir farmakologi, jadi tidak ada yang dibuang.
 - Berkas `notes Anatomi Organa digestivus assesoria-2024 2.pdf` yang dikirim belakangan identik (md5 `bd1cfd34…`) dengan versi "1"
   yang sudah dipakai `dosen-anat-acc`.
+
+### `belajar-ub-1-3.html` — ringkasan materi UB 1.3 — 7 Des 2026
+Halaman statis (permintaan user: "bagian belajar UB, mode scroll + ringkasan materi, fokus yang kemungkinan muncul").
+Ditautkan dari `B13.belajar` (dua kartu `.b3guide` di atas naskah UB dalam `#b13ub`: halaman ini + scroll naskah UB).
+- 14 section, urut menurut jumlah butir naskah UB 1.3: mekanika/absorpsi 14, porfirin 9, histo GIT 9, protein 8, xenobiotik 8,
+  biokim pencernaan 8, lipid 7, vit-mineral 7, fisio accessoria 7, histo assesoria 7, anatomi 12 (sengaja di bawah: tersebar 7 sumber),
+  regulasi 5, KH 4, asam nukleat 0. Tiap section: daftar "Pernah keluar di UB 1.3" DIRENDER dari `data/ub-1-3-ub-asli.js`
+  (atribut `data-ub` = nilai `modul` dipisah `|`), lalu konsep inti (tabel, `.rv` untuk Tutup jawaban), lalu `co bad` koreksi slide.
+- Tautan scroll dibangun dari `data-links` (`id:label`, `id@modul:label` untuk subtopik, `=href:label` untuk halaman biasa) →
+  `index.html#/quiz/<id>?view=scroll&modul=..&level=*&only=*`. Angka di label tautan (mis. "(107)") ditulis tangan; perbarui kalau bank berubah.
+- Isi ditulis dari 13 berkas yang dikirim 7 Des (11 kuliah): mekanika Sinu (md5 sama dengan 12 Nov), xenobiotik .ppt, **porfirin PDF asli
+  119 hlm** (`175dba77…`; tabel porfiria, pencetus, produk heme oksigenase, ikterus kini terbaca — bank `dosen-nukleat-porfirin` BELUM
+  diperbarui dari berkas ini), lipid .ppt 2025 (tanpa nama dosen), regulasi, KH (md5 sama), vitamin larut air/lemak, mineral, asam nukleat,
+  protein, fisio accessoria, histo assesoria (md5 sama). Biokim pencernaan, histo GIT, anatomi TIDAK dikirim: section-nya hanya butir UB +
+  tautan ke panduan/bank. Bagian dari literatur diberi tag `LIT`.
+- localStorage `persiapan-ub.belajar13.v1` = `{ _tutup, done:{<sectionId>:1} }` (kunci = id section, aman disisipi section baru).
 
 ### Bank materi dosen Blok 1.3 (`ub-1-3-dosen-*`) — 12 Nov 2026
 Satu bank per berkas dosen, **masing-masing < 100 soal** (permintaan user: "dibawah 100", prioritas soal yang kalau

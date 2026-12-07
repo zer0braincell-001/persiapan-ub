@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Belajar UB 1.3 · Ringkasan materi</title>
+<!--
+  Ringkasan materi UB Blok 1.3, diurutkan menurut bobot naskah PEMBAHASAN UB 1.3 (105 butir, data/ub-1-3-ub-asli.js).
+  Halaman mandiri (bukan view index.html) karena isinya tabel/HTML kaya yang tidak bisa lewat richText().
+  Isi tiap kuliah ditulis ulang dari berkas dosen yang dikirim 7 Des 2026 (11 kuliah). Tiga topik yang berkasnya
+  tidak dikirim sesi itu (biokimia pencernaan, histologi GIT, anatomi) hanya memuat butir UB + tautan ke panduan/bank.
+  Daftar "Pernah keluar di UB 1.3" DIRENDER dari data/ub-1-3-ub-asli.js lewat <script src> (bukan fetch), dipetakan
+  per section lewat atribut data-ub (daftar nilai field modul dipisah "|"). Menambah butir = cukup ubah bank itu.
+  Tautan "scroll" membuka engine index.html dengan ?view=scroll (mode scroll) dan reset filter modul/tingkat/only.
+  Tidak ada gambar PPT/atlas (repo public).
+  localStorage: tema dibaca dari "persiapan-ub.v1"; status "Tutup jawaban" + centang "sudah dipelajari" per section
+  (kunci = id section, bukan indeks) di "persiapan-ub.belajar13.v1".
+-->
+<style>
+  :root{--bg:#F5F3F1;--surface:#fff;--surface-2:#EFEBE7;--text:#221B1B;--muted:#6A5E5C;--border:#E2DAD5;
+    --accent:#8C2B2B;--accent-soft:#F6E4E2;--good:#2A7A50;--good-soft:#E0F0E6;--flag:#A66F12;--flag-soft:#F7ECD6;
+    --bad:#A33E36;--bad-soft:#F5E1DE;--radius:14px;--maxw:880px}
+  :root[data-theme="dark"]{--bg:#161212;--surface:#201A1A;--surface-2:#2A2222;--text:#EEE7E5;--muted:#B0A3A0;--border:#3A3030;
+    --accent:#E08A82;--accent-soft:#3A2422;--good:#6CC796;--good-soft:#1C3127;--flag:#E2B356;--flag-soft:#33291A;--bad:#E08E85;--bad-soft:#3A2220}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .top{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:1px solid var(--border)}
+  .top .in{max-width:var(--maxw);margin:0 auto;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .top a{color:var(--accent);text-decoration:none;font-weight:600}
+  .top .sp{flex:1}
+  button.tg{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer}
+  button.tg[aria-pressed="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+  main{max-width:var(--maxw);margin:0 auto;padding:12px}
+  h1{font-size:22px;margin:8px 0 4px}
+  h2{font-size:18px;margin:0;color:var(--accent)}
+  h3{font-size:15px;margin:16px 0 6px}
+  .lead{color:var(--muted);margin:0 0 12px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:14px}
+  .toc{display:flex;flex-wrap:wrap;gap:6px}
+  .toc a{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--text);text-decoration:none}
+  .toc a.done{background:var(--good-soft);color:var(--good)}
+  .toc a b{font-weight:700;color:var(--accent)}
+  .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+  table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:520px}
+  th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+  th{background:var(--surface-2)}
+  td:first-child{font-weight:600}
+  .co{border-left:4px solid var(--accent);background:var(--accent-soft);padding:8px 10px;border-radius:8px;margin:10px 0;font-size:14px}
+  .co.flag{border-color:var(--flag);background:var(--flag-soft)}
+  .co.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .co.good{border-color:var(--good);background:var(--good-soft)}
+  .tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--muted);vertical-align:1px}
+  .tag.hi{background:var(--bad-soft);color:var(--bad)}
+  .tag.md{background:var(--flag-soft);color:var(--flag)}
+  .tag.lo{background:var(--surface-2);color:var(--muted)}
+  .tag.ub{background:var(--accent);color:#fff}
+  ul,ol{padding-left:20px;margin:6px 0}
+  li{margin:3px 0}
+  .flow{counter-reset:s;list-style:none;padding:0}
+  .flow li{counter-increment:s;position:relative;padding:7px 10px 7px 40px;margin:5px 0;background:var(--surface-2);border-radius:10px}
+  .flow li::before{content:counter(s);position:absolute;left:10px;top:7px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .small{font-size:13px;color:var(--muted)}
+  .sh{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+  .sh .meta{flex:1;min-width:220px}
+  .sh .who{font-size:13px;color:var(--muted);margin-top:2px}
+  .ck{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);white-space:nowrap}
+  .links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+  .links a{font-size:13px;font-weight:600;text-decoration:none;color:var(--accent);border:1px solid var(--border);border-radius:9px;padding:6px 10px;background:var(--surface)}
+  .links a:hover{border-color:var(--accent)}
+  .ubl{list-style:none;padding:0;margin:6px 0}
+  .ubl li{padding:7px 0;border-bottom:1px dashed var(--border)}
+  .ubl li:last-child{border-bottom:0}
+  .ubl .no{display:inline-block;min-width:44px;font-size:12px;font-weight:700;color:var(--accent)}
+  .ubl .lv{font-size:11px;color:var(--muted);margin-left:4px}
+  .ubl .ans{margin:3px 0 0 44px;font-weight:600;color:var(--good)}
+  .ubl .ans .an{font-size:11px;font-weight:700;color:var(--flag);margin-left:6px}
+  .ubl details{margin:3px 0 0 44px;font-size:13px;color:var(--muted)}
+  .ubl summary{cursor:pointer;font-size:12.5px}
+  .bars{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;font-size:13.5px}
+  .bars .b{height:10px;border-radius:99px;background:var(--surface-2);overflow:hidden}
+  .bars .b i{display:block;height:100%;background:var(--accent)}
+  body.tutup .rv{filter:blur(5px);cursor:pointer;user-select:none}
+  body.tutup .rv.shown{filter:none}
+  @media (max-width:520px){ h1{font-size:20px} .ubl .ans,.ubl details{margin-left:0} }
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <a href="index.html#/blok13">&larr; Tab 1.3</a><span class="sp"></span>
+  <button class="tg" id="tTutup" aria-pressed="false" title="Kaburkan jawaban; ketuk untuk membuka satu per satu">Tutup jawaban</button>
+  <button class="tg" id="tTheme">Tema</button>
+</div></div>
+<main>
+<h1>Belajar UB 1.3: ringkasan materi</h1>
+<p class="lead">Disusun dari berkas kuliah dosen Blok 1.3 dan diurutkan menurut seberapa sering topiknya keluar di naskah <b>PEMBAHASAN UB 1.3</b> kakak tingkat (105 butir). Daftar butir UB di tiap bagian diambil langsung dari bank <code>ub-1-3-ub-asli</code>. Bagian yang ditulis dari literatur, bukan dari slide, diberi tanda <span class="tag">LIT</span>.</p>
+
+<div class="card"><div class="toc" id="toc"></div><p class="small" id="prog" style="margin:8px 0 0"></p></div>
+
+<!-- ============ 00 PETA BOBOT ============ -->
+<section class="card" id="s0"><h2>00 · Peta bobot dan cara pakai</h2>
+<p>Data: 105 butir naskah UB 1.3. Satu naskah saja, jadi perbedaan 1–3 butir antartopik masih bisa kebetulan. Yang bisa dipegang adalah polanya, bukan angka persisnya.</p>
+<div class="bars" id="mapelBars"></div>
+<h3>Bentuk soalnya</h3>
+<ul>
+ <li><b>Pendek dan langsung.</b> Dari 105 butir, 50 berlabel easy, 47 medium, dan hanya 8 hard. Kebanyakan berbentuk "enzim apa", "hormon apa", "sel apa", atau "di mana". Hafal nama enzim dan sel itu wajib.</li>
+ <li><b>Kasus klinis satu langkah.</b> Ikterus, puasa 3 hari, DM, batu empedu, kolera, pellagra. Hampir semuanya bisa dijawab begitu mekanismenya jelas.</li>
+ <li><b>Topik yang keluar berulang di naskah yang sama:</b> bilirubin indirek (4 butir), enzim siklus urea (5 butir), prostaglandin sebagai penghambat asam (2 butir), puasa → glukoneogenesis/keton (3 butir).</li>
+ <li><b>Biokimia sekitar separuh soal.</b> Kalau waktumu tinggal sedikit, kerjakan bagian biokimia lebih dulu.</li>
+</ul>
+<h3>Urutan pakai per topik</h3>
+<ol class="flow">
+ <li>Baca bagian ringkasan di halaman ini. Aktifkan <b>Tutup jawaban</b> kalau mau menguji diri sambil membaca.</li>
+ <li>Buka <b>Scroll butir UB</b> topik itu, lalu kerjakan langsung. Butir UB asli lebih penting daripada soal buatan.</li>
+ <li>Buka <b>Scroll bank dosen</b> dengan filter tingkat easy dan medium dulu. Hard dikerjakan terakhir, karena di UB hanya sekitar 8 %.</li>
+ <li>Centang <b>Sudah dipelajari</b> di kepala bagian. Daftar isi di atas berubah hijau.</li>
+</ol>
+<div class="tw"><table id="rank"><tr><th>Topik</th><th>Butir UB</th><th>Prioritas</th><th>Catatan</th></tr></table></div>
+</section>
+
+<!-- ============ MEKANIKA & ABSORPSI ============ -->
+<section class="card" id="mek" data-ub="Fisiologi · Mekanika Saluran Pencernaan (dr. Sinu)">
+<div class="sh"><div class="meta"><h2>Faal saluran cerna: mekanika, sekresi, absorpsi</h2>
+<div class="who">dr. Sinu Andhi Jusup · PDF 116 hlm (kuliah mekanika + absorpsi & pengaturan saraf-hormon)</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-fisio:Scroll bank mekanika (107)|ub-1-3-dosen-absorpsi:Scroll bank absorpsi (83)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+
+<h3>1 · Kendali: dua pleksus dan hormon GI</h3>
+<div class="tw"><table>
+<tr><th>Pleksus</th><th>Letak</th><th>Mengatur</th></tr>
+<tr><td>Meissner (submukosa)</td><td>submukosa</td><td class="rv">sekresi, absorpsi lokal, kontraksi muskularis mukosa</td></tr>
+<tr><td>Auerbach (mienterikus)</td><td>di antara dua lapis muskularis eksterna</td><td class="rv">aktivitas motorik: peristaltik tidak terjadi tanpa pleksus ini</td></tr>
+</table></div>
+<p class="small">Ekstrinsik: parasimpatis (kranial dan sakral) memacu GIT; simpatis (Th5–L2) menghambat. Takut atau nyeri lewat simpatis menyebabkan konstipasi.</p>
+<div class="tw"><table>
+<tr><th>Hormon</th><th>Sel / tempat</th><th>Efek kunci</th></tr>
+<tr><td>Gastrin</td><td class="rv">sel G, antrum</td><td class="rv">↑ HCl dan pepsin, ↑ gerak lambung, pertumbuhan mukosa, ↑ tonus sfingter esofagus bawah</td></tr>
+<tr><td>CCK</td><td class="rv">sel I, duodenum–jejunum</td><td class="rv">kontraksi kandung empedu, ↑ enzim pankreas, menghambat pengosongan lambung</td></tr>
+<tr><td>Sekretin</td><td class="rv">sel S, duodenum</td><td class="rv">↑ bikarbonat pankreas dan empedu, menghambat motilitas</td></tr>
+<tr><td>GIP</td><td class="rv">usus halus atas</td><td class="rv">menghambat lambung</td></tr>
+</table></div>
+
+<h3>2 · Lambung: sel, asam, dan pertahanan mukosa</h3>
+<div class="tw"><table>
+<tr><th>Sel</th><th>Produk</th><th>Kalau rusak</th></tr>
+<tr><td>Parietal (fundus/korpus)</td><td class="rv">HCl + faktor intrinsik</td><td class="rv">aklorhidria; defisiensi B12 → anemia pernisiosa</td></tr>
+<tr><td>Chief/peptik</td><td class="rv">pepsinogen</td><td class="rv">pencernaan protein awal terganggu</td></tr>
+<tr><td>Leher mukus</td><td class="rv">mukus, sedikit pepsinogen</td><td class="rv">pertahanan mukosa turun</td></tr>
+<tr><td>G (antrum)</td><td class="rv">gastrin</td><td></td></tr>
+<tr><td>D</td><td class="rv">somatostatin (menghambat)</td><td></td></tr>
+<tr><td>ECL</td><td class="rv">histamin (parakrin ke parietal)</td><td></td></tr>
+</table></div>
+<ul>
+ <li><b>Tiga perangsang sel parietal:</b> asetilkolin (vagus), gastrin (endokrin), histamin (parakrin, reseptor H2). Antagonis H2 seperti ranitidin menghambat reseptor H2 secara selektif dan reversibel.</li>
+ <li><b>Penghambat sekresi asam yang ditanya UB dua kali: prostaglandin</b> (PGE). Somatostatin juga menghambat.</li>
+ <li>Pompa H⁺/K⁺-ATPase: 1 ATP memompa 1 H⁺ keluar dan 1 K⁺ masuk. Tiap H⁺ yang keluar disertai 1 HCO₃⁻ ke darah, sehingga urin menjadi basa setelah makan (<i>alkaline tide</i>).</li>
+ <li>pH lambung 1,6–2,4: protein terdenaturasi dan pepsinogen aktif. HCl sendiri tidak mencerna protein. Ptialin menjadi inaktif di lambung karena pH.</li>
+ <li><b>Mukosa tahan HCl karena:</b> <span class="rv">lapisan mukus yang alkali, tight junction antarsel, daya regenerasi tinggi</span>.</li>
+ <li>Sekresi lambung punya 3 fase: sefalik, gastrik, intestinal. BAO (sekresi basal) tinggi pada tukak duodenum dan normal pada tukak lambung. Lokasi ulkus peptikum tersering adalah bulbus duodeni.</li>
+</ul>
+
+<h3>3 · Esofagus, pengosongan lambung, refleks</h3>
+<ul>
+ <li><b>Pencegah refluks:</b> sfingter gastroesofageal, mekanisme katup esofagus distal, gastrin (menaikkan tonus sfingter), dan lig. phrenoesophageale (efek <i>pinchcock</i>). Pada hernia hiatus mekanisme katup itu hilang, sehingga terjadi GERD.</li>
+ <li><b>Pengosongan lambung</b> dipercepat oleh sinyal dari lambung: <span class="rv">peregangan/volume dan gastrin (pompa pilorus)</span>. Diperlambat oleh sinyal dari duodenum: <span class="rv">refleks enterogastrik (regang, iritasi, asam, osmolalitas, lemak dan protein) serta CCK dan GIP</span>.</li>
+ <li>Pusat menelan ada di pons dan medula. Fase volunter lalu involunter (faringeal, esofageal). Peristaltik esofagus ada yang primer dan sekunder.</li>
+ <li>Gerakan GIT: peristaltik (perlu pleksus mienterikus), segmental (mencampur), dan MMC/kompleks motor bermigrasi (saat usus kosong, membersihkan isinya).</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Jalur refleks</th><th>Contoh</th></tr>
+<tr><td>Di dalam sistem enterik</td><td>refleks sekresi dan gerakan lokal</td></tr>
+<tr><td>Usus → ganglion simpatis prevertebra → usus</td><td>gastrokolik, enterogastrik, kolonoileal</td></tr>
+<tr><td>Usus → medula spinalis/batang otak → usus</td><td>defekasi, nyeri (hambatan umum GIT)</td></tr>
+<tr><td>Ekstraintestinal</td><td class="rv">peritoneointestinal, <b>renointestinal</b> (batu ureter → muntah, susah BAB), vesikointestinal, somatointestinal</td></tr>
+</table></div>
+
+<h3>4 · Digesti dan absorpsi</h3>
+<div class="tw"><table>
+<tr><th>Zat</th><th>Pencernaan</th><th>Masuk enterosit</th><th>Keluar ke darah</th></tr>
+<tr><td>Glukosa, galaktosa</td><td>ptialin → amilase pankreas → maltase/sukrase/laktase brush border</td><td class="rv">SGLT-1, kotransport bersama Na⁺ (transport aktif sekunder)</td><td class="rv">GLUT-2</td></tr>
+<tr><td>Fruktosa</td><td>sukrase (sukrosa → glukosa + fruktosa)</td><td class="rv">GLUT-5, difusi terfasilitasi, tidak bergantung Na⁺</td><td class="rv">GLUT-2</td></tr>
+<tr><td>Protein</td><td>pepsin → tripsin, kimotripsin, <b>karboksipeptidase</b>, elastase → aminopeptidase/dipeptidase brush border</td><td class="rv">asam amino: kotransport aktif dengan Na⁺</td><td>darah porta</td></tr>
+<tr><td>Lemak</td><td>garam empedu (misel, emulsifikasi) + lipase pankreas → monogliserida + asam lemak</td><td class="rv">difusi pasif</td><td class="rv">rantai panjang (>C12) diesterifikasi ulang jadi TG → kilomikron → lakteal → duktus torasikus; rantai pendek/sedang langsung ke porta</td></tr>
+<tr><td>Air</td><td>—</td><td class="rv">osmosis; paling banyak di jejunum (slide)</td><td></td></tr>
+</table></div>
+<ul>
+ <li>Ciri khas enzim pencernaan: dihasilkan sebagai <b>zimogen</b>. Enterokinase di brush border mengaktifkan tripsinogen.</li>
+ <li>Tabel GLUT: GLUT-1 (ambilan basal; eritrosit, otak, plasenta), GLUT-2 (sel β, hati, keluar dari epitel usus/ginjal), GLUT-3 (otak), <b>GLUT-4 (dirangsang insulin; otot, jantung, adiposa)</b>, GLUT-5 (fruktosa, jejunum).</li>
+ <li>Sumber protein di lumen: 50 % makanan, 25 % getah pencernaan, 25 % deskuamasi sel mukosa.</li>
+ <li>Kolon menyerap air dan elektrolit. Bakteri kolon membuat vitamin K, B12, tiamin, riboflavin, serta gas CO₂, H₂, metana. Katup ileosekal mencegah regurgitasi dan menahan isi ileum.</li>
+</ul>
+<div class="co bad"><b>Koreksi slide:</b> CCK ditulis dari "sel T" (yang baku: sel I; kuliah histologi dosen pun menulis sel I). Kecepatan peristaltik "25 cm/dtk" (Guyton 0,5–2 cm/dtk). "Sel leher mukus (goblet cell)" — sel goblet ada di usus, bukan kelenjar lambung. Dua set angka absorpsi air di slide tidak cocok satu sama lain.</div>
+</section>
+
+<!-- ============ PORFIRIN ============ -->
+<section class="card" id="porf" data-ub="Biokimia · Metabolisme Porfirin (dr. Vero)">
+<div class="sh"><div class="meta"><h2>Metabolisme porfirin, heme, dan bilirubin</h2>
+<div class="who">dr. Veronika Ika Budiastuti · PDF 119 hlm (berkas asli diterima 7 Des 2026; sebelumnya hanya .txt)</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-nukleat-porfirin:Scroll bank porfirin + nukleat (83)|ub-1-3-dosen-nukleat-porfirin@Biokimia · Porfirin: Ikterus:Scroll subtopik ikterus"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+
+<div class="co good"><b>Inti yang paling sering ditanya: membedakan tipe ikterus.</b> Empat dari sembilan butir UB porfirin menanyakan bilirubin indirek. Kuasai tabel di bawah dulu, baru sintesis heme.</div>
+<h3>1 · Perjalanan bilirubin</h3>
+<ol class="flow">
+ <li>Eritrosit tua (±120 hari) difagosit makrofag RES (limpa, hati/Kupffer, sumsum). Hb → globin (asam amino) + heme.</li>
+ <li><b>Heme oksigenase</b> membuka cincin dan menghasilkan 3 produk: <span class="rv">Fe²⁺, biliverdin (hijau), CO</span>. Biliverdin reduktase → bilirubin (merah-oranye).</li>
+ <li>Bilirubin tak terkonjugasi (indirek) bersifat lipofilik, jadi diangkut <span class="rv">albumin</span> ke hati dan tidak bisa keluar lewat ginjal.</li>
+ <li>Masuk hepatosit lewat transporter <span class="rv">OATP</span> di membran sinusoid.</li>
+ <li>Konjugasi (glukuronidasi) oleh <span class="rv">UGT1A1</span> + asam glukuronat → bilirubin mono/diglukuronida, larut air (direk).</li>
+ <li>Dipompa aktif (ATP) ke kanalikuli oleh <span class="rv">MRP2</span>. Mutasinya → sindrom Dubin–Johnson (bilirubin direk ↑).</li>
+ <li>Di usus, bakteri mengubahnya jadi urobilinogen (sebagian kembali lewat sirkulasi enterohepatik, sebagian ke ginjal → urobilin, warna kuning urin) dan sterkobilin (warna cokelat feses).</li>
+</ol>
+<p class="small">Sumber bilirubin: 80–85 % dari Hb, 15–20 % dari heme lain (mioglobin, sitokrom termasuk P450, katalase, peroksidase, eritropoiesis tidak efektif).</p>
+
+<h3>2 · Tiga tipe ikterus</h3>
+<div class="tw"><table>
+<tr><th></th><th>Pre-hepatik</th><th>Hepatik</th><th>Post-hepatik</th></tr>
+<tr><td>Mekanisme</td><td class="rv">produksi bilirubin melebihi kapasitas konjugasi (hemolisis)</td><td class="rv">konjugasi turun (UGT1A1) atau hepatosit rusak</td><td class="rv">aliran empedu ke usus terhambat</td></tr>
+<tr><td>Yang naik</td><td class="rv">indirek</td><td class="rv">konjugasi: indirek · hepatoseluler: keduanya</td><td class="rv">direk</td></tr>
+<tr><td>Urin</td><td class="rv">normal (indirek tidak larut air)</td><td class="rv">gelap bila direk ikut naik</td><td class="rv">gelap</td></tr>
+<tr><td>Tinja</td><td class="rv">normal</td><td class="rv">pucat (hepatoseluler)</td><td class="rv">pucat/dempul (tanpa sterkobilin), gatal</td></tr>
+<tr><td>Contoh</td><td class="rv">anemia hemolitik autoimun, talasemia, sferositosis herediter; splenomegali</td><td class="rv">Gilbert, Crigler–Najjar I/II, ikterus neonatal; hepatitis, sirosis, obat hepatotoksik</td><td class="rv">batu koledokus, tumor caput pankreas, striktur, atresia bilier</td></tr>
+</table></div>
+<div class="co"><b>Diskriminator soal UB:</b> "indirek tinggi + hepar normal / tidak ada kelainan struktur" → produksi berlebih (hemolisis). "Indirek tinggi karena enzim konjugasi berkurang" → gangguan konjugasi (Gilbert, Crigler–Najjar, neonatal). "Urin gelap + tinja pucat" → bilirubin direk tidak sampai usus, jadi hepatik atau post-hepatik.</div>
+<div class="tw"><table>
+<tr><th>Kelainan konjugasi</th><th>Enzim</th><th>Gambaran</th></tr>
+<tr><td>Gilbert</td><td>aktivitas UGT1A1 ↓</td><td>ikterus ringan saat stres atau puasa</td></tr>
+<tr><td>Crigler–Najjar I/II</td><td>UGT1A1 habis / ↓ berat</td><td>ikterus berat sejak bayi, risiko kernikterus</td></tr>
+<tr><td>Ikterus neonatal</td><td>UGT belum matang + pemecahan eritrosit fetal banyak</td><td>fototerapi cahaya biru (±425–475 nm) mengubah bilirubin indirek jadi lumirubin yang larut air; tujuannya mencegah kernikterus</td></tr>
+</table></div>
+
+<h3>3 · Nasib besi dari heme</h3>
+<ul>
+ <li>Dipakai ulang: Fe²⁺ keluar makrofag lewat <b>ferroportin</b> → dioksidasi jadi Fe³⁺ oleh <b>ceruloplasmin</b> → diikat <b>transferin</b> → sumsum tulang (reseptor transferin) → heme baru.</li>
+ <li>Disimpan sebagai <b>feritin</b> (Fe³⁺, hati/limpa/sumsum/makrofag). Kalau berlebih jadi <b>hemosiderin</b> yang sukar dimobilisasi (hemokromatosis, hemosiderosis karena transfusi berulang) → fibrosis hati, kardiomiopati, diabetes.</li>
+ <li>Heme bebas bersifat toksik (Fenton, peroksidasi lipid, TLR4), jadi diikat hemopeksin (afinitas tinggi) atau albumin.</li>
+</ul>
+
+<h3>4 · Sintesis heme dan porfiria</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Lokasi</th><th>Enzim</th><th>Produk</th><th>Defisiensi → porfiria</th></tr>
+<tr><td>1</td><td>mitokondria</td><td><b>ALA sintase</b> (glisin + suksinil-KoA, kofaktor PLP/B6) — langkah pengatur, dihambat heme</td><td>δ-ALA</td><td class="rv">substrat/B6 kurang → anemia sideroblastik (bukan porfiria)</td></tr>
+<tr><td>2</td><td>sitosol</td><td>ALA dehidratase</td><td>PBG (1 cincin pirol)</td><td class="rv">ADP — akut</td></tr>
+<tr><td>3</td><td>sitosol</td><td><b>PBG deaminase (HMB sintase)</b></td><td>hidroksimetilbilan (tetrapirol linear)</td><td class="rv"><b>AIP</b> — akut: ALA + PBG menumpuk</td></tr>
+<tr><td>4</td><td>sitosol</td><td>uroporfirinogen III sintase</td><td>uroporfirinogen III (siklik)</td><td class="rv">CEP/Günther — kutan berat, gigi merah</td></tr>
+<tr><td>5</td><td>sitosol</td><td>uroporfirinogen dekarboksilase</td><td>koproporfirinogen III</td><td class="rv">PCT — kutan; dipicu alkohol, besi tinggi</td></tr>
+<tr><td>6</td><td>mitokondria</td><td>koproporfirinogen oksidase</td><td>protoporfirinogen IX</td><td class="rv">HCP — campuran</td></tr>
+<tr><td>7</td><td>mitokondria</td><td>protoporfirinogen oksidase</td><td>protoporfirin IX</td><td class="rv">VP — campuran</td></tr>
+<tr><td>8</td><td>mitokondria</td><td>ferokelatase (+ Fe²⁺)</td><td>heme</td><td class="rv">EPP — kutan + hati</td></tr>
+</table></div>
+<div class="co"><b>Pola yang bisa diturunkan:</b> enzim awal rusak → yang menumpuk ALA/PBG (neurotoksik) → serangan akut: nyeri perut hebat, neuropati, perubahan mental, urin gelap. Enzim akhir rusak → yang menumpuk porfirin (menyerap cahaya) → kulit rapuh, lepuh, fotosensitif. Pencetus serangan akut: obat, alkohol, puasa/diet, stres atau infeksi, hormon. Semuanya menginduksi ALA sintase.</div>
+<div class="co bad"><b>Koreksi slide:</b> jembatan metin ditulis "=NH−" (seharusnya =CH−). Bilirubin terkonjugasi ditulis "non polar/larut air" (yang benar polar). Fototerapi disebut "UV" (yang dipakai cahaya biru, dan gambar slide sendiri mencantumkan 425–475 nm).</div>
+</section>
+
+<!-- ============ HISTO GIT ============ -->
+<section class="card" id="hgit" data-ub="Histologi · Kuliah Tractus Digestivus (dr. Suyatmi)|Histologi · Asistensi GIT">
+<div class="sh"><div class="meta"><h2>Histologi tractus digestivus</h2>
+<div class="who">dr. Suyatmi + asistensi Afif · berkas tidak dikirim sesi ini; ringkasan lengkap ada di panduan histologi</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-histo-git:Scroll bank histo tractus (83)|ub-1-3-responsi-histo:Scroll bank aslab histo GIT (105)|=histologi-1-3.html:Buka panduan histologi GIT"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<div class="co"><b>Fokus dari butir UB:</b> lapisan mana yang rusak (erosi = mukosa; menembus muskularis mukosa = ulkus), fungsi pleksus (Auerbach = kontraksi), plika sirkularis terbanyak di jejunum, peralihan epitel esofagus → gaster (berlapis gepeng → silindris selapis), ciri kolon (tanpa vili, banyak goblet), sel G → gastrin. Tabel pembanding per preparat ada di panduan histologi.</div>
+<div class="co bad"><b>Koreksi kunci kating:</b> #52 gastritis erosif dikunci "submukosa" oleh kating. Erosi terbatas di mukosa (di atas muskularis mukosa), jadi kunci di bank sudah diganti ke mukosa.</div>
+</section>
+
+<!-- ============ PROTEIN ============ -->
+<section class="card" id="prot" data-ub="Biokimia · Metabolisme Protein (dr. Jarot)">
+<div class="sh"><div class="meta"><h2>Metabolisme protein dan siklus urea</h2>
+<div class="who">dr. Jarot Subandono · PDF 55 hlm</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-protein:Scroll bank protein (85)|ub-1-3-dosen-protein@Biokimia · Siklus urea:Scroll subtopik siklus urea"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<div class="co good"><b>Lima dari delapan butir UB protein menanyakan siklus urea.</b> Hafal urutan dan enzimnya sampai bisa ditulis tanpa melihat.</div>
+<h3>1 · Siklus urea (hati)</h3>
+<ol class="flow">
+ <li>NH₃ + <b>CO₂</b> + ATP → karbamoil fosfat · enzim <span class="rv">karbamoil fosfat sintetase I (CPS I), mitokondria</span></li>
+ <li>Karbamoil-P + ornitin → sitrulin · enzim <span class="rv">ornitin transkarbamoilase (OTC)</span></li>
+ <li>Sitrulin + <b>aspartat</b> + ATP → <b>argininosuksinat</b> · enzim <span class="rv">argininosuksinat sintetase ("condensing enzyme")</span></li>
+ <li>Argininosuksinat → arginin + <b>fumarat</b> · enzim <span class="rv">argininosuksinase (liase)</span></li>
+ <li><b>Arginin</b> → <b>urea</b> + ornitin · enzim <span class="rv">arginase</span></li>
+</ol>
+<p class="small">Hubungan dengan Krebs: fumarat → malat → oksaloasetat → (transaminasi) aspartat, yang masuk lagi di langkah 3. Hati rusak berat → amonia naik (koma hepatik). Ginjal rusak berat → ureum naik (kreatinin lebih dipercaya untuk fungsi ginjal).</p>
+<h3>2 · Tiga proses asam amino</h3>
+<div class="tw"><table>
+<tr><th>Proses</th><th>Apa yang terjadi</th><th>Catatan</th></tr>
+<tr><td>Transaminasi</td><td class="rv">gugus amino dipindah ke asam α-keto → asam amino baru + asam α-keto baru</td><td>enzim SGOT (AST), SGPT (ALT); koenzim PLP (B6)</td></tr>
+<tr><td>Deaminasi</td><td class="rv">gugus amino dilepas sebagai NH₃ (di hepatosit)</td><td>NH₃ lalu masuk siklus urea</td></tr>
+<tr><td>Dekarboksilasi</td><td class="rv">gugus karboksil dilepas sebagai CO₂ → amina</td><td>koenzim PLP (B6)</td></tr>
+</table></div>
+<h3>3 · Kerangka karbon dan protease</h3>
+<ul>
+ <li>Sebagian besar asam amino glukogenik. <b>Ketogenik murni menurut slide: leusin.</b> Ganda (glukogenik + ketogenik): isoleusin, fenilalanin, tirosin; slide juga memasukkan lisin. <span class="tag">LIT</span> Literatur menggolongkan lisin sebagai ketogenik murni juga, jadi kalau leusin dan lisin sama-sama ada di opsi, pilih leusin (sesuai slide).</li>
+ <li><b>Endopeptidase</b> memotong di tengah rantai: pepsin, tripsin, kimotripsin. <b>Eksopeptidase</b> memotong dari ujung: karboksipeptidase (ujung C), aminopeptidase (ujung N), tripeptidase, dipeptidase. Yang bekerja pada tingkat paling kecil adalah dipeptidase.</li>
+</ul>
+<h3>4 · Fenilketonuria</h3>
+<p>Defisiensi <span class="rv">fenilalanin hidroksilase</span> → fenilalanin tidak menjadi tirosin → dialihkan oleh transaminase menjadi fenilpiruvat, fenillaktat, fenilasetat yang keluar di urin. Akibatnya retardasi mental berat. Kulit terang dan rambut pirang terjadi karena fenilalanin yang tinggi mengganggu pembentukan melanin (tirosin tetap didapat dari makanan). Terapi: diet rendah fenilalanin sedini mungkin, setidaknya sampai umur 3 tahun.</p>
+<div class="co bad"><b>Koreksi slide:</b> SGOT/SGPT ditulis sebagai "produk" transaminasi (keduanya enzim). Definisi deaminasi di slide sebenarnya definisi transaminasi. "Alanin hidroksilase" seharusnya fenilalanin hidroksilase. Slide juga menyebut tirosin "tidak terbentuk → albino", padahal slide sebelumnya sendiri menjelaskan bahwa tirosin tetap ada dari makanan.</div>
+<div class="co flag"><b>Hati-hati di soal ATP:</b> UB #33 mengunci argininosuksinat sebagai langkah "dengan bantuan ATP". Langkah CPS I juga memakai ATP (2 ATP). Kalau keduanya muncul di opsi, baca batang soalnya: "senyawa yang dibentuk" mengarah ke argininosuksinat.</div>
+</section>
+
+<!-- ============ XENOBIOTIK ============ -->
+<section class="card" id="xeno" data-ub="Biokimia · Xenobiotik & Antioksidan (Prof. Ida)">
+<div class="sh"><div class="meta"><h2>Metabolisme xenobiotik dan antioksidan</h2>
+<div class="who">Prof. Ida Nurwati · PPT 52 slide</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-xenobiotik:Scroll bank xenobiotik (85)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<p><b>Tujuan metabolisme xenobiotik:</b> <span class="rv">membuat senyawa lebih polar (larut air) supaya mudah diekskresi lewat urin atau empedu</span>. Lokasi utama RE dan sitoplasma hati, juga paru, usus, kulit, ginjal.</p>
+<div class="tw"><table>
+<tr><th>Fase</th><th>Reaksi</th><th>Enzim / donor</th><th>Contoh substrat</th></tr>
+<tr><td>I</td><td>hidroksilasi (utama); juga deaminasi, dehalogenasi, desulfurasi, epoksidasi, reduksi; hidrolisis</td><td class="rv">monooksigenase sitokrom P450 (RH + O₂ + NADPH → ROH + H₂O + NADP⁺); hidrolisis oleh esterase</td><td>sebagian besar obat</td></tr>
+<tr><td>II</td><td>glukuronidasi</td><td class="rv">donor UDP-asam glukuronat; glukuroniltransferase</td><td class="rv">2-asetilaminofluoren, anilin, asam benzoat, meprobamat, fenol, steroid (mirip konjugasi bilirubin)</td></tr>
+<tr><td>II</td><td>sulfasi</td><td class="rv">donor PAPS</td><td>alkohol, fenol, arilamin</td></tr>
+<tr><td>II</td><td>konjugasi glutation</td><td class="rv">GSH (glutamat–sisteinil–glisin); glutation S-transferase</td><td>xenobiotik elektrofilik → akhirnya <b>asam merkapturat</b></td></tr>
+<tr><td>II</td><td>asetilasi</td><td class="rv">asetil-KoA; asetiltransferase (polimorfik)</td><td>isoniazid</td></tr>
+<tr><td>II</td><td>metilasi</td><td class="rv">S-adenosilmetionin (SAM); metiltransferase</td><td></td></tr>
+</table></div>
+<ul>
+ <li>Sitokrom P450: hemoprotein ±55 kDa, spesifisitas substrat luas, bisa diinduksi atau dihambat obat (interaksi obat), punya polimorfisme genetik, aktivitas turun pada sirosis. Produk sampingannya ROS.</li>
+ <li><span class="tag">LIT</span> Parasetamol: sebagian besar dikonjugasi (glukuronida, sulfat) menjadi metabolit nontoksik. Sebagian kecil dioksidasi P450 menjadi NAPQI yang toksik, lalu dinetralkan glutation menjadi asam merkapturat. Kalau glutation habis, hati rusak.</li>
+ <li>Efek merugikan: ikatan kovalen ke DNA/RNA/protein, hapten (reaksi imun), karsinogen. Benzo[a]piren perlu aktivasi monooksigenase dulu (karsinogen tidak langsung); agen alkilasi langsung bereaksi dengan DNA.</li>
+</ul>
+<h3>Antioksidan</h3>
+<div class="tw"><table>
+<tr><th>Enzim</th><th>Reaksi</th><th>Kofaktor</th></tr>
+<tr><td>Superoksida dismutase</td><td class="rv">2 O₂•⁻ + 2 H⁺ → <b>H₂O₂</b> + O₂</td><td>sitosol Cu/Zn; mitokondria Mn</td></tr>
+<tr><td>Katalase</td><td class="rv">2 H₂O₂ → 2 H₂O + O₂ (H₂O₂ sebagai donor sekaligus akseptor)</td><td>hemoprotein, 4 gugus heme</td></tr>
+<tr><td>Peroksidase</td><td class="rv">H₂O₂ + AH₂ → 2 H₂O + A (akseptor lain: askorbat, kuinon, sitokrom c)</td><td></td></tr>
+<tr><td>Glutation peroksidase</td><td class="rv">mengurai H₂O₂ dan hidroperoksida lipid memakai GSH</td><td>selenium</td></tr>
+</table></div>
+<ul>
+ <li>ROS: superoksida, H₂O₂ (stabil), radikal hidroksil •OH (paling reaktif, dari reaksi Fenton), radikal peroksil, singlet oksigen.</li>
+ <li><b>Vitamin C</b>: larut air, mengembalikan radikal tokoferil menjadi tokoferol, sehingga <span class="rv">mempertahankan kadar vitamin E di membran</span>. Manusia tidak bisa membuatnya karena gen L-gulonolakton oksidase bermutasi.</li>
+ <li>Vitamin E (α-tokoferol) menangkap radikal di membran. Karotenoid (β-karoten, likopen, lutein), flavonoid (kuersetin menghambat xantin oksidase, COX, NF-κB), tanin (mengendapkan protein, menghambat lipase pankreas dan α-amilase).</li>
+</ul>
+<div class="co flag">UB #65 (likopen → tomat) tidak ada di slide mana pun; kating mengutip artikel PubMed. Karotenoid memang dibahas di slide, sumber makanan spesifiknya tidak.</div>
+</section>
+
+<!-- ============ BIOKIM PENCERNAAN ============ -->
+<section class="card" id="cern" data-ub="Biokimia · Biokimia Pencernaan (dr. Jarot)">
+<div class="sh"><div class="meta"><h2>Biokimia pencernaan</h2>
+<div class="who">dr. Jarot Subandono · berkas tidak dikirim sesi ini, jadi bagian ini hanya butir UB + bank soal</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-pencernaan:Scroll bank biokimia pencernaan (85)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<div class="co"><b>Benang merah butir UB:</b> enzim bergantung pH (ptialin mati di lambung), eksopeptidase vs endopeptidase (lihat bagian protein), hidrolisis sukrosa termasuk katabolisme, indol/skatol berasal dari triptofan, lemak rantai panjang diesterifikasi ulang di enterosit (lihat bagian mekanika), calbindin untuk Ca, vitamin D untuk rakhitis/osteomalasia. Teh (tanin) dan antasida (pH naik) menghambat absorpsi besi.</div>
+<div class="co flag"><b>Konflik antarkuliah:</b> tempat absorpsi besi. Tabel biokimia pencernaan menulis jejunum, gambar Harper di deck yang sama menulis sel mukosa duodenum, dan kuliah mineral dr. Danus menulis lambung dan duodenum. Kalau duodenum ada di opsi, itu pilihan paling aman.</div>
+</section>
+
+<!-- ============ LIPID ============ -->
+<section class="card" id="lip" data-ub="Biokimia · Metabolisme Lipid (Prof. Ida)">
+<div class="sh"><div class="meta"><h2>Metabolisme lipid</h2>
+<div class="who">Lab. Biokimia FK UNS 2025 (kating menyebutnya kuliah Prof. Ida) · PPT 58 slide</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-lipid:Scroll bank lipid (88)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<h3>1 · Oksidasi-β dan badan keton</h3>
+<ul>
+ <li>Asam lemak masuk mitokondria lewat karnitin. Oksidasi-β berulang 4 langkah: dehidrogenasi (asil-KoA dehidrogenase, FAD), hidrasi (enoil-KoA hidratase), dehidrogenasi (β-hidroksiasil-KoA dehidrogenase, NAD⁺), tiolisis (tiolase). Hasil: asetil-KoA, NADH, FADH₂.</li>
+ <li><b>Nasib asetil-KoA ditentukan oleh oksaloasetat.</b> OAA cukup → masuk Krebs. <span class="rv">OAA rendah (puasa, diet rendah karbohidrat, DM tidak terkontrol) → hati membuat badan keton</span>: asetoasetat, aseton, D-β-hidroksibutirat.</li>
+ <li>Di jaringan ekstrahepatik: <span class="rv">D-β-hidroksibutirat + NAD⁺ → asetoasetat + NADH + H⁺</span> (D-β-hidroksibutirat dehidrogenase) → diaktifkan oleh suksinil-KoA (3-ketoasil-KoA transferase) → asetoasetil-KoA → 2 asetil-KoA (tiolase) → Krebs.</li>
+</ul>
+<h3>2 · Lipoprotein</h3>
+<div class="tw"><table>
+<tr><th></th><th>Dibuat di</th><th>Lipid utama</th><th>Apo</th><th>Tugas</th></tr>
+<tr><td>Kilomikron</td><td>usus</td><td class="rv">TG diet (paling banyak TG, paling besar; plasma keruh)</td><td>B-48, C, E</td><td>TG dari usus ke jaringan ekstrahepatik</td></tr>
+<tr><td>VLDL</td><td>hati</td><td class="rv">TG endogen</td><td>B-100, C, E</td><td>TG dari hati ke jaringan</td></tr>
+<tr><td>IDL</td><td>sisa VLDL</td><td>ester kolesteril</td><td>B-100, E</td><td>diambil hati atau jadi LDL</td></tr>
+<tr><td>LDL</td><td>dari VLDL</td><td class="rv">kolesterol (pengangkut utama)</td><td>B-100</td><td>kolesterol ke jaringan perifer</td></tr>
+<tr><td>HDL</td><td>hati, usus</td><td class="rv">protein paling banyak</td><td>A (dan C)</td><td>kolesterol berlebih dari perifer ke hati</td></tr>
+</table></div>
+<ul>
+ <li>Asam lemak bebas rantai <b>C4–C12 diangkut albumin</b>; di atas C12 lewat kilomikron.</li>
+ <li><b>Lipoprotein lipase (LPL)</b> menempel di endotel kapiler (adiposa, otot jantung, kelenjar mamae) dan memecah <span class="rv">TG dalam lipoprotein menjadi asam lemak + gliserol</span>; juga mengubah VLDL → IDL. Bedakan dengan <b>HSL</b> (memecah TG simpanan di adiposa; diaktifkan epinefrin, NE, ACTH, glukagon lewat cAMP; dihambat insulin) dan lipase pankreas (di lumen usus).</li>
+</ul>
+<h3>3 · Kolesterol</h3>
+<ul>
+ <li>Fungsi: komponen membran, bahan 5 kelas hormon steroid (progestagen, glukokortikoid, mineralokortikoid, androgen, estrogen), vitamin D, garam empedu. Dibuat terutama di hati dan usus: mevalonat → isopentenil difosfat → skualen → kolesterol. Dibuang lewat empedu sebagai kolesterol atau garam empedu.</li>
+ <li><b>Asam lemak jenuh menaikkan kolesterol</b> karena <span class="rv">menurunkan jumlah reseptor LDL</span> (dan menghambat konversi kolesterol ke asam empedu). Asam lemak tak jenuh menaikkan jumlah reseptor LDL.</li>
+ <li>Hiperkolesterolemia herediter: reseptor LDL defisien. Perlemakan hati tipe 1 (asam lemak bebas plasma naik) dan tipe 2 (produksi lipoprotein terhambat).</li>
+ <li>Asam lemak esensial: linoleat (18:2) dan linolenat (18:3) → eikosanoid (prostaglandin, tromboksan, leukotrien, lipoksin).</li>
+</ul>
+<div class="co bad"><b>Koreksi slide:</b> linoleat/linolenat ditulis tertukar (18:3/18:2). VLDL ditulis "dilepas dari sel usus" (yang benar dari hepatosit ke ruang Disse, seperti kalimat berikutnya di slide yang sama).</div>
+</section>
+
+<!-- ============ VITAMIN & MINERAL ============ -->
+<section class="card" id="vit" data-ub="Biokimia · Vitamin & Mineral (dr. Danus)">
+<div class="sh"><div class="meta"><h2>Vitamin dan mineral</h2>
+<div class="who">dr. Danus Hermawan · 3 PDF: vitamin larut air (63 hlm), larut lemak (50 hlm), mineral (77 hlm)</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-vitmin:Scroll bank vitamin & mineral (90)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<div class="co good"><b>Semua butir UB di sini berbentuk "vitamin/mineral apa untuk koenzim apa".</b> Tabel pertama adalah inti bagian ini; baca per kolom.</div>
+<div class="tw"><table>
+<tr><th>Vitamin</th><th>Bentuk aktif / peran</th><th>Defisiensi</th></tr>
+<tr><td>B1 tiamin</td><td class="rv">TPP: piruvat DH, <b>α-ketoglutarat DH</b>, transketolase, BCKA-DH; butuh <b>Mg²⁺</b></td><td class="rv">beri-beri (kering: saraf; basah: edema, gagal jantung), Wernicke–Korsakoff, asidosis laktat</td></tr>
+<tr><td>B2 riboflavin</td><td class="rv">FMN, FAD (redoks, rantai respirasi, glutation reduktase)</td><td class="rv">keilosis, stomatitis, glositis, dermatitis seboroik, fotofobia</td></tr>
+<tr><td>B3 niasin</td><td class="rv">NAD⁺/NADP⁺; dapat dibuat dari <b>triptofan</b> (60 mg → 1 mg)</td><td class="rv"><b>pellagra</b>: dermatitis fotosensitif (kalung Casal), diare, demensia</td></tr>
+<tr><td>B5 pantotenat</td><td class="rv">komponen <b>KoA dan ACP</b> (sintesis asam lemak)</td><td class="rv">neuropati, <i>burning feet</i></td></tr>
+<tr><td>B6 piridoksin</td><td class="rv">PLP: <b>transaminasi, dekarboksilasi</b>, glikogen fosforilase, ALA sintase, niasin dari triptofan</td><td class="rv">kejang, gangguan metabolisme asam amino</td></tr>
+<tr><td>B7 biotin</td><td class="rv">karboksilasi (piruvat karboksilase, sintesis asam lemak); diikat avidin putih telur mentah</td><td class="rv">dermatitis, rambut rontok</td></tr>
+<tr><td>B9 folat</td><td class="rv">pembawa unit 1-C (purin, timidilat); poliglutamat → monoglutamat di usus butuh <b>Zn</b></td><td class="rv">anemia megaloblastik</td></tr>
+<tr><td>B12 kobalamin</td><td class="rv">kobalt; diikat faktor intrinsik → diserap di ileum → transkobalamin II; mengaktifkan folat</td><td class="rv">anemia pernisiosa, megaloblastik + degenerasi medula spinalis</td></tr>
+<tr><td>C askorbat</td><td class="rv">hidroksilasi prolin dan lisin (kolagen), antioksidan, Fe³⁺ → Fe²⁺ (absorpsi besi)</td><td class="rv">skorbut: gusi berdarah, gigi goyah, luka sulit sembuh</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Larut lemak</th><th>Kunci</th><th>Defisiensi / kelebihan</th></tr>
+<tr><td>A</td><td class="rv">retinol, retinal, asam retinoat (tidak bisa kembali ke retinal); disimpan sebagai retinil palmitat di hati; Zn untuk RBP</td><td class="rv">buta senja, xeroftalmia; kelebihan: hepatomegali, hiperkalsemia, kulit kering</td></tr>
+<tr><td>D</td><td class="rv">7-dehidrokolesterol kulit (UV) → D3 → hati 25(OH)D3 (terbanyak di darah) → ginjal 1,25(OH)₂D3 kalsitriol (paling poten), diatur PTH</td><td class="rv">rakhitis (anak), osteomalasia (dewasa); kelebihan: kalsifikasi jaringan</td></tr>
+<tr><td>E</td><td class="rv">α-tokoferol paling aktif; antioksidan membran; selenium menghemat kebutuhan vit E</td><td class="rv">anemia hemolitik bayi, gangguan neurologis</td></tr>
+<tr><td>K</td><td class="rv">K1 filokinon (sayur), K2 menakinon (bakteri), K3 menadion (sintetis); karboksilasi Glu → Gla pada faktor II, VII, IX, X</td><td class="rv">perdarahan (bayi baru lahir, antibiotik lama, obstruksi bilier); menadion berlebih → hemolisis, ikterus</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Mineral</th><th>Yang perlu diingat</th></tr>
+<tr><td>Ca</td><td>99 % di tulang; diserap aktif di usus atas, diatur kalsitriol; dibantu vitamin D, laktosa, protein; dihambat fitat, oksalat, fosfat, malabsorpsi lemak (sabun Ca)</td></tr>
+<tr><td>Mg</td><td>aktivator enzim transfer gugus fosfat; kofaktor TPP</td></tr>
+<tr><td>Fe</td><td>HCl membebaskan Fe³⁺ dari makanan, lalu vitamin C dan gugus SH (sistein) mereduksinya jadi Fe²⁺ yang lebih mudah diserap; heme masuk utuh; protein membantu, fosfat/fitat/oksalat menghambat; <i>mucosal block</i> lewat apoferitin; transferin, ceruloplasmin (feroksidase); simpanan feritin dan hemosiderin; anemia defisiensi besi: mikrositik hipokromik, TIBC naik</td></tr>
+<tr><td>Cu</td><td>sitokrom c oksidase, SOD; ceruloplasmin; defisiensi Cu mengganggu transport besi</td></tr>
+<tr><td>Zn</td><td>alkohol DH, alkali fosfatase, karbonat anhidrase, karboksipeptidase, SOD; mobilisasi vitamin A; hidrolisis poliglutamat folat</td></tr>
+<tr><td>Lain</td><td>Mn: SOD mitokondria, piruvat karboksilase, arginase · Co: B12 · Se: glutation peroksidase · Mo: xantin oksidase, sulfit oksidase · I: hormon tiroid · F: cegah karies, berlebih → fluorosis</td></tr>
+</table></div>
+<div class="co bad"><b>Koreksi slide:</b> fungsi penglihatan ditulis "retinol" (yang bekerja di retina 11-cis-retinal). Glutation peroksidase disebut "membutuhkan FAD" (yang butuh FAD glutation reduktase; GPx butuh selenium). "Burning food syndrome" maksudnya <i>burning feet</i>. Toksisitas vitamin A ditulis "tekanan CSS turun" (literatur: naik, pseudotumor serebri).</div>
+</section>
+
+<!-- ============ FISIO ACCESSORIA ============ -->
+<section class="card" id="facc" data-ub="Fisiologi · Organa Accessoria (dr. Sri Wulandari)">
+<div class="sh"><div class="meta"><h2>Fisiologi organa accessoria: saliva, pankreas, hati, empedu</h2>
+<div class="who">Dr. dr. R.Aj. Sri Wulandari · PDF 37 hlm</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-fisio-acc:Scroll bank fisiologi accessoria (88)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<h3>1 · Saliva</h3>
+<ul>
+ <li>Parotis serous (ptialin/α-amilase); submandibularis dan sublingualis seromukous menurut slide (mukous = musin pelumas). Volume sampai 1,5 L/hari.</li>
+ <li><b>Dua tahap pembentukan:</b> asinus menghasilkan cairan mirip CES (Na⁺ tinggi, K⁺ rendah) → duktus menyerap kembali NaCl dan mensekresi K⁺ dan HCO₃⁻. Hasilnya saliva hipotonik, <span class="rv">rendah Na⁺/Cl⁻ dan tinggi K⁺</span>. Saat sekresi deras, reabsorpsi di duktus berkurang.</li>
+ <li><b>Kendali utama parasimpatis</b> dari nukleus salivatorius superior (lewat n. VII: submandibularis, sublingualis) dan inferior (lewat n. IX: parotis). Simpatis hanya menambah sedikit dan membuat saliva kental.</li>
+</ul>
+<h3>2 · Pankreas</h3>
+<ul>
+ <li>Eksokrin 99 %: sel asinus menghasilkan enzim (amilase, tripsin, kimotripsin, karboksipeptidase, elastase, lipase, ribonuklease, deoksiribonuklease); sel duktus menghasilkan NaHCO₃ (butuh karbonat anhidrase). Endokrin 1 %: α glukagon, β insulin, δ somatostatin, F polipeptida pankreas.</li>
+ <li><b>Kaskade zimogen:</b> <span class="rv">enterokinase mengaktifkan tripsinogen → tripsin; tripsin mengaktifkan kimotripsinogen, prokarboksipeptidase, proelastase</span>. Inhibitor tripsin mencegah autodigesti; kalau gagal → pankreatitis. Enterokinase terganggu → kimotripsinogen menumpuk tidak aktif.</li>
+ <li><b>CFTR:</b> fibrosis kistik = mutasi CFTR, sekresi Cl⁻ dan cairan berhenti tetapi mukus tetap dibuat. Kolera = toksin → adenilat siklase → cAMP terus-menerus → <span class="rv">kanal CFTR terbuka terus</span> → diare sekretorik.</li>
+ <li>Pemacu sekresi: ACh, CCK, sekretin. Fase sefalik 20 %, gastrik 5–10 %, intestinal sisanya (respons sekretin). CCK dipicu proteosa, pepton, asam lemak rantai panjang. Sekretin → bikarbonat menetralkan kimus.</li>
+ <li>Sel α → glukagon → <span class="rv">glukoneogenesis dan glikogenolisis</span>.</li>
+</ul>
+<h3>3 · Hati dan empedu</h3>
+<ul>
+ <li>Empedu dibuat dua tahap: hepatosit (asam empedu, kolesterol) → duktus menambah Na⁺ dan HCO₃⁻. Kandung empedu memekatkan dengan menyerap air dan elektrolit. 94 % garam empedu diserap kembali (sirkulasi enterohepatik).</li>
+ <li><b>Batu empedu kolesterol:</b> kolesterol hampir tidak larut air dan hanya larut dalam misel bersama garam empedu dan lesitin. <span class="rv">Kolesterol berlebih (atau garam empedu/lesitin kurang) → mengendap</span>.</li>
+ <li>Fungsi hati: glikogenesis/glikogenolisis/glukoneogenesis, sintesis lipoprotein dan kolesterol, deaminasi dan urea, protein plasma, detoksifikasi obat dan hormon, ekskresi bilirubin, simpan vitamin A, B12, D, E, K, besi dan tembaga, Kupffer, aktivasi vitamin D → kalsidiol.</li>
+</ul>
+<div class="co bad"><b>Koreksi slide:</b> triad porta ditulis "branch of the hepatic vein" (yang benar cabang v. porta hepatis). Pepsinogen ditulis sebagai zimogen pankreas (pepsinogen dari lambung).</div>
+</section>
+
+<!-- ============ HISTO ACCESSORIA ============ -->
+<section class="card" id="hacc" data-ub="Histologi · Kuliah Organa Assesoria (dr. Lies)|Histologi · Asistensi Kelenjar Saliva">
+<div class="sh"><div class="meta"><h2>Histologi organa assesoria</h2>
+<div class="who">dr. Lies (kating menulis dr. Endang Listyaningsih, kemungkinan orang yang sama) · PDF 54 hlm + asistensi kelenjar saliva</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-histo-acc:Scroll bank histo assesoria (80)|ub-1-3-dosen-histo-acc@Histologi · Kelenjar Saliva:Scroll subtopik kelenjar saliva"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<div class="tw"><table>
+<tr><th></th><th>Parotis</th><th>Submandibularis</th><th>Sublingualis</th></tr>
+<tr><td>Sel sekretoris</td><td class="rv">serous murni</td><td class="rv">campuran, dominan serous; ada demilun</td><td class="rv">campuran, dominan mukous; ada demilun</td></tr>
+<tr><td>Duktus ekskretorius</td><td class="rv">Stensen</td><td class="rv">Wharton</td><td class="rv">Bartholin (besar), Rivinus (kecil)</td></tr>
+<tr><td>Duktus interkalatus</td><td>panjang</td><td>lebih pendek</td><td>tidak ada / sangat pendek</td></tr>
+<tr><td>Porsi saliva</td><td>25 %</td><td>70 %</td><td>5 %</td></tr>
+</table></div>
+<ul>
+ <li><b>Serous:</b> sel piramid, batas sel tidak jelas, inti bulat di tengah, granula zimogen. <b>Mukous:</b> sitoplasma pucat berbusa (musigen), inti pipih terdesak ke basal.</li>
+ <li><b>Demilun Giannuzzi (crescent)</b> = sel serous yang menudungi ujung asinus mukous. Hanya ada di kelenjar campuran, jadi submandibularis atau sublingualis, tidak pernah parotis.</li>
+ <li><b>Hepar:</b> kapsula Glisson; lobulus klasik heksagonal dengan v. sentralis di tengah dan kanal porta di sudut. Triad porta (Kiernan): cabang v. porta, a. hepatica, duktus biliaris (+ limfe, saraf). Sinusoid berdinding endotel dan sel Kupffer (fagosit); celah Disse di antara endotel dan hepatosit. Kanalikuli biliaris di antara dua hepatosit → duktus Hering → duktus biliaris di triad.</li>
+ <li><b>Vesica fellea:</b> mukosa berlipat (rugae) dengan <span class="rv">epitel silindris selapis</span>; tunika muskularis; tunika serosa/adventitia. Sinus Rokitansky–Aschoff = kantung patologis dinding. <span class="rv">Duktus Luschka</span> = saluran mirip duktus yang tidak pernah berhubungan dengan lumen vesica fellea.</li>
+ <li><b>Pankreas:</b> asinus serous dengan sel sentroasinar dan tanpa saluran bercorak (pembeda dari parotis). Pulau Langerhans: α glukagon, β insulin, δ somatostatin. <span class="tag">LIT</span> Sel β ±60–80 % pulau (angka ini tidak ada di slide).</li>
+</ul>
+<div class="co bad"><b>Koreksi slide:</b> slide memberi nama sublingualis "seromukous" dan submandibularis "mukoserous" (Junqueira: submandibularis dominan serous, sublingualis dominan mukous). UB #40 mengunci "seromukous" untuk demilun; prinsipnya tetap: demilun ada di kelenjar campuran. Duktus interkalatus parotis "pseudokolumner" (baku: kuboid). Hormon pulau Langerhans dicantumkan "gastrin" (yang baku somatostatin dari sel δ).</div>
+</section>
+
+<!-- ============ ANATOMI ============ -->
+<section class="card" id="anat" data-ub="Anatomi · Kuliah dr. Muthmainah (dinding abdomen & peritoneum)|Anatomi · Asistensi Tractus Digestivus Superior|Anatomi · Asistensi Tractus Digestivus Inferior|Anatomi · Asistensi Dinding Abdomen|Anatomi · Asistensi Systema Digestiva Accessoria|Anatomi · Kuliah Tractus Digestivus (dr. Siti Munawaroh)|Anatomi · Atlas 3D (bukan PPT)">
+<div class="sh"><div class="meta"><h2>Anatomi (gabungan)</h2>
+<div class="who">12 butir tersebar di 7 sumber; berkas tidak dikirim sesi ini, ringkasan lengkap ada di panduan anatomi</div></div></div>
+<div class="links" data-links="=anatomi-1-3.html:Buka panduan anatomi|ub-1-3-dosen-anat:Scroll bank anatomi tractus (112)|ub-1-3-dosen-anat-acc:Scroll bank anatomi accessoria (89)|ub-1-3-responsi-anat:Scroll bank aslab anatomi (150)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<div class="co flag"><b>Kenapa diletakkan di bawah meski 12 butir:</b> butirnya tersebar ke 7 sumber, paling banyak 3 butir per sumber, dan 2 butir berasal dari atlas 3D, bukan PPT. Per jam belajar, hasilnya lebih kecil daripada topik biokimia di atas. Tiga butir dari kuliah dinding abdomen dr. Muthmainah, yang berkasnya belum pernah dikirim.</div>
+<div class="co bad"><b>Koreksi kunci kating:</b> #9 kating mengunci "fascia ekstraperitoneal dan peritoneum parietal" sebagai lapisan yang tidak ditembus, padahal lavage justru harus menembus keduanya untuk masuk cavum peritonei. Tusukan tepat di garis tengah lewat linea alba, jadi yang tidak ditembus adalah vagina m. recti. #46 batas inferior orofaring menurut slide dr. Siti Munawaroh adalah tepi atas epiglotis; "sulcus terminalis" adalah batas isthmus faucium. Di naskah asli kunci kating #46 dipertahankan karena opsi yang benar tidak tersedia.</div>
+</section>
+
+<!-- ============ REGULASI ============ -->
+<section class="card" id="reg" data-ub="Fisiologi · Metabolic Regulation (dr. Sri Wulandari)">
+<div class="sh"><div class="meta"><h2>Regulasi metabolisme</h2>
+<div class="who">Dr. dr. R.Aj. Sri Wulandari · PPTX 43 slide</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-regulasi:Scroll bank regulasi (87)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<div class="tw"><table>
+<tr><th>Keadaan</th><th>Hormon dominan</th><th>Proses yang jalan</th></tr>
+<tr><td>Absorptif (habis makan)</td><td class="rv">insulin ↑</td><td class="rv">oksidasi glukosa (<b>glikolisis</b>), glikogenesis di hati dan otot, lipogenesis, sintesis protein</td></tr>
+<tr><td>Pascaabsorptif</td><td class="rv">glukagon ↑, insulin ↓</td><td class="rv">glikogenolisis hati, lipolisis, glukoneogenesis dari laktat, asam amino, gliserol</td></tr>
+<tr><td>Puasa lama (3 hari)</td><td class="rv">insulin ↓, glukagon dan kortisol ↑</td><td class="rv"><b>glukoneogenesis</b> (asam amino dari protein atas dorongan kortisol, gliserol), oksidasi asam lemak, <b>badan keton ↑</b>; otak dan eritrosit tetap memakai glukosa</td></tr>
+</table></div>
+<div class="tw"><table>
+<tr><th>Hormon</th><th>Efek</th></tr>
+<tr><td>Insulin (sel β)</td><td class="rv">↓ glukosa darah: ↑ uptake (GLUT4), glikolisis, glikogenesis, lipogenesis, sintesis protein; mengaktifkan LPL; <b>menghambat lipolisis</b> (HSL), glukoneogenesis, proteolisis</td></tr>
+<tr><td>Glukagon (sel α)</td><td class="rv">↑ glukosa: glikogenolisis hati (aktifkan fosforilase), glukoneogenesis; ↓ glikogenesis; ↑ proteolisis di hati</td></tr>
+<tr><td>Epinefrin</td><td class="rv">glikogenolisis hati, glukoneogenesis, lipolisis (saat olahraga)</td></tr>
+<tr><td>Kortisol</td><td class="rv">menginduksi enzim kunci glukoneogenesis; katabolisme protein ekstrahepatik; antagonis insulin</td></tr>
+<tr><td>GH</td><td class="rv">glukoneogenesis, mobilisasi asam lemak, ↓ sensitivitas insulin; bersama insulin ↑ sintesis protein</td></tr>
+<tr><td>Tiroid</td><td class="rv">glikogenolisis hati, ↑ penggunaan glukosa dan lemak</td></tr>
+</table></div>
+<ul>
+ <li><b>ATP berlebih menghambat glikolisis</b> (glukosa → piruvat): energi sel sudah cukup, jadi jalur penghasil energi diperlambat. Regulasi enzim lewat substrat, allosterik, modifikasi kovalen (fosforilasi), dan ekspresi gen.</li>
+ <li>Otot tidak punya glukosa-6-fosfatase, jadi glikogen otot dipakai sendiri. Laktat otot dibawa ke hati dan dijadikan glukosa (sumber tidak langsung).</li>
+ <li>Hasil ATP per glukosa: teori 38, kenyataannya 30–32. Eritrosit hanya mendapat ATP dari glikolisis karena tidak punya mitokondria.</li>
+ <li>Ketosis: karbohidrat terbatas → oksaloasetat sedikit → asetil-KoA dialihkan ke badan keton → asidosis. Terjadi pada kelaparan, DM, dan diet tinggi lemak.</li>
+</ul>
+<div class="co bad"><b>Koreksi slide:</b> "glucose 1-phosphatase" (yang benar glukosa-6-fosfatase). Glukoneogenesis disebut "dari protein dan lemak" (dari lemak hanya gliserol yang bisa; asam lemak berantai genap tidak bisa jadi glukosa). Jalur pentosa fosfat disebut menghasilkan "ketoacids".</div>
+</section>
+
+<!-- ============ KH ============ -->
+<section class="card" id="kh" data-ub="Biokimia · Metabolisme Karbohidrat (dr. Jarot)|Biokimia · Asistensi Metabolisme Karbohidrat">
+<div class="sh"><div class="meta"><h2>Metabolisme karbohidrat</h2>
+<div class="who">dr. Jarot Subandono · PPTX 39 slide</div></div></div>
+<div class="links" data-links="ub-1-3-dosen-metkh:Scroll bank metabolisme KH (85)"></div>
+<h3>Pernah keluar di UB 1.3</h3><ol class="ubl" data-ubl></ol>
+<div class="tw"><table>
+<tr><th></th><th>Nutrigenomik</th><th>Nutrigenetik</th></tr>
+<tr><td>Arah</td><td class="rv">nutrisi → gen (zat gizi mengubah ekspresi gen)</td><td class="rv">gen → nutrisi (variasi genetik menentukan respons terhadap makanan)</td></tr>
+<tr><td>Contoh</td><td class="rv">omega-3 mengaktifkan gen antiinflamasi</td><td class="rv">gen LCT menentukan toleransi laktosa</td></tr>
+<tr><td>Teknologi</td><td>transkriptomik, proteomik, metabolomik</td><td>genotyping, SNP</td></tr>
+</table></div>
+<ul>
+ <li><b>Siklus Krebs</b> di mitokondria. Inhibitor: <span class="rv">fluoroasetat → akonitase; arsenit → kompleks α-ketoglutarat dehidrogenase; malonat → suksinat dehidrogenase</span>. Kofaktor: TPP, lipoat, NAD⁺, FAD, KoA; mineral Mg²⁺, Mn²⁺, Fe²⁺. Per putaran: 3 NADH, 1 FADH₂, 1 GTP, 2 CO₂.</li>
+ <li><b>Glukoneogenesis</b> dari asam amino glukogenik (alanin lewat siklus glukosa–alanin), laktat, gliserol, propionat. Hati (puasa pendek) dan ginjal (puasa lama, glutamin). Dipacu glukagon dan kortisol, dihambat insulin. Pasien DM yang mengurangi karbohidrat tetapi tetap makan protein dan lemak → glukosa tetap naik lewat glukoneogenesis.</li>
+ <li>Angka slide: GDP normal 60–110, GD 2 jam PP &lt; 170, HbA1c &lt; 6,5 (ideal &lt; 5,7). Reduksi urin Benedict: positif 4 = merah bata. DM tipe 2 = resistensi insulin.</li>
+</ul>
+<div class="co bad"><b>Koreksi slide:</b> suksinil-KoA ditulis langsung menjadi "malat" (fumarat dan fumarase terlewat, padahal ada di bagan slide yang sama). Oksaloasetat ditulis "kembali menjadi asetil-KoA" (yang benar: OAA berkondensasi dengan asetil-KoA → sitrat). Angka GDP/PP di slide lebih longgar dari rujukan umum (≈70–99 dan &lt; 140); untuk UB pakai angka slide.</div>
+</section>
+
+<!-- ============ NUKLEAT ============ -->
+<section class="card" id="nuk" data-ub="">
+<div class="sh"><div class="meta"><h2>Metabolisme asam nukleat</h2>
+<div class="who">dr. Veronika Ika Budiastuti · modul PDF 42 hlm · <b>0 butir di naskah UB 1.3</b></div></div></div>
+<div class="links" data-links="ub-1-3-dosen-nukleat-porfirin:Scroll bank porfirin + nukleat (83)"></div>
+<p class="small">Bobotnya nol di satu-satunya naskah UB yang ada, jadi pelajari terakhir. Tetap baca tabel klinis di bawah: kelainannya mudah dijadikan soal kasus.</p>
+<ul>
+ <li>Nukleotida = basa + pentosa + fosfat. DNA memakai timin, RNA memakai urasil.</li>
+ <li>Purin de novo dibangun di atas PRPP (dari glisin, glutamin, aspartat, CO₂, N¹⁰-formil-THF) → IMP → AMP dan GMP. Pirimidin: karbamoil fosfat + aspartat → orotat → UMP (UMP sintase) → UTP → CTP.</li>
+ <li>dTMP dari dUMP oleh timidilat sintase, butuh metilen-THF (folat). Ribonukleotida reduktase membuat deoksiribonukleotida.</li>
+ <li>Katabolisme purin berakhir sebagai asam urat (xantin oksidoreduktase; manusia tidak punya urikase). Allopurinol dan febuksostat menghambat xantin oksidoreduktase. Pirimidin berakhir sebagai β-alanin dan β-aminoisobutirat.</li>
+</ul>
+<div class="tw"><table>
+<tr><th>Kelainan</th><th>Enzim</th><th>Gambaran</th></tr>
+<tr><td>Gout</td><td class="rv">produksi/ekskresi asam urat</td><td class="rv">kristal monosodium urat; sendi MTP I</td></tr>
+<tr><td>Lesch–Nyhan</td><td class="rv">HGPRT (salvage), terpaut X</td><td class="rv">hiperurisemia, gangguan gerak, mencederai diri sendiri</td></tr>
+<tr><td>Defisiensi ADA</td><td class="rv">adenosin deaminase</td><td class="rv">dATP ↑ menghambat ribonukleotida reduktase → SCID</td></tr>
+<tr><td>Orotic aciduria</td><td class="rv">UMP sintase</td><td class="rv">anemia megaloblastik, asam orotat di urin; terapi uridin (bedakan dengan defisiensi OTC: orotat ↑ + amonia ↑)</td></tr>
+</table></div>
+</section>
+
+<p class="small" style="text-align:center;margin:18px 0 30px">Sumber: berkas kuliah dosen Blok 1.3 FK UNS 2025/2026 dan naskah PEMBAHASAN UB 1.3 kakak tingkat. Ringkasan ditulis ulang; tidak ada gambar PPT atau atlas.</p>
+</main>
+
+<script src="data/ub-1-3-ub-asli.js"></script>
+<script>
+(function(){
+  var APPKEY = "persiapan-ub.v1", KEY = "persiapan-ub.belajar13.v1";
+  function rd(k){ try{ return JSON.parse(localStorage.getItem(k)) || {}; }catch(e){ return {}; } }
+  function wr(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  var root = document.documentElement, app = rd(APPKEY), st = rd(KEY);
+  root.setAttribute("data-theme", app.theme || "light");
+  document.getElementById("tTheme").addEventListener("click", function(){
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next); app = rd(APPKEY); app.theme = next; wr(APPKEY, app);
+  });
+
+  /* Tutup jawaban */
+  var tb = document.getElementById("tTutup");
+  function setTutup(on){
+    document.body.classList.toggle("tutup", on); tb.setAttribute("aria-pressed", on ? "true" : "false");
+    if(!on) document.querySelectorAll(".rv.shown").forEach(function(e){ e.classList.remove("shown"); });
+    st = rd(KEY); st._tutup = on; wr(KEY, st);
+  }
+  tb.addEventListener("click", function(){ setTutup(!document.body.classList.contains("tutup")); });
+  document.addEventListener("click", function(ev){
+    if(!document.body.classList.contains("tutup")) return;
+    var el = ev.target.closest(".rv"); if(el) el.classList.toggle("shown");
+  });
+  if(st._tutup) setTutup(true);
+
+  /* Teks dari bank: escape HTML, lalu hanya **tebal** yang dikenali (sama dengan richText di index.html). */
+  function esc(s){ return String(s == null ? "" : s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]; }); }
+  function rich(s){ return esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"); }
+  function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+  function quizUrl(id, extra){
+    return "index.html#/quiz/" + id + "?view=scroll&modul=" + encodeURIComponent(extra || "*") + "&level=*&only=*";
+  }
+
+  var bank = (window.QUIZ_BANK || {})["ub-1-3-ub-asli"] || [];
+  var LV = { easy:"easy", medium:"medium", hard:"hard" };
+  var sections = [].slice.call(document.querySelectorAll("main section.card[id]")).filter(function(s){ return s.id !== "s0"; });
+
+  sections.forEach(function(sec){
+    var mods = (sec.getAttribute("data-ub") || "").split("|").filter(Boolean);
+    var items = bank.filter(function(it){ return mods.indexOf(it.modul) >= 0; });
+    items.sort(function(a, b){ return (parseInt(a.kodeAsli, 10) || 0) - (parseInt(b.kodeAsli, 10) || 0); });
+    sec._n = items.length;
+
+    /* Kepala: badge jumlah butir, prioritas, centang */
+    var sh = sec.querySelector(".sh");
+    var pr = items.length >= 8 ? ["hi","Prioritas tinggi"] : items.length >= 5 ? ["md","Prioritas sedang"] : ["lo","Prioritas rendah"];
+    var tags = el("div", null, '<span class="tag ub">UB 1.3: ' + items.length + ' butir</span> <span class="tag ' + pr[0] + '">' + pr[1] + '</span>');
+    tags.style.marginTop = "6px";
+    sh.querySelector(".meta").appendChild(tags);
+    var lab = el("label", "ck"); var cb = document.createElement("input"); cb.type = "checkbox";
+    cb.checked = !!(st.done && st.done[sec.id]);
+    cb.addEventListener("change", function(){ st = rd(KEY); st.done = st.done || {}; if(cb.checked) st.done[sec.id] = 1; else delete st.done[sec.id]; wr(KEY, st); renderToc(); });
+    lab.append(cb, document.createTextNode("Sudah dipelajari"));
+    sh.appendChild(lab);
+
+    /* Daftar butir UB */
+    var ol = sec.querySelector("[data-ubl]");
+    if(ol){
+      if(!items.length){ var h = ol.previousElementSibling; if(h) h.remove(); ol.remove(); }
+      items.forEach(function(it){
+        var li = el("li");
+        li.appendChild(el("span", "no", "#" + esc(it.kodeAsli)));
+        li.appendChild(document.createTextNode(it.q));
+        if(it.level) li.appendChild(el("span", "lv", "· " + (LV[it.level] || it.level)));
+        var an = el("div", "ans rv", "&rarr; " + esc(it.kunci));
+        if(it.kunciDari === "analisis") an.appendChild(el("span", "an", "kunci dari analisis, bukan kating"));
+        li.appendChild(an);
+        var d = el("details"); d.appendChild(el("summary", null, "Pembahasan"));
+        d.appendChild(el("div", null, rich(it.bahas || it.rationale)));
+        li.appendChild(d);
+        ol.appendChild(li);
+      });
+    }
+
+    /* Tautan scroll */
+    var lk = sec.querySelector(".links");
+    if(lk){
+      var mods1 = mods.filter(function(m){ return bank.some(function(it){ return it.modul === m; }); });
+      mods1.forEach(function(m){
+        var a = el("a", null, "Scroll butir UB" + (mods1.length > 1 ? " · " + esc(m.split(" · ")[1]) : "") );
+        a.href = quizUrl("ub-1-3-ub-asli", m); lk.appendChild(a);
+      });
+      (lk.getAttribute("data-links") || "").split("|").filter(Boolean).forEach(function(spec){
+        var i = spec.lastIndexOf(":"), target = spec.slice(0, i), label = spec.slice(i + 1), a = el("a", null, esc(label));
+        if(target.charAt(0) === "=") a.href = target.slice(1);
+        else { var j = target.indexOf("@"); a.href = j < 0 ? quizUrl(target) : quizUrl(target.slice(0, j), target.slice(j + 1)); }
+        lk.appendChild(a);
+      });
+    }
+  });
+
+  /* Peta bobot per mata kuliah, dari data */
+  var mapel = {}; bank.forEach(function(it){ var k = it.modul.split(" · ")[0]; mapel[k] = (mapel[k] || 0) + 1; });
+  var mb = document.getElementById("mapelBars"), maxM = Math.max.apply(null, Object.keys(mapel).map(function(k){ return mapel[k]; }).concat([1]));
+  Object.keys(mapel).sort(function(a, b){ return mapel[b] - mapel[a]; }).forEach(function(k){
+    mb.appendChild(el("span", null, "<b>" + esc(k) + "</b>"));
+    var b = el("div", "b"), i = document.createElement("i"); i.style.width = (mapel[k] / maxM * 100) + "%"; b.appendChild(i); mb.appendChild(b);
+    mb.appendChild(el("span", null, mapel[k] + " (" + Math.round(mapel[k] / bank.length * 100) + "%)"));
+  });
+  mb.appendChild(el("span", "small", "Catatan")); mb.appendChild(el("span", "small", "Regulasi metabolisme (5 butir) dilabeli Fisiologi di naskah, padahal di tab 1.3 masuk Biokimia.")); mb.appendChild(el("span"));
+
+  /* Tabel peringkat */
+  var NOTE = { mek:"termasuk absorpsi; prostaglandin ditanya 2×", porf:"4 butir soal bilirubin indirek", hgit:"ringkasan di panduan histologi",
+    prot:"5 butir siklus urea", xeno:"fase II + enzim antioksidan", cern:"berkas belum dikirim", lip:"badan keton, lipoprotein, LPL",
+    vit:"semua tentang koenzim", facc:"saliva, zimogen, CFTR, batu empedu", hacc:"kelenjar saliva + vesica fellea",
+    anat:"tersebar di 7 sumber", reg:"puasa vs kenyang", kh:"inhibitor Krebs, nutrigenetik", nuk:"tidak keluar di naskah ini" };
+  var rank = document.getElementById("rank");
+  sections.forEach(function(sec){
+    var tr = document.createElement("tr");
+    var n = sec._n, pr = n >= 8 ? "tinggi" : n >= 5 ? "sedang" : "rendah";
+    tr.innerHTML = '<td><a href="#' + sec.id + '">' + esc(sec.querySelector("h2").textContent) + '</a></td><td>' + n + '</td><td>' + pr + '</td><td>' + esc(NOTE[sec.id] || "") + '</td>';
+    rank.appendChild(tr);
+  });
+
+  /* Daftar isi + progres */
+  function renderToc(){
+    st = rd(KEY);
+    var toc = document.getElementById("toc"); toc.innerHTML = "";
+    var a0 = el("a", null, "00 Peta bobot"); a0.href = "#s0"; toc.appendChild(a0);
+    var done = 0;
+    sections.forEach(function(sec){
+      var ok = !!(st.done && st.done[sec.id]); if(ok) done++;
+      var a = el("a", ok ? "done" : null, esc(sec.querySelector("h2").textContent.split(":")[0]) + " <b>" + sec._n + "</b>");
+      a.href = "#" + sec.id; toc.appendChild(a);
+    });
+    document.getElementById("prog").textContent = done + " dari " + sections.length + " topik ditandai sudah dipelajari. Angka di tiap topik = jumlah butir naskah UB 1.3.";
+  }
+  renderToc();
+  if(!bank.length) document.getElementById("prog").textContent = "File data/ub-1-3-ub-asli.js tidak termuat, jadi daftar butir UB kosong.";
+})();
+</script>
+</body>
+</html>
