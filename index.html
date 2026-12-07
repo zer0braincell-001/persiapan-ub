@@ -343,6 +343,13 @@
     letter-spacing:.05em; color:var(--accent-ink); display:block; margin-bottom:4px}
   .exp strong{color:var(--text); font-weight:600}
 
+  /* Mode scroll: semua soal hasil filter tampil berurutan; dimuat bertahap per SCROLL_CHUNK */
+  #scrollList{display:flex; flex-direction:column; gap:12px}
+  #scrollList .qnum{min-width:0}
+  .scroll-more{text-align:center; font-size:12.5px; color:var(--muted); padding:14px 0}
+  .scroll-note{font-size:12.5px; color:var(--muted); margin:0 0 10px}
+  body.vscroll .nav-wrap, body.vscroll .pager, body.vscroll #stage{display:none}
+
   .pager{display:flex; align-items:center; gap:12px; margin-top:16px}
   .pager .count{margin:0 auto; font-family:"IBM Plex Mono",monospace; font-size:13px; font-weight:600;
     color:var(--muted); font-variant-numeric:tabular-nums}
@@ -480,6 +487,8 @@
 
   <div id="viewPlay" hidden>
     <div class="tools">
+      <button class="btn" id="tView" aria-pressed="false" title="Tampilkan semua soal berurutan dalam satu halaman yang bisa di-scroll">&#9776; Mode scroll</button>
+      <button class="btn" id="tPeek" aria-pressed="false" hidden title="Buka kunci dan pembahasan semua soal tanpa menjawab (mode baca)">&#128065; Buka semua kunci</button>
       <button class="btn" id="tOpts" title="Acak urutan pilihan jawaban">&#8646; Acak pilihan</button>
       <button class="btn" id="tQord" title="Acak urutan soal">&#8646; Acak urutan soal</button>
       <button class="btn" id="tExam" title="Mode ujian: kunci disembunyikan sampai selesai">&#9998; Mode ujian</button>
@@ -514,6 +523,7 @@
     </div>
 
     <div id="stage"></div>
+    <div id="scrollList" hidden></div>
 
     <div class="pager">
       <button class="btn pgbtn" id="pPrev">&#8592; Sebelumnya</button>
@@ -857,6 +867,7 @@ function loadQuizStore(id){
   if(typeof st.only !== "string") st.only = "*";    // *|todo|wrong|flag
   if(typeof st.level !== "string") st.level = "*";  // filter tingkat kesulitan: *|easy|medium|hard
   if(!Array.isArray(st.undo)) st.undo = [];        // riwayat utk tombol Pulihkan (maks 3)
+  if(st.view !== "scroll") st.view = "quiz";       // quiz = satu soal per layar · scroll = semua soal berurutan
   return st;
 }
 function saveQuiz(){ if(P) writeLS(quizKey(P.id), P.st); }
@@ -1044,24 +1055,42 @@ function renderStage(){
   stage.innerHTML = "";
 
   if(!P.order.length){
-    const c = document.createElement("section"); c.className = "card";
-    const p = document.createElement("p"); p.className = "empty";
-    p.textContent = "Tidak ada soal pada filter modul ini.";
-    c.appendChild(p); stage.appendChild(c);
+    stage.appendChild(emptyCard());
     $("#pCount").textContent = "0 / 0";
     $("#pPrev").disabled = true; $("#pNext").disabled = true;
     return;
   }
 
-  const it = P.bank[P.order[P.current]];
+  stage.appendChild(buildCard(P.order[P.current], P.current));
+  $("#pCount").textContent = (P.current + 1) + " / " + P.order.length;
+  $("#pPrev").disabled = P.current === 0;
+  $("#pNext").disabled = P.current === P.order.length - 1;
+}
+
+function emptyCard(){
+  const c = document.createElement("section"); c.className = "card";
+  const p = document.createElement("p"); p.className = "empty";
+  p.textContent = "Tidak ada soal pada filter modul ini.";
+  c.appendChild(p); return c;
+}
+
+/* Mode baca ("Buka semua kunci") hanya di mode scroll, dan tidak saat ujian belum dikoreksi. */
+const peekOn = () => !!P.peek && P.st.view === "scroll" && revealNow();
+
+/* Satu kartu soal. Dipakai mode kuis (satu kartu) dan mode scroll (banyak kartu).
+   bi = indeks di bank, pos = posisi di urutan tampil. */
+function buildCard(bi, pos){
+  const it = P.bank[bi];
   const rec = P.st.answers[it.n];
   const reveal = revealNow() && !!rec;
+  const peek = !reveal && peekOn();
 
   const card = document.createElement("section"); card.className = "card";
+  card.dataset.n = it.n; card.dataset.bi = bi;
 
   const head = document.createElement("div"); head.className = "qhead";
   const num = document.createElement("span"); num.className = "qnum";
-  num.textContent = "Soal " + (P.current + 1); head.appendChild(num);
+  num.textContent = "Soal " + (pos + 1); head.appendChild(num);
   const ref = document.createElement("span"); ref.className = "qref";
   ref.textContent = "asli #" + it.n; head.appendChild(ref);
   if(P.st.modul === "*"){
@@ -1083,7 +1112,7 @@ function renderStage(){
   fb.textContent = (P.st.flags[it.n] ? "⚑ Ditandai" : "⚐ Tandai");
   fb.addEventListener("click", () => {
     if(P.st.flags[it.n]) delete P.st.flags[it.n]; else P.st.flags[it.n] = true;
-    saveQuiz(); renderAll();
+    saveQuiz(); refreshItem(bi);
   });
   head.appendChild(fb);
   card.appendChild(head);
@@ -1099,10 +1128,10 @@ function renderStage(){
     const t = document.createElement("span"); t.className = "otext";
     richText(t, it.opsi[oi]);
     b.append(k, t);
-    if(reveal){
+    if(reveal || peek){
       b.disabled = true;
       if(oi === it.kunciIndex) b.classList.add("correct");
-      else if(rec && rec.oi === oi && rec.mode !== "reveal") b.classList.add("wrong");
+      else if(reveal && rec.oi === oi && rec.mode !== "reveal") b.classList.add("wrong");
       else b.classList.add("dim");
     } else {
       if(P.st.mode === "exam" && rec && rec.oi === oi) b.classList.add("picked");
@@ -1112,7 +1141,7 @@ function renderStage(){
   });
   card.appendChild(opts);
 
-  if(reveal){
+  if(reveal || peek){
     card.appendChild(expBlock(it));
   } else if(P.st.mode === "study"){
     const foot = document.createElement("div"); foot.className = "qfoot";
@@ -1121,11 +1150,67 @@ function renderStage(){
     rv.addEventListener("click", () => answer(it, "reveal", it.kunciIndex));
     foot.appendChild(rv); card.appendChild(foot);
   }
+  return card;
+}
 
-  stage.appendChild(card);
-  $("#pCount").textContent = (P.current + 1) + " / " + P.order.length;
-  $("#pPrev").disabled = P.current === 0;
-  $("#pNext").disabled = P.current === P.order.length - 1;
+/* ---------- Mode scroll ----------
+   Semua soal hasil filter (P.order) tampil berurutan. Dimuat bertahap per SCROLL_CHUNK
+   lewat IntersectionObserver supaya bank 1000+ soal tidak membekukan halaman.
+   Menjawab di sini tercatat ke store yang sama (per n), jadi progres sama dengan mode kuis. */
+const SCROLL_CHUNK = 25;
+let scrollObs = null;
+function renderScroll(keep){
+  const box = $("#scrollList");
+  box.innerHTML = "";
+  if(scrollObs){ scrollObs.disconnect(); scrollObs = null; }
+  P.scrollShown = 0;
+  if(!P.order.length){ box.appendChild(emptyCard()); return; }
+  const note = document.createElement("p"); note.className = "scroll-note";
+  note.textContent = P.order.length + " soal dalam urutan ini. " + (P.st.mode === "exam" && !P.st.submitted
+    ? "Mode ujian: kunci tetap tersembunyi sampai dikoreksi."
+    : "Ketuk pilihan untuk menjawab, atau aktifkan “Buka semua kunci” untuk membaca kunci dan pembahasan tanpa menjawab.");
+  box.appendChild(note);
+  const more = document.createElement("div"); more.className = "scroll-more"; more.id = "scrollMore";
+  box.appendChild(more);
+  scrollMore();
+  while(keep && P.scrollShown < Math.min(keep, P.order.length)) scrollMore();
+  if("IntersectionObserver" in window){
+    scrollObs = new IntersectionObserver(es => { if(es.some(e => e.isIntersecting)) scrollMore(); }, { rootMargin:"600px 0px" });
+    scrollObs.observe(more);
+  }
+}
+function scrollMore(){
+  if(!P || P.st.view !== "scroll") return;
+  const box = $("#scrollList"), more = $("#scrollMore");
+  if(!more) return;
+  const end = Math.min(P.order.length, P.scrollShown + SCROLL_CHUNK);
+  for(let pos = P.scrollShown; pos < end; pos++) box.insertBefore(buildCard(P.order[pos], pos), more);
+  P.scrollShown = end;
+  const sisa = P.order.length - end;
+  more.innerHTML = "";
+  if(sisa > 0){
+    const b = document.createElement("button"); b.className = "btn"; b.type = "button";
+    b.textContent = "Muat " + Math.min(sisa, SCROLL_CHUNK) + " soal lagi (sisa " + sisa + ")";
+    b.addEventListener("click", scrollMore);
+    more.appendChild(b);
+  } else more.textContent = "Selesai — " + P.order.length + " soal.";
+}
+/* Perbarui satu soal tanpa merender ulang seluruh daftar (posisi scroll tetap). */
+function refreshItem(bi){
+  if(P.st.view === "scroll"){
+    const old = $('#scrollList .card[data-bi="' + bi + '"]');
+    if(old) old.replaceWith(buildCard(bi, P.order.indexOf(bi)));
+    buildGrid(); updateScore(); updateExamBar(); updateUndoBtn();
+  } else renderAll();
+}
+function applyView(){
+  const sc = P.st.view === "scroll";
+  document.body.classList.toggle("vscroll", sc);
+  $("#scrollList").hidden = !sc;
+  $("#tView").setAttribute("aria-pressed", sc ? "true" : "false");
+  $("#tPeek").hidden = !sc;
+  $("#tPeek").disabled = !revealNow();
+  $("#tPeek").setAttribute("aria-pressed", peekOn() ? "true" : "false");
 }
 
 function expBlock(it){
@@ -1153,7 +1238,9 @@ function answer(it, kind, oi){
     if(P.st.submitted) return;
     P.st.answers[it.n] = { oi:oi, mode:"pick" };
   }
-  saveQuiz(); renderStage(); buildGrid(); updateScore(); updateExamBar();
+  saveQuiz();
+  if(P.st.view === "scroll") refreshItem(P.bank.indexOf(it));
+  else { renderStage(); buildGrid(); updateScore(); updateExamBar(); }
 }
 
 function tally(){
@@ -1218,7 +1305,12 @@ function updateExamBar(){
   }
 }
 
-function renderAll(){ buildGrid(); renderStage(); updateScore(); updateExamBar(); updateUndoBtn(); }
+function renderAll(){
+  applyView(); buildGrid();
+  if(P.st.view === "scroll"){ $("#stage").innerHTML = ""; renderScroll(); }
+  else { if(scrollObs){ scrollObs.disconnect(); scrollObs = null; } $("#scrollList").innerHTML = ""; renderStage(); }
+  updateScore(); updateExamBar(); updateUndoBtn();
+}
 
 /* ---------- Kontrol engine ---------- */
 $("#pPrev").addEventListener("click", () => { if(P && P.current > 0){ P.current--; renderAll(); } });
@@ -1244,6 +1336,22 @@ $("#fPpt").addEventListener("change", e => gantiFilter("ppt", e.target.value));
 $("#fPola").addEventListener("change", e => gantiFilter("pola", e.target.value));
 $("#fLevel").addEventListener("change", e => gantiFilter("level", e.target.value));
 
+$("#tView").addEventListener("click", () => {
+  if(!P) return;
+  P.st.view = P.st.view === "scroll" ? "quiz" : "scroll"; saveQuiz();
+  if(P.st.view === "quiz"){ P.peek = false; }
+  renderAll();
+  // Dari scroll kembali ke kuis: arahkan ke soal kuis yang aktif.
+  window.scrollTo({top:0, behavior:"smooth"});
+});
+$("#tPeek").addEventListener("click", () => {
+  if(!P || P.st.view !== "scroll" || !revealNow()) return;
+  P.peek = !P.peek;
+  // Pertahankan jumlah kartu yang sudah dimuat dan posisi baca.
+  const y = window.scrollY, k = P.scrollShown;
+  applyView(); renderScroll(k); window.scrollTo(0, y);
+});
+
 $("#tFlagFilter").addEventListener("click", e => {
   if(!P) return;
   P.flagFilter = !P.flagFilter;
@@ -1254,7 +1362,7 @@ $("#tOpts").addEventListener("click", e => {
   if(!P) return;
   P.st.so = !P.st.so; saveQuiz();
   e.currentTarget.setAttribute("aria-pressed", P.st.so ? "true" : "false");
-  buildOptOrders(); renderStage();
+  buildOptOrders(); renderAll();
 });
 $("#tQord").addEventListener("click", e => {
   if(!P) return;
@@ -1269,7 +1377,7 @@ $("#tExam").addEventListener("click", async () => {
   if(has && !(await ask((turningOn ? "Masuk Mode Ujian" : "Kembali ke mode latihan") +
       " akan menghapus jawaban saat ini. Lanjut?"))) return;
   P.st.mode = turningOn ? "exam" : "study";
-  P.st.submitted = false;
+  P.st.submitted = false; P.peek = false;
   if(has){ snapshot(turningOn ? "Masuk Mode Ujian" : "Keluar Mode Ujian"); P.st.answers = {}; }
   saveQuiz();
   $("#tExam").setAttribute("aria-pressed", turningOn ? "true" : "false");
@@ -1301,6 +1409,7 @@ $("#tUndo").addEventListener("click", async () => {
 document.addEventListener("keydown", e => {
   if(!P || $("#viewPlay").hidden) return;
   if(!modal.hidden) return;
+  if(P.st.view === "scroll") return;
   const tag = (e.target.tagName || "").toUpperCase();
   if(tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
   if(tag === "BUTTON" && (e.key === " " || e.key === "Enter")) return;
@@ -1338,13 +1447,14 @@ function startQuiz(id, preset){
     return;
   }
 
-  P = { id:id, meta:meta, bank:bank, st:loadQuizStore(id), order:[], optOrder:{}, current:0, flagFilter:false };
+  P = { id:id, meta:meta, bank:bank, st:loadQuizStore(id), order:[], optOrder:{}, current:0, flagFilter:false, peek:false, scrollShown:0 };
   markOpened(id);
 
   if(preset){
     ["ppt","pola","modul","only","level"].forEach(k => {
       if(preset[k] != null){ P.st[k] = String(preset[k]); }
     });
+    if(preset.view === "scroll" || preset.view === "quiz") P.st.view = preset.view;
     saveQuiz();
   }
 
@@ -1365,6 +1475,9 @@ function startQuiz(id, preset){
 
 function stopQuiz(){
   P = null;
+  document.body.classList.remove("vscroll");
+  if(scrollObs){ scrollObs.disconnect(); scrollObs = null; }
+  const sl = $("#scrollList"); if(sl){ sl.innerHTML = ""; sl.hidden = true; }
   $("#score").hidden = true;
   $("#topProgress").hidden = true;
   $("#brandSub").textContent = "Web belajar";
@@ -1592,7 +1705,12 @@ const B13 = {
       dosen:[ { id:"ub-1-3-dosen-histo-git", nama:"Histologi Tractus Digestivus", ket:"Suyatmi: mulut–anus, sel enteroendokrin, GALT" },
              { id:"ub-1-3-dosen-histo-acc", nama:"Histologi Organa Assesoria", ket:"Lies: kelenjar saliva, hepar, vesica fellea, pankreas" } ] }
   ],
-  ub:[ { id:"ub-1-3-ub-asli", nama:"Naskah UB 1.3 kakak tingkat", ket:"105 soal semua mata kuliah, pakai sebagai try out; kunci kating yang keliru dikoreksi" } ]
+  ub:[ { id:"ub-1-3-ub-asli", nama:"Naskah UB 1.3 kakak tingkat", ket:"105 soal semua mata kuliah, pakai sebagai try out; kunci kating yang keliru dikoreksi" } ],
+  /* Halaman belajar UB lintas mata kuliah (ringkasan materi berbasis peta bobot) + pintasan mode scroll */
+  belajar:[ { href:"belajar-ub-1-3.html", judul:"Belajar UB 1.3: ringkasan materi",
+              ket:"Per kuliah, diurutkan menurut bobot naskah UB: yang pernah keluar, konsep inti, jebakan, tautan scroll soal" },
+            { href:"#/quiz/ub-1-3-ub-asli?view=scroll&modul=*&level=*&only=*", judul:"Scroll naskah UB 1.3",
+              ket:"105 soal UB kating dalam satu halaman; jawab langsung atau buka semua kunci untuk membaca" } ]
 };
 const B13_ASLI_NOTE = "Disajikan apa adanya. Banyak butir di sumber tidak memuat opsi lengkap dan beberapa kuncinya " +
   "bertentangan dengan PPT, jadi tiap soal mencatat apakah opsinya utuh dari sumber dan dari mana kuncinya berasal.";
@@ -1663,6 +1781,12 @@ function renderB13(){
 
   /* Naskah UB kating: lintas mata kuliah, jadi di atas tab */
   const ub = $("#b13ub"); ub.innerHTML = "";
+  (B13.belajar || []).forEach(g => {
+    const a = b13el("a", "b3guide"); a.href = g.href;
+    const d = b13el("div"); d.append(b13el("b", null, g.judul), b13el("small", null, g.ket));
+    a.append(d, b13el("span", "go", "Buka \u2192"));
+    ub.appendChild(a);
+  });
   if(B13.ub.some(b => bankOf(b.id))) ub.appendChild(b13group("Naskah UB 1.3 kakak tingkat", B13.ub, true));
 
   /* Lapis 1: sumber */
