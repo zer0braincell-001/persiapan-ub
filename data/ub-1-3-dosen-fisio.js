@@ -1,8 +1,12 @@
 /* Bank soal Blok 1.3 — MATERI DOSEN: Faal Sistem Pencernaan / Mekanika Saluran Pencernaan (Sinu Andhi Jusup, Lab. Fisiologi UNS), PDF 116 hlm.
    ±50 halaman hanya gambar (Guyton/Netter/McGraw-Hill) — dirender dan dibaca. Bukan naskah asli; kunci dari analisis.
+   n 1–97 = bank dasar seluruh PDF; n 98–107 = butir UB asli topik mekanika, ditandai [UB asli · UB 1.3 #n]
+   (#44, 47, 48, 50, 59, 62, 70, 81, 99, 101). Pendalaman topik absorpsi & pengaturan saraf–hormon ada di ub-1-3-dosen-absorpsi.
    Ditandai **Catatan:**: CCK "sel T" (baku: sel I, histologi dosen pun menulis sel I); "sel leher mukus (goblet cell)";
-   kecepatan peristaltik "25 cm/dtk"; pH lambung 1,6–2,4 vs 1,5–2,5 (biokim).
-   Skema engine: { n, modul, q, opsi[], kunciIndex, kunci, rationale } + { grup, bahas, diskriminator }.
+   kecepatan peristaltik "25 cm/dtk"; pH lambung 1,6–2,4 vs 1,5–2,5 (biokim); UB #44 pembahasan kating keliru soal bikarbonat
+   lambung; UB #47 kating menulis LES "hilang" (yang hilang mekanisme katup); UB #70 tidak semua enzim pencernaan zimogen;
+   UB #81 opsi "reflek enterik" diganti; UB #99 tanpa kunci di sumber + opsi kembar.
+   Skema engine: { n, modul, q, opsi[], kunciIndex, kunci, rationale } + { grup, bahas, diskriminator, level }.
    Markup **tebal** saja (bukan HTML). Nomor n jangan diubah: progres localStorage dikunci per n. */
 window.QUIZ_BANK = window.QUIZ_BANK || {};
 window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
@@ -22,7 +26,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: otot polos GIT secara fungsional sinsitium; tiap serat bersambungan lewat gap junction, sehingga potensial aksi di satu tempat segera menjalar ke segala arah.  —  **Diskriminator:** gap junction = kopling listrik → satu lembar otot bekerja bersama.",
   "grup": "Dasar Motilitas & Persarafan",
   "bahas": "Kuliah: otot polos GIT secara fungsional sinsitium; tiap serat bersambungan lewat gap junction, sehingga potensial aksi di satu tempat segera menjalar ke segala arah.",
-  "diskriminator": "gap junction = kopling listrik → satu lembar otot bekerja bersama."
+  "diskriminator": "gap junction = kopling listrik → satu lembar otot bekerja bersama.",
+  "level": "easy"
  },
  {
   "n": 2,
@@ -40,7 +45,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: sel punca GI = sel yang cepat membelah dan tidak berdiferensiasi, terus-menerus membelah dan memproduksi epitel baru di kripte dan kelenjar lambung.  —  **Diskriminator:** punca = sumber pembaruan epitel; letaknya di kripte, bukan di permukaan.",
   "grup": "Dasar Motilitas & Persarafan",
   "bahas": "Kuliah: sel punca GI = sel yang cepat membelah dan tidak berdiferensiasi, terus-menerus membelah dan memproduksi epitel baru di kripte dan kelenjar lambung.",
-  "diskriminator": "punca = sumber pembaruan epitel; letaknya di kripte, bukan di permukaan."
+  "diskriminator": "punca = sumber pembaruan epitel; letaknya di kripte, bukan di permukaan.",
+  "level": "easy"
  },
  {
   "n": 3,
@@ -58,7 +64,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah inervasi GIT: plexus submukosa/Meissner → pengaturan sekresi intestinal, absorpsi lokal, kontraksi muskularis mukosa; plexus mienterikus/Auerbach → aktivitas motorik.  —  **Diskriminator:** Meissner dekat mukosa → urusan mukosa (sekresi, absorpsi); Auerbach di antara otot → gerak.",
   "grup": "Dasar Motilitas & Persarafan",
   "bahas": "Kuliah inervasi GIT: plexus submukosa/Meissner → pengaturan sekresi intestinal, absorpsi lokal, kontraksi muskularis mukosa; plexus mienterikus/Auerbach → aktivitas motorik.",
-  "diskriminator": "Meissner dekat mukosa → urusan mukosa (sekresi, absorpsi); Auerbach di antara otot → gerak."
+  "diskriminator": "Meissner dekat mukosa → urusan mukosa (sekresi, absorpsi); Auerbach di antara otot → gerak.",
+  "level": "easy"
  },
  {
   "n": 4,
@@ -76,7 +83,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: ekstrinsik/otonom: parasimpatis kranial & sakral; simpatis medula spinalis Th5–L2.  —  **Diskriminator:** kraniosakral = parasimpatis; torakolumbal = simpatis.",
   "grup": "Dasar Motilitas & Persarafan",
   "bahas": "Kuliah: ekstrinsik/otonom: parasimpatis kranial & sakral; simpatis medula spinalis Th5–L2.",
-  "diskriminator": "kraniosakral = parasimpatis; torakolumbal = simpatis."
+  "diskriminator": "kraniosakral = parasimpatis; torakolumbal = simpatis.",
+  "level": "easy"
  },
  {
   "n": 5,
@@ -94,7 +102,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Tabel kuliah (General Rule): parasympathetic → stimulates gastrointestinal function; sympathetic → inhibits.  —  **Diskriminator:** rest-and-digest = parasimpatis.",
   "grup": "Dasar Motilitas & Persarafan",
   "bahas": "Tabel kuliah (General Rule): parasympathetic → stimulates gastrointestinal function; sympathetic → inhibits.",
-  "diskriminator": "rest-and-digest = parasimpatis."
+  "diskriminator": "rest-and-digest = parasimpatis.",
+  "level": "easy"
  },
  {
   "n": 6,
@@ -112,7 +121,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Tabel simpatis/parasimpatis: motilitas & tonus menurun oleh simpatis, tetapi sfingter berkontraksi (α1); parasimpatis merelaksasi sfingter dan meningkatkan motilitas.  —  **Diskriminator:** simpatis = 'tahan' isi usus: dinding diam, pintu ditutup.",
   "grup": "Dasar Motilitas & Persarafan",
   "bahas": "Tabel simpatis/parasimpatis: motilitas & tonus menurun oleh simpatis, tetapi sfingter berkontraksi (α1); parasimpatis merelaksasi sfingter dan meningkatkan motilitas.",
-  "diskriminator": "simpatis = 'tahan' isi usus: dinding diam, pintu ditutup."
+  "diskriminator": "simpatis = 'tahan' isi usus: dinding diam, pintu ditutup.",
+  "level": "medium"
  },
  {
   "n": 7,
@@ -130,7 +140,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah pengaruh SSP: nyeri, takut, excitement → simpatis → obstipasi; susah, kesal, cemas → parasimpatis → aktivitas GIT meningkat.  —  **Diskriminator:** takut = fight-or-flight = simpatis = usus melambat.",
   "grup": "Dasar Motilitas & Persarafan",
   "bahas": "Kuliah pengaruh SSP: nyeri, takut, excitement → simpatis → obstipasi; susah, kesal, cemas → parasimpatis → aktivitas GIT meningkat.",
-  "diskriminator": "takut = fight-or-flight = simpatis = usus melambat."
+  "diskriminator": "takut = fight-or-flight = simpatis = usus melambat.",
+  "level": "medium"
  },
  {
   "n": 8,
@@ -148,7 +159,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: CCK disekresi mukosa duodenum dan jejunum; efek: kontraksi vesica fellea, hambat motilitas lambung, naikkan sekresi pankreas. **Catatan:** kuliah fisiologi menulis CCK dari 'sel T'; yang baku (dan ditulis kuliah histologi dosen) adalah sel I.  —  **Diskriminator:** kolesisto-kinin = 'penggerak kantong empedu'.",
   "grup": "Hormon GI",
   "bahas": "Kuliah: CCK disekresi mukosa duodenum dan jejunum; efek: kontraksi vesica fellea, hambat motilitas lambung, naikkan sekresi pankreas. **Catatan:** kuliah fisiologi menulis CCK dari 'sel T'; yang baku (dan ditulis kuliah histologi dosen) adalah sel I.",
-  "diskriminator": "kolesisto-kinin = 'penggerak kantong empedu'."
+  "diskriminator": "kolesisto-kinin = 'penggerak kantong empedu'.",
+  "level": "easy"
  },
  {
   "n": 9,
@@ -166,7 +178,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah histologi (Suyatmi): I cells mensekresi CCK di duodenum-jejunum sebagai respons terhadap lemak. **Catatan:** slide fisiologi menulis 'sel T' — keliru.  —  **Diskriminator:** I = CCK; S = sekretin; G = gastrin; K = GIP; D = somatostatin.",
   "grup": "Hormon GI",
   "bahas": "Kuliah histologi (Suyatmi): I cells mensekresi CCK di duodenum-jejunum sebagai respons terhadap lemak. **Catatan:** slide fisiologi menulis 'sel T' — keliru.",
-  "diskriminator": "I = CCK; S = sekretin; G = gastrin; K = GIP; D = somatostatin."
+  "diskriminator": "I = CCK; S = sekretin; G = gastrin; K = GIP; D = somatostatin.",
+  "level": "easy"
  },
  {
   "n": 10,
@@ -184,7 +197,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: sekretin dari sel S mukosa duodenum; efek hambat motilitas GIT, menaikkan sekresi bikarbonat dan enzim pankreas serta empedu.  —  **Diskriminator:** asam masuk duodenum → sekretin → bikarbonat menetralkan.",
   "grup": "Hormon GI",
   "bahas": "Kuliah: sekretin dari sel S mukosa duodenum; efek hambat motilitas GIT, menaikkan sekresi bikarbonat dan enzim pankreas serta empedu.",
-  "diskriminator": "asam masuk duodenum → sekretin → bikarbonat menetralkan."
+  "diskriminator": "asam masuk duodenum → sekretin → bikarbonat menetralkan.",
+  "level": "easy"
  },
  {
   "n": 11,
@@ -202,7 +216,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: gastrin disekresi sel G mukosa lambung bagian antrum; efek merangsang sekresi HCl dan pepsin, pertumbuhan mukosa, dan gerakan lambung.  —  **Diskriminator:** gastrin = kelenjar pilorik/antrum, bukan fundus.",
   "grup": "Hormon GI",
   "bahas": "Kuliah: gastrin disekresi sel G mukosa lambung bagian antrum; efek merangsang sekresi HCl dan pepsin, pertumbuhan mukosa, dan gerakan lambung.",
-  "diskriminator": "gastrin = kelenjar pilorik/antrum, bukan fundus."
+  "diskriminator": "gastrin = kelenjar pilorik/antrum, bukan fundus.",
+  "level": "easy"
  },
  {
   "n": 12,
@@ -220,7 +235,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: gastrin merangsang sekresi HCl dan pepsin, pertumbuhan mukosa lambung, usus halus dan usus besar, serta gerakan lambung (pompa pilorus).  —  **Diskriminator:** gastrin = hormon lambung yang 'menyalakan' lambung.",
   "grup": "Hormon GI",
   "bahas": "Kuliah: gastrin merangsang sekresi HCl dan pepsin, pertumbuhan mukosa lambung, usus halus dan usus besar, serta gerakan lambung (pompa pilorus).",
-  "diskriminator": "gastrin = hormon lambung yang 'menyalakan' lambung."
+  "diskriminator": "gastrin = hormon lambung yang 'menyalakan' lambung.",
+  "level": "easy"
  },
  {
   "n": 13,
@@ -238,7 +254,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: peptida penghambat lambung disekresi mukosa usus halus bagian atas (histologi: sel K). Bersama CCK menghambat pengosongan lambung.  —  **Diskriminator:** namanya: penghambat LAMBUNG, sumbernya usus.",
   "grup": "Hormon GI",
   "bahas": "Kuliah: peptida penghambat lambung disekresi mukosa usus halus bagian atas (histologi: sel K). Bersama CCK menghambat pengosongan lambung.",
-  "diskriminator": "namanya: penghambat LAMBUNG, sumbernya usus."
+  "diskriminator": "namanya: penghambat LAMBUNG, sumbernya usus.",
+  "level": "easy"
  },
  {
   "n": 14,
@@ -256,7 +273,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: hormon ghrelin, sekresi meningkat sebelum makan dan menurun setelah makan → mengatur rasa lapar. **Catatan:** slide menaruhnya di kelenjar pilorik; literatur umum menyebut sumber utama ghrelin adalah mukosa oksintik fundus.  —  **Diskriminator:** ghrelin = 'growl' perut lapar.",
   "grup": "Hormon GI",
   "bahas": "Kuliah: hormon ghrelin, sekresi meningkat sebelum makan dan menurun setelah makan → mengatur rasa lapar. **Catatan:** slide menaruhnya di kelenjar pilorik; literatur umum menyebut sumber utama ghrelin adalah mukosa oksintik fundus.",
-  "diskriminator": "ghrelin = 'growl' perut lapar."
+  "diskriminator": "ghrelin = 'growl' perut lapar.",
+  "level": "easy"
  },
  {
   "n": 15,
@@ -274,7 +292,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: kelenjar pilorik juga berisi sel D (somatostatin), sel ECL (histamin dan 5-HT), sel G (gastrin).  —  **Diskriminator:** D = somatostatin (rem universal).",
   "grup": "Hormon GI",
   "bahas": "Kuliah: kelenjar pilorik juga berisi sel D (somatostatin), sel ECL (histamin dan 5-HT), sel G (gastrin).",
-  "diskriminator": "D = somatostatin (rem universal)."
+  "diskriminator": "D = somatostatin (rem universal).",
+  "level": "easy"
  },
  {
   "n": 16,
@@ -292,7 +311,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: ECL cell menghasilkan histamin dan 5-hidroksitriptamin (serotonin). Histamin bekerja parakrin pada reseptor H2 sel parietal.  —  **Diskriminator:** histamin = parakrin dari ECL ke sel parietal di dekatnya.",
   "grup": "Hormon GI",
   "bahas": "Kuliah: ECL cell menghasilkan histamin dan 5-hidroksitriptamin (serotonin). Histamin bekerja parakrin pada reseptor H2 sel parietal.",
-  "diskriminator": "histamin = parakrin dari ECL ke sel parietal di dekatnya."
+  "diskriminator": "histamin = parakrin dari ECL ke sel parietal di dekatnya.",
+  "level": "easy"
  },
  {
   "n": 17,
@@ -310,7 +330,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: gerakan propulsif/peristaltik → makanan bergerak ke anal; kontraksi segmental/konstriktif → makanan tercampur, memotong isi usus menjadi segmen.  —  **Diskriminator:** peristaltik = dorong; segmental = campur.",
   "grup": "Gerakan GIT & Refleks",
   "bahas": "Kuliah: gerakan propulsif/peristaltik → makanan bergerak ke anal; kontraksi segmental/konstriktif → makanan tercampur, memotong isi usus menjadi segmen.",
-  "diskriminator": "peristaltik = dorong; segmental = campur."
+  "diskriminator": "peristaltik = dorong; segmental = campur.",
+  "level": "medium"
  },
  {
   "n": 18,
@@ -328,7 +349,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: KMB = gerakan usus di antara jam makan saat usus kosong, berfungsi pembersih isi usus. Kuliah histologi: dipicu motilin tiap ±90 menit, dihambat saat makan.  —  **Diskriminator:** MMC = 'housekeeper' saat puasa (motilin).",
   "grup": "Gerakan GIT & Refleks",
   "bahas": "Kuliah: KMB = gerakan usus di antara jam makan saat usus kosong, berfungsi pembersih isi usus. Kuliah histologi: dipicu motilin tiap ±90 menit, dihambat saat makan.",
-  "diskriminator": "MMC = 'housekeeper' saat puasa (motilin)."
+  "diskriminator": "MMC = 'housekeeper' saat puasa (motilin).",
+  "level": "easy"
  },
  {
   "n": 19,
@@ -346,7 +368,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: timbul cincin kontraksi di sebelah oral segmen yang teregang dan relaksasi di sebelah distalnya (relaksasi reseptif), sehingga makanan terdorong ke anal.  —  **Diskriminator:** dorong dari belakang, buka pintu di depan.",
   "grup": "Gerakan GIT & Refleks",
   "bahas": "Kuliah: timbul cincin kontraksi di sebelah oral segmen yang teregang dan relaksasi di sebelah distalnya (relaksasi reseptif), sehingga makanan terdorong ke anal.",
-  "diskriminator": "dorong dari belakang, buka pintu di depan."
+  "diskriminator": "dorong dari belakang, buka pintu di depan.",
+  "level": "medium"
  },
  {
   "n": 20,
@@ -364,7 +387,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: mekanisme peristaltik ini tidak timbul bila tidak ada pleksus myenterikus (dasar penyakit Hirschsprung).  —  **Diskriminator:** Auerbach = motor; tanpa dia tak ada refleks peristaltik.",
   "grup": "Gerakan GIT & Refleks",
   "bahas": "Kuliah: mekanisme peristaltik ini tidak timbul bila tidak ada pleksus myenterikus (dasar penyakit Hirschsprung).",
-  "diskriminator": "Auerbach = motor; tanpa dia tak ada refleks peristaltik."
+  "diskriminator": "Auerbach = motor; tanpa dia tak ada refleks peristaltik.",
+  "level": "medium"
  },
  {
   "n": 21,
@@ -382,7 +406,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: peristaltik dirangsang regangan usus, iritasi epitel, sinyal saraf ekstrinsik.  —  **Diskriminator:** regangan = rangsang paling dasar.",
   "grup": "Gerakan GIT & Refleks",
   "bahas": "Kuliah: peristaltik dirangsang regangan usus, iritasi epitel, sinyal saraf ekstrinsik.",
-  "diskriminator": "regangan = rangsang paling dasar."
+  "diskriminator": "regangan = rangsang paling dasar.",
+  "level": "easy"
  },
  {
   "n": 22,
@@ -400,7 +425,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: refleks di dalam SSE (sekresi, gerakan); refleks usus → ganglion simpatis prevertebra → GIT (gastrokolik, enterogastrik, kolonoileal); refleks usus → MS/BO → GIT (defekasi, nyeri, aktivitas motorik-sekresi lambung).  —  **Diskriminator:** tiga tingkat refleks: enterik, prevertebra, sentral.",
   "grup": "Gerakan GIT & Refleks",
   "bahas": "Kuliah: refleks di dalam SSE (sekresi, gerakan); refleks usus → ganglion simpatis prevertebra → GIT (gastrokolik, enterogastrik, kolonoileal); refleks usus → MS/BO → GIT (defekasi, nyeri, aktivitas motorik-sekresi lambung).",
-  "diskriminator": "tiga tingkat refleks: enterik, prevertebra, sentral."
+  "diskriminator": "tiga tingkat refleks: enterik, prevertebra, sentral.",
+  "level": "medium"
  },
  {
   "n": 23,
@@ -418,7 +444,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: refleks dari usus ke MS/BO, kembali ke GIT: refleks defekasi, refleks nyeri yang menghambat GIT, refleks aktivitas motorik dan sekresi lambung.  —  **Diskriminator:** defekasi melibatkan segmen sakral + kontrol sadar.",
   "grup": "Gerakan GIT & Refleks",
   "bahas": "Kuliah: refleks dari usus ke MS/BO, kembali ke GIT: refleks defekasi, refleks nyeri yang menghambat GIT, refleks aktivitas motorik dan sekresi lambung.",
-  "diskriminator": "defekasi melibatkan segmen sakral + kontrol sadar."
+  "diskriminator": "defekasi melibatkan segmen sakral + kontrol sadar.",
+  "level": "medium"
  },
  {
   "n": 24,
@@ -436,7 +463,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Slide gerakan propulsif mencantumkan 25 cm/dtk. **Catatan:** Guyton menyebut peristaltik usus halus bergerak 0,5–2 cm/detik; angka slide jauh lebih cepat. Bila ditanya 'menurut slide', pakai 25 cm/dtk.  —  **Diskriminator:** 3 kali/menit = frekuensi slow wave lambung, bukan kecepatan.",
   "grup": "Gerakan GIT & Refleks",
   "bahas": "Slide gerakan propulsif mencantumkan 25 cm/dtk. **Catatan:** Guyton menyebut peristaltik usus halus bergerak 0,5–2 cm/detik; angka slide jauh lebih cepat. Bila ditanya 'menurut slide', pakai 25 cm/dtk.",
-  "diskriminator": "3 kali/menit = frekuensi slow wave lambung, bukan kecepatan."
+  "diskriminator": "3 kali/menit = frekuensi slow wave lambung, bukan kecepatan.",
+  "level": "easy"
  },
  {
   "n": 25,
@@ -454,7 +482,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: otot pengunyah diinervasi cabang motorik n. trigeminus; gaya seluruh otot pengunyah 90–180 kg.  —  **Diskriminator:** mastikasi = V3.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: otot pengunyah diinervasi cabang motorik n. trigeminus; gaya seluruh otot pengunyah 90–180 kg.",
-  "diskriminator": "mastikasi = V3."
+  "diskriminator": "mastikasi = V3.",
+  "level": "easy"
  },
  {
   "n": 26,
@@ -472,7 +501,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: manfaat mengunyah: memecah selaput selulosa, memecah makanan jadi partikel kecil (bolus), cita rasa, mencegah ekskoriasi GIT, mempermudah pengosongan lambung.  —  **Diskriminator:** selulosa tak tercerna enzim manusia → perlu dipecah mekanis agar isi sel sayur terbuka.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: manfaat mengunyah: memecah selaput selulosa, memecah makanan jadi partikel kecil (bolus), cita rasa, mencegah ekskoriasi GIT, mempermudah pengosongan lambung.",
-  "diskriminator": "selulosa tak tercerna enzim manusia → perlu dipecah mekanis agar isi sel sayur terbuka."
+  "diskriminator": "selulosa tak tercerna enzim manusia → perlu dipecah mekanis agar isi sel sayur terbuka.",
+  "level": "easy"
  },
  {
   "n": 27,
@@ -490,7 +520,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: kelenjar saliva memproduksi 1–1,5 L/hari. Tabel water turnover: saliva 1500 ml.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: kelenjar saliva memproduksi 1–1,5 L/hari. Tabel water turnover: saliva 1500 ml.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 28,
@@ -508,7 +539,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: parotis 25 % (serous), submandibular 70 % (seromukous), sublingual 5 % (seromukous), bukal (mukous).  —  **Diskriminator:** parotis terbesar ukurannya, tapi penyumbang volume terbesar submandibularis.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: parotis 25 % (serous), submandibular 70 % (seromukous), sublingual 5 % (seromukous), bukal (mukous).",
-  "diskriminator": "parotis terbesar ukurannya, tapi penyumbang volume terbesar submandibularis."
+  "diskriminator": "parotis terbesar ukurannya, tapi penyumbang volume terbesar submandibularis.",
+  "level": "easy"
  },
  {
   "n": 29,
@@ -526,7 +558,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: sekresi serous mengandung ptialin (salivary α-amilase), mencerna amilum → disakarida (3–5 %); sekresi mukous mengandung musin sebagai pelumas.  —  **Diskriminator:** serous = enzim; mukous = musin.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: sekresi serous mengandung ptialin (salivary α-amilase), mencerna amilum → disakarida (3–5 %); sekresi mukous mengandung musin sebagai pelumas.",
-  "diskriminator": "serous = enzim; mukous = musin."
+  "diskriminator": "serous = enzim; mukous = musin.",
+  "level": "easy"
  },
  {
   "n": 30,
@@ -544,7 +577,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah fungsi saliva: protektif — membuang bakteri patogen dan metabolitnya; mengandung bakterisidal ion tiosianat dan enzim proteolitik (lisozim); cegah larutnya Ca gigi.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah fungsi saliva: protektif — membuang bakteri patogen dan metabolitnya; mengandung bakterisidal ion tiosianat dan enzim proteolitik (lisozim); cegah larutnya Ca gigi.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 31,
@@ -562,7 +596,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: perangsangan sekresi saliva oleh parasimpatis dan hormon bradikinin; fase sekresi: sefalik, bukal, gastrointestinal.  —  **Diskriminator:** air liur menetes saat santai/lapar = parasimpatis.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: perangsangan sekresi saliva oleh parasimpatis dan hormon bradikinin; fase sekresi: sefalik, bukal, gastrointestinal.",
-  "diskriminator": "air liur menetes saat santai/lapar = parasimpatis."
+  "diskriminator": "air liur menetes saat santai/lapar = parasimpatis.",
+  "level": "easy"
  },
  {
   "n": 32,
@@ -580,7 +615,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Grafik 'Inorganic composition of saliva – depends on rate of secretion': Na+, Cl−, HCO3− naik seiring laju aliran tetapi tetap di bawah plasma; K+ di atas plasma.  —  **Diskriminator:** duktus menyerap Na+/Cl− → makin cepat aliran makin sedikit waktu menyerap → Na+ naik.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Grafik 'Inorganic composition of saliva – depends on rate of secretion': Na+, Cl−, HCO3− naik seiring laju aliran tetapi tetap di bawah plasma; K+ di atas plasma.",
-  "diskriminator": "duktus menyerap Na+/Cl− → makin cepat aliran makin sedikit waktu menyerap → Na+ naik."
+  "diskriminator": "duktus menyerap Na+/Cl− → makin cepat aliran makin sedikit waktu menyerap → Na+ naik.",
+  "level": "hard"
  },
  {
   "n": 33,
@@ -598,7 +634,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: pusat menelan di pons dan medula oblongata; impuls motorik lewat n. kranial V, IX, X, XII dan saraf cervical superior.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: pusat menelan di pons dan medula oblongata; impuls motorik lewat n. kranial V, IX, X, XII dan saraf cervical superior.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 34,
@@ -616,7 +653,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: menelan dibedakan tahap volunter dan tahap involunter (fase faringeal, fase esofageal).  —  **Diskriminator:** begitu bolus menyentuh reseptor taktil faring, sisanya refleks.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: menelan dibedakan tahap volunter dan tahap involunter (fase faringeal, fase esofageal).",
-  "diskriminator": "begitu bolus menyentuh reseptor taktil faring, sisanya refleks."
+  "diskriminator": "begitu bolus menyentuh reseptor taktil faring, sisanya refleks.",
+  "level": "easy"
  },
  {
   "n": 35,
@@ -634,7 +672,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: gerak peristaltik esofagus 2 tipe: primer (lanjutan gelombang menelan) dan sekunder (dipicu regangan bila bolus tertinggal); sekresi esofagus mukoid.  —  **Diskriminator:** primer = dari menelan; sekunder = dari regangan esofagus sendiri.",
   "grup": "Mulut, Saliva & Menelan",
   "bahas": "Kuliah: gerak peristaltik esofagus 2 tipe: primer (lanjutan gelombang menelan) dan sekunder (dipicu regangan bila bolus tertinggal); sekresi esofagus mukoid.",
-  "diskriminator": "primer = dari menelan; sekunder = dari regangan esofagus sendiri."
+  "diskriminator": "primer = dari menelan; sekunder = dari regangan esofagus sendiri.",
+  "level": "easy"
  },
  {
   "n": 36,
@@ -652,7 +691,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: faktor pencegah refluks: sfingter gastroesofageal; mekanisme katup bagian distal esofagus; konsentrasi gastrin tinggi meningkatkan tonus sfingter; lig. phrenoesofageal (pinchcock).  —  **Diskriminator:** gastrin menaikkan tonus LES — mudah terlewat.",
   "grup": "Lambung: Motilitas & Pengosongan",
   "bahas": "Kuliah: faktor pencegah refluks: sfingter gastroesofageal; mekanisme katup bagian distal esofagus; konsentrasi gastrin tinggi meningkatkan tonus sfingter; lig. phrenoesofageal (pinchcock).",
-  "diskriminator": "gastrin menaikkan tonus LES — mudah terlewat."
+  "diskriminator": "gastrin menaikkan tonus LES — mudah terlewat.",
+  "level": "easy"
  },
  {
   "n": 37,
@@ -670,7 +710,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: fungsi lambung: simpan makanan & keluarkan periodik; campur dengan HCl, pepsin, musin → kimus; 99 % kuman mati; mulai pencernaan protein; absorpsi alkohol dan beberapa obat (aspirin).  —  **Diskriminator:** lambung menyerap sedikit: alkohol dan aspirin (larut lemak).",
   "grup": "Lambung: Motilitas & Pengosongan",
   "bahas": "Kuliah: fungsi lambung: simpan makanan & keluarkan periodik; campur dengan HCl, pepsin, musin → kimus; 99 % kuman mati; mulai pencernaan protein; absorpsi alkohol dan beberapa obat (aspirin).",
-  "diskriminator": "lambung menyerap sedikit: alkohol dan aspirin (larut lemak)."
+  "diskriminator": "lambung menyerap sedikit: alkohol dan aspirin (larut lemak).",
+  "level": "easy"
  },
  {
   "n": 38,
@@ -688,7 +729,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: tiap gelombang peristaltik kuat mendorong beberapa ml kimus ke duodenum melewati pilorus yang berkontraksi tonik → pompa pilorus. Gerakan retropulsif = campuran kontraksi konstriktif dan peristaltik, mekanisme pencampuran penting.  —  **Diskriminator:** pilorus setengah tertutup → hanya sedikit lolos, sisanya terlempar balik (retropulsi = mencampur).",
   "grup": "Lambung: Motilitas & Pengosongan",
   "bahas": "Kuliah: tiap gelombang peristaltik kuat mendorong beberapa ml kimus ke duodenum melewati pilorus yang berkontraksi tonik → pompa pilorus. Gerakan retropulsif = campuran kontraksi konstriktif dan peristaltik, mekanisme pencampuran penting.",
-  "diskriminator": "pilorus setengah tertutup → hanya sedikit lolos, sisanya terlempar balik (retropulsi = mencampur)."
+  "diskriminator": "pilorus setengah tertutup → hanya sedikit lolos, sisanya terlempar balik (retropulsi = mencampur).",
+  "level": "medium"
  },
  {
   "n": 39,
@@ -706,7 +748,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Gambar 'Control of gastric emptying': pacemaker of stomach, slow waves 3/minute, selalu ada; saat puasa tidak mencapai ambang, saat makan mencapai ambang → gelombang kontraksi.  —  **Diskriminator:** lambung 3/menit (kuliah histologi: GIT umumnya 3–12/menit).",
   "grup": "Lambung: Motilitas & Pengosongan",
   "bahas": "Gambar 'Control of gastric emptying': pacemaker of stomach, slow waves 3/minute, selalu ada; saat puasa tidak mencapai ambang, saat makan mencapai ambang → gelombang kontraksi.",
-  "diskriminator": "lambung 3/menit (kuliah histologi: GIT umumnya 3–12/menit)."
+  "diskriminator": "lambung 3/menit (kuliah histologi: GIT umumnya 3–12/menit).",
+  "level": "easy"
  },
  {
   "n": 40,
@@ -724,7 +767,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: dari lambung → meningkatkan pengosongan: efek volume/peregangan dinding, gastrin (meningkatkan pompa pilorus). Dari duodenum → menghambat: refleks enterogastrik, hormon CCK dan GIP.  —  **Diskriminator:** lambung = gas; duodenum = rem.",
   "grup": "Lambung: Motilitas & Pengosongan",
   "bahas": "Kuliah: dari lambung → meningkatkan pengosongan: efek volume/peregangan dinding, gastrin (meningkatkan pompa pilorus). Dari duodenum → menghambat: refleks enterogastrik, hormon CCK dan GIP.",
-  "diskriminator": "lambung = gas; duodenum = rem."
+  "diskriminator": "lambung = gas; duodenum = rem.",
+  "level": "medium"
  },
  {
   "n": 41,
@@ -742,7 +786,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: duodenum → menghambat pengosongan lambung lewat refleks enterogastrik dan hormon dari duodenum-jejunum (CCK dan GIP). Gambar: sensor pengosongan ada di usus halus, mengukur komposisi kimus yang keluar.  —  **Diskriminator:** duodenum yang menilai kimus → duodenum yang mengerem.",
   "grup": "Lambung: Motilitas & Pengosongan",
   "bahas": "Kuliah: duodenum → menghambat pengosongan lambung lewat refleks enterogastrik dan hormon dari duodenum-jejunum (CCK dan GIP). Gambar: sensor pengosongan ada di usus halus, mengukur komposisi kimus yang keluar.",
-  "diskriminator": "duodenum yang menilai kimus → duodenum yang mengerem."
+  "diskriminator": "duodenum yang menilai kimus → duodenum yang mengerem.",
+  "level": "medium"
  },
  {
   "n": 42,
@@ -760,7 +805,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: refleks enterogastrik memperlambat pengosongan lambung agar kimus ke duodenum tidak melebihi kecepatan pencernaan; diaktifkan regangan duodenum, iritasi mukosa duodenum, keasaman, osmolalitas, lemak dan protein.  —  **Diskriminator:** semua pemicunya ada di DUODENUM.",
   "grup": "Lambung: Motilitas & Pengosongan",
   "bahas": "Kuliah: refleks enterogastrik memperlambat pengosongan lambung agar kimus ke duodenum tidak melebihi kecepatan pencernaan; diaktifkan regangan duodenum, iritasi mukosa duodenum, keasaman, osmolalitas, lemak dan protein.",
-  "diskriminator": "semua pemicunya ada di DUODENUM."
+  "diskriminator": "semua pemicunya ada di DUODENUM.",
+  "level": "medium"
  },
  {
   "n": 43,
@@ -778,7 +824,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: hunger contraction = peristaltis ritmis di korpus lambung, meningkat pada orang muda dan kadar gula rendah; hunger pangs terkuat pada hari II dan IV masa kelaparan lalu menurun.",
   "grup": "Lambung: Motilitas & Pengosongan",
   "bahas": "Kuliah: hunger contraction = peristaltis ritmis di korpus lambung, meningkat pada orang muda dan kadar gula rendah; hunger pangs terkuat pada hari II dan IV masa kelaparan lalu menurun.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 44,
@@ -796,7 +843,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: kelenjar oksintik (korpus & fundus): sel parietal → HCl dan faktor intrinsik; sel peptik (chief) → pepsinogen; sel leher mukus → mukus dan sedikit pepsinogen. **Catatan:** slide menyebut sel leher mukus sebagai 'goblet cell' — keduanya berbeda; goblet cell tidak ada di epitel lambung normal.  —  **Diskriminator:** faktor intrinsik ikut sel parietal → gastrektomi/atrofi korpus = defisiensi B12.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: kelenjar oksintik (korpus & fundus): sel parietal → HCl dan faktor intrinsik; sel peptik (chief) → pepsinogen; sel leher mukus → mukus dan sedikit pepsinogen. **Catatan:** slide menyebut sel leher mukus sebagai 'goblet cell' — keduanya berbeda; goblet cell tidak ada di epitel lambung normal.",
-  "diskriminator": "faktor intrinsik ikut sel parietal → gastrektomi/atrofi korpus = defisiensi B12."
+  "diskriminator": "faktor intrinsik ikut sel parietal → gastrektomi/atrofi korpus = defisiensi B12.",
+  "level": "easy"
  },
  {
   "n": 45,
@@ -814,7 +862,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: kelenjar oksintik di korpus dan fundus; kelenjar pilorik di antrum (mukus, gastrin/sel G, sedikit pepsinogen).  —  **Diskriminator:** oksintik = penghasil asam = fundus/korpus.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: kelenjar oksintik di korpus dan fundus; kelenjar pilorik di antrum (mukus, gastrin/sel G, sedikit pepsinogen).",
-  "diskriminator": "oksintik = penghasil asam = fundus/korpus."
+  "diskriminator": "oksintik = penghasil asam = fundus/korpus.",
+  "level": "easy"
  },
  {
   "n": 46,
@@ -832,7 +881,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: pH lambung 1,6–2,4 berfungsi denaturasi protein, mengaktifkan pepsinogen, membuat pepsin lebih aktif. **Catatan:** kuliah biokimia menulis pH optimum pepsin 1,5–2,5, dan gambar HCl menyebut pH sekresi lambung ≈1.  —  **Diskriminator:** HCl tidak mencerna protein langsung; ia mendenaturasi dan mengaktifkan pepsin.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: pH lambung 1,6–2,4 berfungsi denaturasi protein, mengaktifkan pepsinogen, membuat pepsin lebih aktif. **Catatan:** kuliah biokimia menulis pH optimum pepsin 1,5–2,5, dan gambar HCl menyebut pH sekresi lambung ≈1.",
-  "diskriminator": "HCl tidak mencerna protein langsung; ia mendenaturasi dan mengaktifkan pepsin."
+  "diskriminator": "HCl tidak mencerna protein langsung; ia mendenaturasi dan mengaktifkan pepsin.",
+  "level": "easy"
  },
  {
   "n": 47,
@@ -850,7 +900,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: pH lambung berfungsi denaturasi protein dan aktivasi pepsinogen; HCl tidak secara langsung mencerna protein.  —  **Diskriminator:** pemutus ikatan peptida = pepsin, bukan HCl.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: pH lambung berfungsi denaturasi protein dan aktivasi pepsinogen; HCl tidak secara langsung mencerna protein.",
-  "diskriminator": "pemutus ikatan peptida = pepsin, bukan HCl."
+  "diskriminator": "pemutus ikatan peptida = pepsin, bukan HCl.",
+  "level": "medium"
  },
  {
   "n": 48,
@@ -868,7 +919,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: tiap satu ATP memompa 1 ion H+ keluar sel dan ion K+ ke dalam sel parietal; cukup energi untuk memekatkan H+ sejuta kali.  —  **Diskriminator:** H+/K+ = 1:1, bedakan dengan Na+/K+ 3:2.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: tiap satu ATP memompa 1 ion H+ keluar sel dan ion K+ ke dalam sel parietal; cukup energi untuk memekatkan H+ sejuta kali.",
-  "diskriminator": "H+/K+ = 1:1, bedakan dengan Na+/K+ 3:2."
+  "diskriminator": "H+/K+ = 1:1, bedakan dengan Na+/K+ 3:2.",
+  "level": "medium"
  },
  {
   "n": 49,
@@ -886,7 +938,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Gambar kuliah: parietal cell concentrates plasma H+ 10^6 fold = 1 million fold ([H+] lumen ±100 mM vs plasma 10^-7 M → pH sekresi ≈1).  —  **Diskriminator:** pH 7 → pH 1 = selisih 6 satuan log = 10^6.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Gambar kuliah: parietal cell concentrates plasma H+ 10^6 fold = 1 million fold ([H+] lumen ±100 mM vs plasma 10^-7 M → pH sekresi ≈1).",
-  "diskriminator": "pH 7 → pH 1 = selisih 6 satuan log = 10^6."
+  "diskriminator": "pH 7 → pH 1 = selisih 6 satuan log = 10^6.",
+  "level": "easy"
  },
  {
   "n": 50,
@@ -904,7 +957,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: mukosa lambung kaya karbonik anhidrase; setelah makan sekresi HCl meningkat, tiap 1 H+ ke lambung diikuti 1 HCO3− ke darah → pH darah naik, urin alkalis.  —  **Diskriminator:** asam ke lumen = basa ke darah (penukar HCO3−/Cl− basolateral).",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: mukosa lambung kaya karbonik anhidrase; setelah makan sekresi HCl meningkat, tiap 1 H+ ke lambung diikuti 1 HCO3− ke darah → pH darah naik, urin alkalis.",
-  "diskriminator": "asam ke lumen = basa ke darah (penukar HCO3−/Cl− basolateral)."
+  "diskriminator": "asam ke lumen = basa ke darah (penukar HCO3−/Cl− basolateral).",
+  "level": "medium"
  },
  {
   "n": 51,
@@ -922,7 +976,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: reseptor sel parietal yang merangsang HCl: asetilkolin → n. vagus; gastrin → hormon endokrin; histamin → parakrin. PGE2 (via Gi) justru menurunkan.  —  **Diskriminator:** ACh–gastrin–histamin; somatostatin & PGE2 = penghambat.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: reseptor sel parietal yang merangsang HCl: asetilkolin → n. vagus; gastrin → hormon endokrin; histamin → parakrin. PGE2 (via Gi) justru menurunkan.",
-  "diskriminator": "ACh–gastrin–histamin; somatostatin & PGE2 = penghambat."
+  "diskriminator": "ACh–gastrin–histamin; somatostatin & PGE2 = penghambat.",
+  "level": "easy"
  },
  {
   "n": 52,
@@ -940,7 +995,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: histamine analogs that block HCl secretion = H2 antagonists. Gambar regulasi: histamin → H2 → Gs → adenilat siklase → cAMP → protein kinase → H+ transport. Kuliah histologi: simetidin, ranitidin; PPI (omeprazol) menghambat pompa H+/K+.  —  **Diskriminator:** H2 blocker = di reseptor; PPI = di pompa.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: histamine analogs that block HCl secretion = H2 antagonists. Gambar regulasi: histamin → H2 → Gs → adenilat siklase → cAMP → protein kinase → H+ transport. Kuliah histologi: simetidin, ranitidin; PPI (omeprazol) menghambat pompa H+/K+.",
-  "diskriminator": "H2 blocker = di reseptor; PPI = di pompa."
+  "diskriminator": "H2 blocker = di reseptor; PPI = di pompa.",
+  "level": "hard"
  },
  {
   "n": 53,
@@ -958,7 +1014,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Figure 26-9: ACh (reseptor M) dan gastrin bekerja lewat Ca2+ intrasel; histamin (H2) lewat Gs → cAMP; PGE2 lewat Gi → menurunkan cAMP.  —  **Diskriminator:** histamin = cAMP; ACh & gastrin = Ca2+.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Figure 26-9: ACh (reseptor M) dan gastrin bekerja lewat Ca2+ intrasel; histamin (H2) lewat Gs → cAMP; PGE2 lewat Gi → menurunkan cAMP.",
-  "diskriminator": "histamin = cAMP; ACh & gastrin = Ca2+."
+  "diskriminator": "histamin = cAMP; ACh & gastrin = Ca2+.",
+  "level": "hard"
  },
  {
   "n": 54,
@@ -976,7 +1033,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Gambar 'Control HCl secretion': chemostat feedback maintains pH in antrum ≈1,5 — H+ menghambat sekresi gastrin dari sel G antrum.  —  **Diskriminator:** asam cukup → matikan gastrin (umpan balik negatif).",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Gambar 'Control HCl secretion': chemostat feedback maintains pH in antrum ≈1,5 — H+ menghambat sekresi gastrin dari sel G antrum.",
-  "diskriminator": "asam cukup → matikan gastrin (umpan balik negatif)."
+  "diskriminator": "asam cukup → matikan gastrin (umpan balik negatif).",
+  "level": "hard"
  },
  {
   "n": 55,
@@ -994,7 +1052,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: mukosa lambung resisten terhadap HCl dan pepsin karena lapisan mukosa yang alkali, tight junction, daya regenerasi tinggi.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: mukosa lambung resisten terhadap HCl dan pepsin karena lapisan mukosa yang alkali, tight junction, daya regenerasi tinggi.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "medium"
  },
  {
   "n": 56,
@@ -1012,7 +1071,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: pengaturan sekresi lambung neural: N. X, refleks enterik setempat; hormonal: gastrin, histamin, prostaglandin, glukokortikoid, epinefrin & norepinefrin, kafein, alkohol, asam amino.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: pengaturan sekresi lambung neural: N. X, refleks enterik setempat; hormonal: gastrin, histamin, prostaglandin, glukokortikoid, epinefrin & norepinefrin, kafein, alkohol, asam amino.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 57,
@@ -1030,7 +1090,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Gambar 'Fase sekresi lambung': fase sefalik melalui vagus; fase gastrik: refleks sekretoris saraf setempat, refleks vagus, perangsangan gastrin; fase intestinal: mekanisme saraf dan hormonal.  —  **Diskriminator:** sefalik = dari otak (vagus).",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Gambar 'Fase sekresi lambung': fase sefalik melalui vagus; fase gastrik: refleks sekretoris saraf setempat, refleks vagus, perangsangan gastrin; fase intestinal: mekanisme saraf dan hormonal.",
-  "diskriminator": "sefalik = dari otak (vagus)."
+  "diskriminator": "sefalik = dari otak (vagus).",
+  "level": "easy"
  },
  {
   "n": 58,
@@ -1048,7 +1109,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: selama interdigestif sekresi HCl tetap berlangsung lambat 1–5 mEq/jam = BAO (terutama mukus, sedikit asam dan pepsin). Emosi kuat lewat vagus dapat menaikkan BAO.  —  **Diskriminator:** basal = saat tidak makan.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: selama interdigestif sekresi HCl tetap berlangsung lambat 1–5 mEq/jam = BAO (terutama mukus, sedikit asam dan pepsin). Emosi kuat lewat vagus dapat menaikkan BAO.",
-  "diskriminator": "basal = saat tidak makan."
+  "diskriminator": "basal = saat tidak makan.",
+  "level": "easy"
  },
  {
   "n": 59,
@@ -1066,7 +1128,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: tukak duodenum BAO tinggi, tukak lambung BAO normal → secara klinis berbeda. Tukak lambung lebih berhubungan dengan lemahnya pertahanan mukosa.  —  **Diskriminator:** duodenum = 'kebanyakan asam'; lambung = 'pertahanan lemah'.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: tukak duodenum BAO tinggi, tukak lambung BAO normal → secara klinis berbeda. Tukak lambung lebih berhubungan dengan lemahnya pertahanan mukosa.",
-  "diskriminator": "duodenum = 'kebanyakan asam'; lambung = 'pertahanan lemah'."
+  "diskriminator": "duodenum = 'kebanyakan asam'; lambung = 'pertahanan lemah'.",
+  "level": "medium"
  },
  {
   "n": 60,
@@ -1084,7 +1147,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: duodenal bulb = lokasi di duodenum yang paling sering terkena ulkus peptikum. Penyebab ulkus di slide: kandungan asam dan peptik tinggi, iritasi, suplai darah buruk, sekresi mukus buruk, infeksi.  —  **Diskriminator:** bulbus = tempat pertama kimus asam mendarat.",
   "grup": "Sekresi Lambung & HCl",
   "bahas": "Kuliah: duodenal bulb = lokasi di duodenum yang paling sering terkena ulkus peptikum. Penyebab ulkus di slide: kandungan asam dan peptik tinggi, iritasi, suplai darah buruk, sekresi mukus buruk, infeksi.",
-  "diskriminator": "bulbus = tempat pertama kimus asam mendarat."
+  "diskriminator": "bulbus = tempat pertama kimus asam mendarat.",
+  "level": "easy"
  },
  {
   "n": 61,
@@ -1102,7 +1166,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: duodenum dilindungi aktivitas asam oleh daya buffer bikarbonat; di duodenum bermuara getah pankreas dan empedu, dan ada kelenjar Brunner yang mensekresi mukus alkalis.  —  **Diskriminator:** Brunner = kelenjar khas duodenum.",
   "grup": "Usus Halus",
   "bahas": "Kuliah: duodenum dilindungi aktivitas asam oleh daya buffer bikarbonat; di duodenum bermuara getah pankreas dan empedu, dan ada kelenjar Brunner yang mensekresi mukus alkalis.",
-  "diskriminator": "Brunner = kelenjar khas duodenum."
+  "diskriminator": "Brunner = kelenjar khas duodenum.",
+  "level": "easy"
  },
  {
   "n": 62,
@@ -1120,7 +1185,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: usus halus mempunyai 3 tipe kontraksi: peristaltik, kontraksi konstriktif, gerakan vili.  —  **Diskriminator:** gerakan massa & haustral = milik kolon.",
   "grup": "Usus Halus",
   "bahas": "Kuliah: usus halus mempunyai 3 tipe kontraksi: peristaltik, kontraksi konstriktif, gerakan vili.",
-  "diskriminator": "gerakan massa & haustral = milik kolon."
+  "diskriminator": "gerakan massa & haustral = milik kolon.",
+  "level": "easy"
  },
  {
   "n": 63,
@@ -1138,7 +1204,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: enterosit di permukaan vili untuk absorpsi sari makanan; di dalam kripte mensekresi air dan elektrolit; sel goblet mensekresi mukus.  —  **Diskriminator:** vili = serap; kripte = sekresi.",
   "grup": "Usus Halus",
   "bahas": "Kuliah: enterosit di permukaan vili untuk absorpsi sari makanan; di dalam kripte mensekresi air dan elektrolit; sel goblet mensekresi mukus.",
-  "diskriminator": "vili = serap; kripte = sekresi."
+  "diskriminator": "vili = serap; kripte = sekresi.",
+  "level": "medium"
  },
  {
   "n": 64,
@@ -1156,7 +1223,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: enterosit mengandung peptidase (aminopeptidase, dipeptidase, nukleopeptidase, nukleosidase, enterokinase yang mengaktifkan tripsinogen), disakaridase (maltase, laktase, sukrase, isomaltase), fosfatase, lipase intestinum.  —  **Diskriminator:** enterokinase = kunci rantai aktivasi zimogen pankreas.",
   "grup": "Usus Halus",
   "bahas": "Kuliah: enterosit mengandung peptidase (aminopeptidase, dipeptidase, nukleopeptidase, nukleosidase, enterokinase yang mengaktifkan tripsinogen), disakaridase (maltase, laktase, sukrase, isomaltase), fosfatase, lipase intestinum.",
-  "diskriminator": "enterokinase = kunci rantai aktivasi zimogen pankreas."
+  "diskriminator": "enterokinase = kunci rantai aktivasi zimogen pankreas.",
+  "level": "easy"
  },
  {
   "n": 65,
@@ -1174,7 +1242,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: neural — sistem enterik (rangsang taktil, iritasi, regangan) dan ekstrinsik (parasimpatik meningkatkan, simpatis menghambat sekresi); humoral.",
   "grup": "Usus Halus",
   "bahas": "Kuliah: neural — sistem enterik (rangsang taktil, iritasi, regangan) dan ekstrinsik (parasimpatik meningkatkan, simpatis menghambat sekresi); humoral.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "medium"
  },
  {
   "n": 66,
@@ -1192,7 +1261,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: fungsi kolon: absorpsi air & elektrolit; penimbunan feses; produksi dan absorpsi vitamin (B kompleks dan K) oleh mikrobiota usus.  —  **Diskriminator:** B12 diserap di ileum, bukan kolon.",
   "grup": "Kolon & Defekasi",
   "bahas": "Kuliah: fungsi kolon: absorpsi air & elektrolit; penimbunan feses; produksi dan absorpsi vitamin (B kompleks dan K) oleh mikrobiota usus.",
-  "diskriminator": "B12 diserap di ileum, bukan kolon."
+  "diskriminator": "B12 diserap di ileum, bukan kolon.",
+  "level": "easy"
  },
  {
   "n": 67,
@@ -1210,7 +1280,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: fungsi valvula ileocekal: mencegah regurgitasi isi kolon; menghambat pengosongan isi ileum sehingga absorpsi ileum lebih sempurna.  —  **Diskriminator:** katup satu arah + rem agar ileum sempat menyerap.",
   "grup": "Kolon & Defekasi",
   "bahas": "Kuliah: fungsi valvula ileocekal: mencegah regurgitasi isi kolon; menghambat pengosongan isi ileum sehingga absorpsi ileum lebih sempurna.",
-  "diskriminator": "katup satu arah + rem agar ileum sempat menyerap."
+  "diskriminator": "katup satu arah + rem agar ileum sempat menyerap.",
+  "level": "medium"
  },
  {
   "n": 68,
@@ -1228,7 +1299,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: kontraksi gabungan taenia dan sirkuler membentuk haustra; bila muskularis eksterna haustra lemah → menggelembung = divertikulum.",
   "grup": "Kolon & Defekasi",
   "bahas": "Kuliah: kontraksi gabungan taenia dan sirkuler membentuk haustra; bila muskularis eksterna haustra lemah → menggelembung = divertikulum.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 69,
@@ -1246,7 +1318,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: timbulnya gerakan massa sesudah makan disebabkan refleks gastrokolik dan duodenokolik akibat perangsangan lambung dan duodenum; iritasi kolon juga dapat menimbulkannya.  —  **Diskriminator:** makan → lambung meregang → kolon mendorong (sebab ingin BAB setelah makan).",
   "grup": "Kolon & Defekasi",
   "bahas": "Kuliah: timbulnya gerakan massa sesudah makan disebabkan refleks gastrokolik dan duodenokolik akibat perangsangan lambung dan duodenum; iritasi kolon juga dapat menimbulkannya.",
-  "diskriminator": "makan → lambung meregang → kolon mendorong (sebab ingin BAB setelah makan)."
+  "diskriminator": "makan → lambung meregang → kolon mendorong (sebab ingin BAB setelah makan).",
+  "level": "medium"
  },
  {
   "n": 70,
@@ -1264,7 +1337,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: sekresi kolon hanya berupa mukus kaya bikarbonat: mencegah ekskoriasi, melekatkan bahan feses, melindungi dari bakteri dan dari asam dalam feses.  —  **Diskriminator:** kolon tidak mensekresi enzim.",
   "grup": "Kolon & Defekasi",
   "bahas": "Kuliah: sekresi kolon hanya berupa mukus kaya bikarbonat: mencegah ekskoriasi, melekatkan bahan feses, melindungi dari bakteri dan dari asam dalam feses.",
-  "diskriminator": "kolon tidak mensekresi enzim."
+  "diskriminator": "kolon tidak mensekresi enzim.",
+  "level": "easy"
  },
  {
   "n": 71,
@@ -1282,7 +1356,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: regangan rektum → sinyal aferen menyebar lewat pleksus mienterikus → peristaltik di kolon desenden, sigmoid, rektum; saat mendekati anus sfingter internus relaksasi oleh sinyal penghambat pleksus mienterikus, dan secara sadar sfingter eksternus juga relaksasi.  —  **Diskriminator:** internus = polos, refleks; eksternus = lurik, sadar.",
   "grup": "Kolon & Defekasi",
   "bahas": "Kuliah: regangan rektum → sinyal aferen menyebar lewat pleksus mienterikus → peristaltik di kolon desenden, sigmoid, rektum; saat mendekati anus sfingter internus relaksasi oleh sinyal penghambat pleksus mienterikus, dan secara sadar sfingter eksternus juga relaksasi.",
-  "diskriminator": "internus = polos, refleks; eksternus = lurik, sadar."
+  "diskriminator": "internus = polos, refleks; eksternus = lurik, sadar.",
+  "level": "medium"
  },
  {
   "n": 72,
@@ -1300,7 +1375,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: pendorongan feses terus-menerus dicegah oleh sfingter ani internus (otot polos) dan sfingter ani eksternus (otot lurik).",
   "grup": "Kolon & Defekasi",
   "bahas": "Kuliah: pendorongan feses terus-menerus dicegah oleh sfingter ani internus (otot polos) dan sfingter ani eksternus (otot lurik).",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 73,
@@ -1318,7 +1394,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: appendix tidak mempunyai fungsi dalam sistem pencernaan, mengandung nodus limfatikus, bila radang → appendicitis.",
   "grup": "Kolon & Defekasi",
   "bahas": "Kuliah: appendix tidak mempunyai fungsi dalam sistem pencernaan, mengandung nodus limfatikus, bila radang → appendicitis.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 74,
@@ -1336,7 +1413,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: proses pencernaan membutuhkan enzim spesifik; dasar utama proses pencernaan adalah hidrolisis.  —  **Diskriminator:** memecah ikatan dengan menambahkan air.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: proses pencernaan membutuhkan enzim spesifik; dasar utama proses pencernaan adalah hidrolisis.",
-  "diskriminator": "memecah ikatan dengan menambahkan air."
+  "diskriminator": "memecah ikatan dengan menambahkan air.",
+  "level": "easy"
  },
  {
   "n": 75,
@@ -1354,7 +1432,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: pencernaan KH diteruskan di duodenum oleh amilase pankreas (α-amilase), menghasilkan disakarida maltosa, trisakarida maltotriosa, dan oligosakarida; kemudian dihidrolisis enzim brush border menjadi monosakarida.  —  **Diskriminator:** amilase tidak menghasilkan glukosa bebas dalam jumlah berarti; brush border yang menuntaskan.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: pencernaan KH diteruskan di duodenum oleh amilase pankreas (α-amilase), menghasilkan disakarida maltosa, trisakarida maltotriosa, dan oligosakarida; kemudian dihidrolisis enzim brush border menjadi monosakarida.",
-  "diskriminator": "amilase tidak menghasilkan glukosa bebas dalam jumlah berarti; brush border yang menuntaskan."
+  "diskriminator": "amilase tidak menghasilkan glukosa bebas dalam jumlah berarti; brush border yang menuntaskan.",
+  "level": "medium"
  },
  {
   "n": 76,
@@ -1372,7 +1451,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: maltosa —maltase→ 2 glukosa; sukrosa —sukrase→ glukosa + fruktosa; laktosa —laktase→ glukosa + galaktosa.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: maltosa —maltase→ 2 glukosa; sukrosa —sukrase→ glukosa + fruktosa; laktosa —laktase→ glukosa + galaktosa.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 77,
@@ -1390,7 +1470,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: absorpsi glukosa dengan kotranspor aktif dengan Na dan solvent drag; galaktosa mirip glukosa; fruktosa difusi fasilitasi.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: absorpsi glukosa dengan kotranspor aktif dengan Na dan solvent drag; galaktosa mirip glukosa; fruktosa difusi fasilitasi.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "medium"
  },
  {
   "n": 78,
@@ -1408,7 +1489,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: Na tinggi di permukaan epitel mempermudah absorpsi glukosa, Na rendah menghambat, karena memakai symport SGLT-1 yang sama; Na lalu dipompa keluar sel, glukosa ke interstisium lewat GLUT-2.  —  **Diskriminator:** dasar oralit: glukosa + Na bersama-sama.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: Na tinggi di permukaan epitel mempermudah absorpsi glukosa, Na rendah menghambat, karena memakai symport SGLT-1 yang sama; Na lalu dipompa keluar sel, glukosa ke interstisium lewat GLUT-2.",
-  "diskriminator": "dasar oralit: glukosa + Na bersama-sama."
+  "diskriminator": "dasar oralit: glukosa + Na bersama-sama.",
+  "level": "hard"
  },
  {
   "n": 79,
@@ -1426,7 +1508,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: penyerapan fruktosa tidak bergantung Na; difusi fasilitasi lewat GLUT-5 lalu keluar ke interstisium lewat GLUT-2; sebagian fruktosa diubah jadi glukosa di enterosit.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: penyerapan fruktosa tidak bergantung Na; difusi fasilitasi lewat GLUT-5 lalu keluar ke interstisium lewat GLUT-2; sebagian fruktosa diubah jadi glukosa di enterosit.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "medium"
  },
  {
   "n": 80,
@@ -1444,7 +1527,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Tabel transporter: GLUT-1 ambilan basal (plasenta, otak, eritrosit, ginjal, kolon); GLUT-2 sensor glukosa sel B dan keluarnya glukosa dari epitel usus-ginjal; GLUT-3 basal (otak, plasenta, ginjal); GLUT-4 dirangsang insulin (otot, jantung, adiposa); GLUT-5 penyerapan makanan (jejunum).  —  **Diskriminator:** 4 = insulin; 2 = sensor sel B & basolateral usus; 5 = fruktosa.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Tabel transporter: GLUT-1 ambilan basal (plasenta, otak, eritrosit, ginjal, kolon); GLUT-2 sensor glukosa sel B dan keluarnya glukosa dari epitel usus-ginjal; GLUT-3 basal (otak, plasenta, ginjal); GLUT-4 dirangsang insulin (otot, jantung, adiposa); GLUT-5 penyerapan makanan (jejunum).",
-  "diskriminator": "4 = insulin; 2 = sensor sel B & basolateral usus; 5 = fruktosa."
+  "diskriminator": "4 = insulin; 2 = sensor sel B & basolateral usus; 5 = fruktosa.",
+  "level": "easy"
  },
  {
   "n": 81,
@@ -1462,7 +1546,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Tabel kuliah: GLUT-2 = sensor glukosa sel B, membawa keluar glukosa dari sel epitel usus dan ginjal; tempat: sel B pankreas, hati, epitel usus dan ginjal.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Tabel kuliah: GLUT-2 = sensor glukosa sel B, membawa keluar glukosa dari sel epitel usus dan ginjal; tempat: sel B pankreas, hati, epitel usus dan ginjal.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "medium"
  },
  {
   "n": 82,
@@ -1480,7 +1565,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: KH diabsorpsi terutama dalam bentuk monosakarida, sedikit disakarida, tidak pernah molekul yang lebih besar; glukosa 80 %, galaktosa dan fruktosa 20 %.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: KH diabsorpsi terutama dalam bentuk monosakarida, sedikit disakarida, tidak pernah molekul yang lebih besar; glukosa 80 %, galaktosa dan fruktosa 20 %.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 83,
@@ -1498,7 +1584,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: selulosa, hemiselulosa, lignin tidak dicerna dan tidak diabsorpsi, berfungsi sebagai bahan pembentuk feses.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: selulosa, hemiselulosa, lignin tidak dicerna dan tidak diabsorpsi, berfungsi sebagai bahan pembentuk feses.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 84,
@@ -1516,7 +1603,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: pencernaan protein dimulai di lambung oleh pepsin (hidrolisis ikatan peptida → polipeptida rantai pendek); pepsin terutama mencerna kolagen — penting untuk menembus jaringan ikat daging.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: pencernaan protein dimulai di lambung oleh pepsin (hidrolisis ikatan peptida → polipeptida rantai pendek); pepsin terutama mencerna kolagen — penting untuk menembus jaringan ikat daging.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 85,
@@ -1534,7 +1622,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: sumber protein 50 % makanan, 25 % getah pencernaan, 25 % deskuamasi sel mukosa GIT.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: sumber protein 50 % makanan, 25 % getah pencernaan, 25 % deskuamasi sel mukosa GIT.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 86,
@@ -1552,7 +1641,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: asam amino diabsorpsi secara kotranspor aktif dengan Na. Gambar: di- dan tripeptida masuk lewat H+-peptide symport; di dalam sel dihidrolisis sehingga darah porta hanya berisi asam amino.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: asam amino diabsorpsi secara kotranspor aktif dengan Na. Gambar: di- dan tripeptida masuk lewat H+-peptide symport; di dalam sel dihidrolisis sehingga darah porta hanya berisi asam amino.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 87,
@@ -1570,7 +1660,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: misel (garam empedu, lesitin, kolesterol) memecah lemak menjadi butir halus (emulsifikasi), memperluas permukaan yang kontak dengan lipase.  —  **Diskriminator:** emulsi = fisik (memperluas permukaan); pemutus ikatan = lipase.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: misel (garam empedu, lesitin, kolesterol) memecah lemak menjadi butir halus (emulsifikasi), memperluas permukaan yang kontak dengan lipase.",
-  "diskriminator": "emulsi = fisik (memperluas permukaan); pemutus ikatan = lipase."
+  "diskriminator": "emulsi = fisik (memperluas permukaan); pemutus ikatan = lipase.",
+  "level": "medium"
  },
  {
   "n": 88,
@@ -1588,7 +1679,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: asam lemak rantai panjang diesterifikasi kembali → trigliserida → kilomikron → limfatik (central lacteal) → sirkulasi lewat duktus torasikus; rantai pendek dan sedang langsung ke sistem porta.  —  **Diskriminator:** panjang → limfe; pendek/sedang → porta.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: asam lemak rantai panjang diesterifikasi kembali → trigliserida → kilomikron → limfatik (central lacteal) → sirkulasi lewat duktus torasikus; rantai pendek dan sedang langsung ke sistem porta.",
-  "diskriminator": "panjang → limfe; pendek/sedang → porta."
+  "diskriminator": "panjang → limfe; pendek/sedang → porta.",
+  "level": "medium"
  },
  {
   "n": 89,
@@ -1606,7 +1698,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: asam lemak rantai pendek dan sedang tidak diresintesis menjadi trigliserida, langsung diabsorpsi ke sirkulasi sistem porta.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: asam lemak rantai pendek dan sedang tidak diresintesis menjadi trigliserida, langsung diabsorpsi ke sirkulasi sistem porta.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "medium"
  },
  {
   "n": 90,
@@ -1624,7 +1717,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: trigliserida → (lipase pankreas, lipase intestinal) monogliserida + asam lemak; fosfolipid → (fosfolipase) asam lemak + lisolesitin; diabsorpsi secara difusi pasif.  —  **Diskriminator:** lemak larut dalam membran lipid → difusi.",
   "grup": "Digesti & Absorpsi",
   "bahas": "Kuliah: trigliserida → (lipase pankreas, lipase intestinal) monogliserida + asam lemak; fosfolipid → (fosfolipase) asam lemak + lisolesitin; diabsorpsi secara difusi pasif.",
-  "diskriminator": "lemak larut dalam membran lipid → difusi."
+  "diskriminator": "lemak larut dalam membran lipid → difusi.",
+  "level": "easy"
  },
  {
   "n": 91,
@@ -1642,7 +1736,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: air diabsorpsi langsung tanpa pencernaan; difusi mengikuti hukum osmosis; absorpsi air terutama di jejunum; ion monovalen lebih mudah diabsorpsi.  —  **Diskriminator:** air ikut zat terlarut.",
   "grup": "Air & Elektrolit",
   "bahas": "Kuliah: air diabsorpsi langsung tanpa pencernaan; difusi mengikuti hukum osmosis; absorpsi air terutama di jejunum; ion monovalen lebih mudah diabsorpsi.",
-  "diskriminator": "air ikut zat terlarut."
+  "diskriminator": "air ikut zat terlarut.",
+  "level": "easy"
  },
  {
   "n": 92,
@@ -1660,7 +1755,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Tabel water turnover: ingested 2000; sekresi endogen 7000 (saliva 1500, lambung 2500, empedu 500, pankreas 1500, usus 1000); total input 9000; direabsorpsi 8800 (jejunum 5500, ileum 2000, kolon 1300); feses 200.  —  **Diskriminator:** 2000 masuk mulut + 7000 sekresi = 9000; yang keluar feses hanya 200.",
   "grup": "Air & Elektrolit",
   "bahas": "Tabel water turnover: ingested 2000; sekresi endogen 7000 (saliva 1500, lambung 2500, empedu 500, pankreas 1500, usus 1000); total input 9000; direabsorpsi 8800 (jejunum 5500, ileum 2000, kolon 1300); feses 200.",
-  "diskriminator": "2000 masuk mulut + 7000 sekresi = 9000; yang keluar feses hanya 200."
+  "diskriminator": "2000 masuk mulut + 7000 sekresi = 9000; yang keluar feses hanya 200.",
+  "level": "easy"
  },
  {
   "n": 93,
@@ -1678,7 +1774,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Tabel: saliva 1500, lambung 2500, empedu 500, pankreas 1500, usus 1000 ml/hari.",
   "grup": "Air & Elektrolit",
   "bahas": "Tabel: saliva 1500, lambung 2500, empedu 500, pankreas 1500, usus 1000 ml/hari.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "medium"
  },
  {
   "n": 94,
@@ -1696,7 +1793,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Tabel: reabsorbed jejunum 5500, ileum 2000, colon 1300 = 8800 ml.  —  **Diskriminator:** kolon terkenal 'menyerap air', tetapi volumenya paling kecil dari ketiganya.",
   "grup": "Air & Elektrolit",
   "bahas": "Tabel: reabsorbed jejunum 5500, ileum 2000, colon 1300 = 8800 ml.",
-  "diskriminator": "kolon terkenal 'menyerap air', tetapi volumenya paling kecil dari ketiganya."
+  "diskriminator": "kolon terkenal 'menyerap air', tetapi volumenya paling kecil dari ketiganya.",
+  "level": "medium"
  },
  {
   "n": 95,
@@ -1714,7 +1812,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: Na+ diabsorpsi transpor aktif bergabung dengan Cl−; K+ atau H+ ditukar dengan Na+; aldosteron meningkatkan absorpsi Na.",
   "grup": "Air & Elektrolit",
   "bahas": "Kuliah: Na+ diabsorpsi transpor aktif bergabung dengan Cl−; K+ atau H+ ditukar dengan Na+; aldosteron meningkatkan absorpsi Na.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
  },
  {
   "n": 96,
@@ -1732,7 +1831,8 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: bikarbonat diabsorpsi di duodenum & jejunum; enterosit ileum mengandung banyak bikarbonat → menetralkan asam yang dibentuk bakteri.",
   "grup": "Air & Elektrolit",
   "bahas": "Kuliah: bikarbonat diabsorpsi di duodenum & jejunum; enterosit ileum mengandung banyak bikarbonat → menetralkan asam yang dibentuk bakteri.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "medium"
  },
  {
   "n": 97,
@@ -1750,6 +1850,217 @@ window.QUIZ_BANK["ub-1-3-dosen-fisio"] = [
   "rationale": "Kuliah: bakteri di kolon mensintesis vitamin K, B12, tiamin, riboflavin, dan gas terutama CO2, hidrogen, metan.",
   "grup": "Air & Elektrolit",
   "bahas": "Kuliah: bakteri di kolon mensintesis vitamin K, B12, tiamin, riboflavin, dan gas terutama CO2, hidrogen, metan.",
-  "diskriminator": ""
+  "diskriminator": "",
+  "level": "easy"
+ },
+ {
+  "n": 98,
+  "modul": "Fisiologi · Sekresi Lambung & HCl",
+  "q": "Mukosa lambung resisten terhadap HCl karena…",
+  "opsi": [
+   "Tight junction antarsel epitel mukosa lambung",
+   "Mukosa lambung yang bersifat asam",
+   "Daya regenerasi mukosa yang rendah",
+   "Buffer bikarbonat dari kelenjar Brunner",
+   "Lapisan muskularis mukosa yang tebal"
+  ],
+  "kunciIndex": 0,
+  "kunci": "Tight junction antarsel epitel mukosa lambung",
+  "rationale": "**[UB asli · UB 1.3 #44]** Kuliah: mukosa lambung resisten terhadap HCl dan aktivitas pepsin karena lapisan mukosa yang alkali, tight junction, dan daya regenerasi tinggi. Mukosa bersifat alkali (bukan asam) dan regenerasinya tinggi (bukan rendah); kelenjar Brunner adalah kelenjar duodenum. **Catatan:** opsi sumber \"semua jawaban benar\" diganti, dan opsi \"memiliki buffer bikarbonat\" diperjelas menjadi bikarbonat kelenjar Brunner. Pembahasan kating menyatakan buffer bikarbonat hanya ada di duodenum; itu keliru — literatur (Guyton) menyebut sel mukus permukaan lambung mensekresi mukus kental yang mengandung bikarbonat, dan itulah \"lapisan mukosa yang alkali\" di slide. Dengan bunyi asli, opsi bikarbonat juga dapat dibenarkan.  —  **Diskriminator:** Tiga pertahanan menurut slide: mukus alkali + tight junction + regenerasi tinggi.",
+  "grup": "Sekresi Lambung & HCl",
+  "bahas": "**[UB asli · UB 1.3 #44]** Kuliah: mukosa lambung resisten terhadap HCl dan aktivitas pepsin karena lapisan mukosa yang alkali, tight junction, dan daya regenerasi tinggi. Mukosa bersifat alkali (bukan asam) dan regenerasinya tinggi (bukan rendah); kelenjar Brunner adalah kelenjar duodenum. **Catatan:** opsi sumber \"semua jawaban benar\" diganti, dan opsi \"memiliki buffer bikarbonat\" diperjelas menjadi bikarbonat kelenjar Brunner. Pembahasan kating menyatakan buffer bikarbonat hanya ada di duodenum; itu keliru — literatur (Guyton) menyebut sel mukus permukaan lambung mensekresi mukus kental yang mengandung bikarbonat, dan itulah \"lapisan mukosa yang alkali\" di slide. Dengan bunyi asli, opsi bikarbonat juga dapat dibenarkan.",
+  "diskriminator": "Tiga pertahanan menurut slide: mukus alkali + tight junction + regenerasi tinggi.",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #44"
+ },
+ {
+  "n": 99,
+  "modul": "Fisiologi · Lambung: Motilitas & Pengosongan",
+  "q": "Hernia hiatus esofagus (tipe sliding) dapat menyebabkan GERD karena…",
+  "opsi": [
+   "Hilangnya fungsi fisiologis katup di perbatasan gastroesofageal",
+   "Sfingter esofagus bawah (LES) melemah secara intrinsik",
+   "Ligamentum phrenoesofageal melemah",
+   "Sekresi gastrin turun sehingga tonus sfingter berkurang",
+   "Peristaltik primer esofagus hilang sama sekali"
+  ],
+  "kunciIndex": 0,
+  "kunci": "Hilangnya fungsi fisiologis katup di perbatasan gastroesofageal",
+  "rationale": "**[UB asli · UB 1.3 #47]** Kuliah: faktor pencegah refluks gastroesofageal = sfingter gastroesofageal, mekanisme katup pada bagian distal esofagus (sudut lancip gastroesofageal yang berefek katup-penutup), gastrin tinggi menaikkan tonus sfingter, dan ligamentum phrenoesofageal yang memberi efek katup \"pinchcock\"; bagan juga menunjukkan efek tekanan intraabdominal. Pada gambar hernia hiatus sliding, perbatasan gastroesofageal naik ke atas diafragma, sehingga sudut lancip, jepitan diafragma, dan tekanan intraabdominal pada segmen esofagus bawah hilang — fungsi katupnya hilang, walaupun otot sfingternya sendiri bisa normal. Ligamentum phrenoesofageal yang longgar menjelaskan terbentuknya hernia, bukan mekanisme refluksnya. **Catatan:** pembahasan kating menulis LES \"hilang (cekungannya hilang)\"; yang hilang adalah mekanisme katup/sudutnya, bukan sfingter esofagus bawah. Kunci kating dipertahankan. Opsi sumber hanya tiga; dua pengecoh ditambahkan.  —  **Diskriminator:** Hernia hiatus = sfingter tergeser ke toraks → kehilangan pembantu ekstrinsik (sudut, diafragma, tekanan abdomen).",
+  "grup": "Lambung: Motilitas & Pengosongan",
+  "bahas": "**[UB asli · UB 1.3 #47]** Kuliah: faktor pencegah refluks gastroesofageal = sfingter gastroesofageal, mekanisme katup pada bagian distal esofagus (sudut lancip gastroesofageal yang berefek katup-penutup), gastrin tinggi menaikkan tonus sfingter, dan ligamentum phrenoesofageal yang memberi efek katup \"pinchcock\"; bagan juga menunjukkan efek tekanan intraabdominal. Pada gambar hernia hiatus sliding, perbatasan gastroesofageal naik ke atas diafragma, sehingga sudut lancip, jepitan diafragma, dan tekanan intraabdominal pada segmen esofagus bawah hilang — fungsi katupnya hilang, walaupun otot sfingternya sendiri bisa normal. Ligamentum phrenoesofageal yang longgar menjelaskan terbentuknya hernia, bukan mekanisme refluksnya. **Catatan:** pembahasan kating menulis LES \"hilang (cekungannya hilang)\"; yang hilang adalah mekanisme katup/sudutnya, bukan sfingter esofagus bawah. Kunci kating dipertahankan. Opsi sumber hanya tiga; dua pengecoh ditambahkan.",
+  "diskriminator": "Hernia hiatus = sfingter tergeser ke toraks → kehilangan pembantu ekstrinsik (sudut, diafragma, tekanan abdomen).",
+  "level": "hard",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #47"
+ },
+ {
+  "n": 100,
+  "modul": "Fisiologi · Sekresi Lambung & HCl",
+  "q": "Efek obat ranitidin terhadap sekresi asam lambung adalah…",
+  "opsi": [
+   "Menghambat reseptor H2 secara selektif dan reversibel",
+   "Menghambat reseptor H1 secara selektif dan reversibel",
+   "Menghambat pompa H+/K+ (kanal H-K) sel parietal",
+   "Menghambat reseptor muskarinik asetilkolin sel parietal",
+   "Menetralkan HCl yang sudah berada di lumen lambung"
+  ],
+  "kunciIndex": 0,
+  "kunci": "Menghambat reseptor H2 secara selektif dan reversibel",
+  "rationale": "**[UB asli · UB 1.3 #48]** Kuliah: histamin (parakrin dari sel ECL) merangsang sel parietal lewat reseptor H2 → Gs → adenilil siklase → cAMP; slide berikutnya: \"Histamine analogs that block HCl secretion: H2 antagonists\". Ranitidin adalah antagonis H2 kompetitif yang reversibel (literatur; kuliah lisan dr. Sinu menurut pembahasan kating). Penghambat pompa H+/K+ adalah golongan PPI (omeprazol); antimuskarinik dan antasida bekerja di titik lain. Reseptor H1 tidak mengatur sekresi asam. Opsi sumber hanya tiga; dua pengecoh ditambahkan.  —  **Diskriminator:** Akhiran -tidin (ranitidin, simetidin) = antagonis H2; akhiran -prazol = penghambat pompa proton.",
+  "grup": "Sekresi Lambung & HCl",
+  "bahas": "**[UB asli · UB 1.3 #48]** Kuliah: histamin (parakrin dari sel ECL) merangsang sel parietal lewat reseptor H2 → Gs → adenilil siklase → cAMP; slide berikutnya: \"Histamine analogs that block HCl secretion: H2 antagonists\". Ranitidin adalah antagonis H2 kompetitif yang reversibel (literatur; kuliah lisan dr. Sinu menurut pembahasan kating). Penghambat pompa H+/K+ adalah golongan PPI (omeprazol); antimuskarinik dan antasida bekerja di titik lain. Reseptor H1 tidak mengatur sekresi asam. Opsi sumber hanya tiga; dua pengecoh ditambahkan.",
+  "diskriminator": "Akhiran -tidin (ranitidin, simetidin) = antagonis H2; akhiran -prazol = penghambat pompa proton.",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #48"
+ },
+ {
+  "n": 101,
+  "modul": "Fisiologi · Sekresi Lambung & HCl",
+  "q": "Zat yang menghambat sekresi asam lambung adalah…",
+  "opsi": [
+   "Prostaglandin",
+   "Kolesistokinin",
+   "Asetilkolin",
+   "Histamin",
+   "Kafein"
+  ],
+  "kunciIndex": 0,
+  "kunci": "Prostaglandin",
+  "rationale": "**[UB asli · UB 1.3 #50]** Kuliah (Figure 26-9): asetilkolin (M1, Ca2+) dan gastrin (Ca2+) serta histamin (H2, Gs, cAMP) meningkatkan sekresi asam; PGE2 bekerja lewat Gi menurunkan aktivitas adenilil siklase dan cAMP sehingga sekresi asam turun. Slide pengaturan hormonal mendaftar kafein di antara zat yang memengaruhi sekresi lambung (literatur: merangsang). CCK di kuliah disebut menghambat motilitas lambung, bukan sekresi asam. **Catatan:** slide pengaturan sekresi lambung mencantumkan prostaglandin sederet dengan perangsang tanpa menyebut arahnya; arah penghambatnya ada pada gambar sel parietal.  —  **Diskriminator:** Perangsang sel parietal = ACh, gastrin, histamin; penghambat = PGE2 (Gi) dan somatostatin.",
+  "grup": "Sekresi Lambung & HCl",
+  "bahas": "**[UB asli · UB 1.3 #50]** Kuliah (Figure 26-9): asetilkolin (M1, Ca2+) dan gastrin (Ca2+) serta histamin (H2, Gs, cAMP) meningkatkan sekresi asam; PGE2 bekerja lewat Gi menurunkan aktivitas adenilil siklase dan cAMP sehingga sekresi asam turun. Slide pengaturan hormonal mendaftar kafein di antara zat yang memengaruhi sekresi lambung (literatur: merangsang). CCK di kuliah disebut menghambat motilitas lambung, bukan sekresi asam. **Catatan:** slide pengaturan sekresi lambung mencantumkan prostaglandin sederet dengan perangsang tanpa menyebut arahnya; arah penghambatnya ada pada gambar sel parietal.",
+  "diskriminator": "Perangsang sel parietal = ACh, gastrin, histamin; penghambat = PGE2 (Gi) dan somatostatin.",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #50"
+ },
+ {
+  "n": 102,
+  "modul": "Fisiologi · Sekresi Lambung & HCl",
+  "q": "Gangguan sel parietal menimbulkan defisiensi vitamin B12 yang berujung anemia pernisiosa. Fungsi sel parietal yang terganggu adalah…",
+  "opsi": [
+   "Sekresi HCl",
+   "Produksi mukus",
+   "Sekresi faktor intrinsik",
+   "Sekresi bikarbonat",
+   "Konversi pepsinogen menjadi pepsin"
+  ],
+  "kunciIndex": 2,
+  "kunci": "Sekresi faktor intrinsik",
+  "rationale": "**[UB asli · UB 1.3 #59]** Kuliah: sel parietal kelenjar oksintik mensekresi HCl dan faktor intrinsik. Literatur: faktor intrinsik mengikat vitamin B12 agar dapat diserap di ileum terminal; tanpa faktor intrinsik (anemia pernisiosa, autoimun terhadap sel parietal), B12 tidak terserap. Hilangnya HCl (aklorhidria) menyertai, tetapi bukan penyebab langsung defisiensi B12. Mukus dari sel leher mukus; konversi pepsinogen terjadi di lumen oleh asam. Batang soal dirapikan.  —  **Diskriminator:** Sel parietal = dua produk: HCl dan faktor intrinsik; yang berkaitan dengan B12 adalah faktor intrinsik.",
+  "grup": "Sekresi Lambung & HCl",
+  "bahas": "**[UB asli · UB 1.3 #59]** Kuliah: sel parietal kelenjar oksintik mensekresi HCl dan faktor intrinsik. Literatur: faktor intrinsik mengikat vitamin B12 agar dapat diserap di ileum terminal; tanpa faktor intrinsik (anemia pernisiosa, autoimun terhadap sel parietal), B12 tidak terserap. Hilangnya HCl (aklorhidria) menyertai, tetapi bukan penyebab langsung defisiensi B12. Mukus dari sel leher mukus; konversi pepsinogen terjadi di lumen oleh asam. Batang soal dirapikan.",
+  "diskriminator": "Sel parietal = dua produk: HCl dan faktor intrinsik; yang berkaitan dengan B12 adalah faktor intrinsik.",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #59"
+ },
+ {
+  "n": 103,
+  "modul": "Fisiologi · Digesti & Absorpsi",
+  "q": "Karboksipeptidase mencerna makromolekul…",
+  "opsi": [
+   "Karbohidrat",
+   "Lemak",
+   "Protein",
+   "Mineral",
+   "Vitamin"
+  ],
+  "kunciIndex": 2,
+  "kunci": "Protein",
+  "rationale": "**[UB asli · UB 1.3 #62]** Bagan kuliah pencernaan protein: proteosa, pepton, polipeptida besar dipecah tripsin, kimotripsin, karboksipeptidase, dan proelastase (elastase) menjadi polipeptida kecil dan tripeptida. Nama -peptidase berarti pemutus ikatan peptida; karboksi- menunjuk ujung karboksil rantai.  —  **Diskriminator:** Akhiran -peptidase = protein; -ase gula (amilase, maltase) = karbohidrat; lipase = lemak.",
+  "grup": "Digesti & Absorpsi",
+  "bahas": "**[UB asli · UB 1.3 #62]** Bagan kuliah pencernaan protein: proteosa, pepton, polipeptida besar dipecah tripsin, kimotripsin, karboksipeptidase, dan proelastase (elastase) menjadi polipeptida kecil dan tripeptida. Nama -peptidase berarti pemutus ikatan peptida; karboksi- menunjuk ujung karboksil rantai.",
+  "diskriminator": "Akhiran -peptidase = protein; -ase gula (amilase, maltase) = karbohidrat; lipase = lemak.",
+  "level": "easy",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #62"
+ },
+ {
+  "n": 104,
+  "modul": "Fisiologi · Digesti & Absorpsi",
+  "q": "Ciri khas enzim pencernaan (yang membedakannya dari enzim pada umumnya) adalah…",
+  "opsi": [
+   "Dipengaruhi oleh suhu",
+   "Dikeluarkan dalam bentuk zimogen",
+   "Dipengaruhi oleh pH",
+   "Bekerja tanpa memerlukan substrat spesifik",
+   "Disekresikan ke darah sebelum mencapai lumen"
+  ],
+  "kunciIndex": 1,
+  "kunci": "Dikeluarkan dalam bentuk zimogen",
+  "rationale": "**[UB asli · UB 1.3 #70]** Kuliah: sel peptik mensekresi pepsinogen yang diaktifkan asam; enterokinase mengaktifkan tripsinogen; bagan protein memuat proelastase. Sekresi dalam bentuk zimogen (prekursor tidak aktif) melindungi sel penghasil dari autodigesti. Suhu dan pH memengaruhi semua enzim, jadi bukan ciri khas. Kuliah juga menyatakan proses pencernaan membutuhkan enzim yang spesifik. **Catatan:** tidak semua enzim pencernaan berupa zimogen — amilase saliva/pankreas dan lipase pankreas disekresi dalam bentuk aktif (literatur); \"ciri khas\" ini terutama berlaku untuk protease. Kunci kating dipertahankan. Opsi sumber hanya tiga; dua pengecoh ditambahkan.  —  **Diskriminator:** Sifat semua enzim (suhu, pH) bukan ciri khas; zimogen = proteksi khas organ pencerna protein.",
+  "grup": "Digesti & Absorpsi",
+  "bahas": "**[UB asli · UB 1.3 #70]** Kuliah: sel peptik mensekresi pepsinogen yang diaktifkan asam; enterokinase mengaktifkan tripsinogen; bagan protein memuat proelastase. Sekresi dalam bentuk zimogen (prekursor tidak aktif) melindungi sel penghasil dari autodigesti. Suhu dan pH memengaruhi semua enzim, jadi bukan ciri khas. Kuliah juga menyatakan proses pencernaan membutuhkan enzim yang spesifik. **Catatan:** tidak semua enzim pencernaan berupa zimogen — amilase saliva/pankreas dan lipase pankreas disekresi dalam bentuk aktif (literatur); \"ciri khas\" ini terutama berlaku untuk protease. Kunci kating dipertahankan. Opsi sumber hanya tiga; dua pengecoh ditambahkan.",
+  "diskriminator": "Sifat semua enzim (suhu, pH) bukan ciri khas; zimogen = proteksi khas organ pencerna protein.",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #70"
+ },
+ {
+  "n": 105,
+  "modul": "Fisiologi · Lambung: Motilitas & Pengosongan",
+  "q": "Pengosongan lambung meningkat karena…",
+  "opsi": [
+   "Refleks gastrointestinal",
+   "Refleks gastrokolik",
+   "Peregangan dinding lambung",
+   "Refleks enterogastrik",
+   "Refleks kolonoileal dari kolon asendens"
+  ],
+  "kunciIndex": 2,
+  "kunci": "Peregangan dinding lambung",
+  "rationale": "**[UB asli · UB 1.3 #81]** Kuliah: sinyal dari lambung meningkatkan pengosongan — efek volume makanan/peregangan dinding lambung dan efek gastrin pada pompa pilorus; sinyal dari duodenum (refleks enterogastrik, CCK, GIP) menghambatnya. Refleks gastrokolik bekerja pada kolon (gerakan massa), kolonoileal menghambat pengosongan ileum. **Catatan:** opsi sumber \"reflek enterik\" diganti refleks enterogastrik, karena peregangan lambung sendiri bekerja antara lain lewat refleks mienterik lokal (literatur, Guyton) sehingga opsi itu tidak sepenuhnya salah.  —  **Diskriminator:** Sinyal dari lambung = mempercepat; sinyal dari duodenum = mengerem.",
+  "grup": "Lambung: Motilitas & Pengosongan",
+  "bahas": "**[UB asli · UB 1.3 #81]** Kuliah: sinyal dari lambung meningkatkan pengosongan — efek volume makanan/peregangan dinding lambung dan efek gastrin pada pompa pilorus; sinyal dari duodenum (refleks enterogastrik, CCK, GIP) menghambatnya. Refleks gastrokolik bekerja pada kolon (gerakan massa), kolonoileal menghambat pengosongan ileum. **Catatan:** opsi sumber \"reflek enterik\" diganti refleks enterogastrik, karena peregangan lambung sendiri bekerja antara lain lewat refleks mienterik lokal (literatur, Guyton) sehingga opsi itu tidak sepenuhnya salah.",
+  "diskriminator": "Sinyal dari lambung = mempercepat; sinyal dari duodenum = mengerem.",
+  "level": "easy",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #81"
+ },
+ {
+  "n": 106,
+  "modul": "Fisiologi · Sekresi Lambung & HCl",
+  "q": "HCl penting untuk pencernaan di lambung. Keadaan ketika lambung tidak mensekresi HCl disebut…",
+  "opsi": [
+   "Asidosis metabolik",
+   "Asidosis respiratorik",
+   "Aklorhidria",
+   "Alkalosis metabolik",
+   "Gastritis"
+  ],
+  "kunciIndex": 2,
+  "kunci": "Aklorhidria",
+  "rationale": "**[UB asli · UB 1.3 #99]** Aklorhidria (a- = tanpa, klor-hidria = HCl) adalah tidak adanya sekresi HCl lambung; berkurangnya disebut hipoklorhidria (literatur). Asidosis dan alkalosis adalah gangguan asam-basa darah; kehilangan HCl lewat muntah justru menimbulkan alkalosis metabolik, dan kuliah menjelaskan sekresi HCl menaikkan pH darah (postprandial alkaline tide). Gastritis (terutama atrofik) dapat menjadi penyebab aklorhidria, bukan nama keadaannya. **Catatan:** kunci tidak tercatat di sumber (ditentukan analisis); sumber memuat dua opsi kembar \"aklorhydria\" dan \"akloridia\" (salah eja), satu diganti alkalosis metabolik; batang soal (\"penting untuk metabolisme\") dirapikan.  —  **Diskriminator:** Bongkar nama: a-klor-hidria = tanpa asam klorida.",
+  "grup": "Sekresi Lambung & HCl",
+  "bahas": "**[UB asli · UB 1.3 #99]** Aklorhidria (a- = tanpa, klor-hidria = HCl) adalah tidak adanya sekresi HCl lambung; berkurangnya disebut hipoklorhidria (literatur). Asidosis dan alkalosis adalah gangguan asam-basa darah; kehilangan HCl lewat muntah justru menimbulkan alkalosis metabolik, dan kuliah menjelaskan sekresi HCl menaikkan pH darah (postprandial alkaline tide). Gastritis (terutama atrofik) dapat menjadi penyebab aklorhidria, bukan nama keadaannya. **Catatan:** kunci tidak tercatat di sumber (ditentukan analisis); sumber memuat dua opsi kembar \"aklorhydria\" dan \"akloridia\" (salah eja), satu diganti alkalosis metabolik; batang soal (\"penting untuk metabolisme\") dirapikan.",
+  "diskriminator": "Bongkar nama: a-klor-hidria = tanpa asam klorida.",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #99"
+ },
+ {
+  "n": 107,
+  "modul": "Fisiologi · Sekresi Lambung & HCl",
+  "q": "Zat yang menurunkan sekresi HCl dan pepsin adalah…",
+  "opsi": [
+   "Kafein",
+   "Histamin",
+   "Prostaglandin",
+   "Gastrin",
+   "Asetilkolin"
+  ],
+  "kunciIndex": 2,
+  "kunci": "Prostaglandin",
+  "rationale": "**[UB asli · UB 1.3 #101]** Kuliah (Figure 26-9): PGE2 bekerja lewat Gi, menurunkan cAMP sel parietal sehingga sekresi H+ turun; histamin, gastrin, dan asetilkolin merangsang. Pembahasan kating: prostaglandin mengikat reseptor EP3 sel parietal. Literatur: NSAID menghambat COX sehingga prostaglandin turun — sekresi asam naik dan proteksi mukosa berkurang (dasar ulkus akibat NSAID). Butir ini kembar isi dengan UB 1.3 #50.  —  **Diskriminator:** PGE2 = rem asam + pelindung mukosa; hilang pada pemakaian NSAID.",
+  "grup": "Sekresi Lambung & HCl",
+  "bahas": "**[UB asli · UB 1.3 #101]** Kuliah (Figure 26-9): PGE2 bekerja lewat Gi, menurunkan cAMP sel parietal sehingga sekresi H+ turun; histamin, gastrin, dan asetilkolin merangsang. Pembahasan kating: prostaglandin mengikat reseptor EP3 sel parietal. Literatur: NSAID menghambat COX sehingga prostaglandin turun — sekresi asam naik dan proteksi mukosa berkurang (dasar ulkus akibat NSAID). Butir ini kembar isi dengan UB 1.3 #50.",
+  "diskriminator": "PGE2 = rem asam + pelindung mukosa; hilang pada pemakaian NSAID.",
+  "level": "medium",
+  "ubAsli": true,
+  "kodeUB": "UB 1.3 #101"
  }
 ];

@@ -1,7 +1,6 @@
 # persiapan-ub
 
-Baca dulu (urut): `../../INDEX.md` → `../../workflow.md` → `../../projects/persiapan-ub/STATE.md` → `../../projects/persiapan-ub/NEXT.md`.
-(Per 18 Nov 2026 keempat berkas itu TIDAK ada di repo maupun di lingkungan sesi cloud; lanjutkan dengan CLAUDE.md ini saja.)
+Catatan lintas proyek ada di vault. Di laptop: `../../INDEX.md`, `../../workflow.md`, `../../projects/persiapan-ub/STATE.md`, `../../projects/persiapan-ub/NEXT.md`. Di luar laptop (path `../../` tidak ada): tambahkan repo private `zer0braincell-001/vault` ke sesi dan baca file yang sama di sana. Memori kerja utama proyek ini tetap file CLAUDE.md ini; vault hanya ringkasan. Kalau sesi mengubah status atau keputusan besar proyek, di akhir sesi perbarui juga `projects/persiapan-ub/STATE.md` + `NEXT.md` di repo vault (git pull --rebase dulu, push sesudah, tanpa force; keputusan + alasan + status + bola di siapa; tanpa riwayat, tanpa data pribadi).
 
 Project: dashboard "Persiapan UB" — hub web belajar FK, nampung banyak quiz recall per blok (sekarang Blok 1.1, 1.2, dan 1.3).
 Single `index.html` (shell home + daftar quiz + engine quiz), data bank soal per-quiz di `data/<id>.js`.
@@ -37,7 +36,17 @@ Semua tautannya menuju engine yang sama lewat `#/quiz/ub-1-2?ppt=..&pola=..&modu
 jadi satu `id` = satu catatan jawaban. Dengan filter, soal yang dijawab di view "PPT 6" otomatis
 terhitung juga di "Semua PPT". Kalau tiap PPT dibuat quiz terpisah, user harus mengerjakan ulang.
 
-Dimensi filter di `P.st` (semua ikut `filteredIdx()`): `modul` · `ppt` · `pola` · `only` (`*|todo|wrong|flag`).
+Dimensi filter di `P.st` (semua ikut `filteredIdx()`): `modul` · `ppt` · `pola` · `only` (`*|todo|wrong|flag`) · `level` (`*|easy|medium|hard`, hanya bank yang punya field `level`).
+## Mode scroll (`st.view`) — 7 Des 2026
+Tombol `#tView` ("Mode scroll") mengganti tampilan satu-soal-per-layar dengan daftar semua soal hasil `filteredIdx()` berurutan
+(`#scrollList`, kelas `body.vscroll` menyembunyikan grid, pager, dan `#stage`). Disimpan per quiz di `st.view` (`quiz|scroll`),
+preset URL `?view=scroll`. Kartu dibuat `buildCard(bi,pos)` (dipakai juga oleh `renderStage`), dimuat bertahap per
+`SCROLL_CHUNK` = 25 lewat IntersectionObserver + tombol "Muat lagi" (bank 1213 soal tidak membekukan halaman).
+Menjawab/menandai di mode scroll hanya merender ulang kartu itu (`refreshItem`), jadi posisi scroll tetap; jawaban masuk store
+yang sama (per `n`), progres identik dengan mode kuis. `#tPeek` ("Buka semua kunci", `P.peek`, tidak disimpan) = mode baca:
+kunci + pembahasan tampil tanpa mencatat jawaban; nonaktif saat Mode Ujian belum dikoreksi (`peekOn()` memakai `revealNow()`).
+Tautan dari luar sebaiknya selalu mengirim `modul=*&level=*&only=*` juga, karena preset disimpan ke `st` dan filter lama bisa tertinggal.
+
 ## Ulangi bercakupan & Pulihkan
 Tombol **Ulangi** (`#tReset`) TIDAK menghapus seluruh bank. Ia hanya menghapus soal yang
 sedang tampil, yaitu hasil `filteredIdx()` — jadi "Ulangi" saat filter PPT 16 aktif hanya
@@ -89,20 +98,87 @@ Pemetaan saat ini (kolom "seksi" = posisi lama sebelum UI dirombak):
 | Pretest | Pretes Digestivus Inferior (Aryo) | `ub-1-3-pre-digest` | 11 |
 | PPT Aslab | Histologi GIT (Afif) | `ub-1-3-responsi-histo` | 105 |
 | Naskah asli | Posttest Histologi GIT | `ub-1-3-post-histo` | 50 |
-| PPT Dosen | Anatomi Tractus Digestivus (Siti Munawaroh) | `ub-1-3-dosen-anat` | 97 |
-| PPT Dosen | Metabolisme Karbohidrat (Jarot S.) | `ub-1-3-dosen-metkh` | 61 |
-| PPT Dosen | Biokimia Pencernaan (Jarot S.) | `ub-1-3-dosen-pencernaan` | 64 |
-| PPT Dosen | Faal Sistem Pencernaan / Mekanika (Sinu Andhi) | `ub-1-3-dosen-fisio` | 97 |
-| PPT Dosen | Histologi Tractus Digestivus (Suyatmi) | `ub-1-3-dosen-histo-git` | 63 |
-| PPT Dosen | Histologi Organa Assesoria (Lies) | `ub-1-3-dosen-histo-acc` | 47 |
+| Dosen · Anatomi | Anatomi Tractus Digestivus (Siti Munawaroh) | `ub-1-3-dosen-anat` | 112 |
+| Dosen · Anatomi | Anatomi Organa Digestiva Accessoria (Muthmainah) | `ub-1-3-dosen-anat-acc` | 89 |
+| Dosen · Biokimia | Biokimia Pencernaan (Jarot S.) | `ub-1-3-dosen-pencernaan` | 85 |
+| Dosen · Biokimia | Metabolisme Karbohidrat (Jarot S.) | `ub-1-3-dosen-metkh` | 85 |
+| Dosen · Biokimia | Regulasi Metabolisme (Sri Wulandari) | `ub-1-3-dosen-regulasi` | 87 |
+| Dosen · Biokimia | Metabolisme Lipid (Ida) | `ub-1-3-dosen-lipid` | 88 |
+| Dosen · Biokimia | Metabolisme Protein (Jarot S.) | `ub-1-3-dosen-protein` | 85 |
+| Dosen · Biokimia | Asam Nukleat & Porfirin (Veronika) | `ub-1-3-dosen-nukleat-porfirin` | 83 |
+| Dosen · Biokimia | Vitamin & Mineral (Danus Hermawan) | `ub-1-3-dosen-vitmin` | 90 |
+| Dosen · Biokimia | Xenobiotik & Redoks (Ida) | `ub-1-3-dosen-xenobiotik` | 85 |
+| Dosen · Fisiologi | Mekanika Saluran Pencernaan (Sinu Andhi) | `ub-1-3-dosen-fisio` | 107 |
+| Dosen · Fisiologi | Absorpsi & Pengaturan Saraf-Hormon (Sinu Andhi) | `ub-1-3-dosen-absorpsi` | 83 |
+| Dosen · Fisiologi | Fisiologi Organa Accessoria (Sri Wulandari) | `ub-1-3-dosen-fisio-acc` | 88 |
+| Dosen · Histologi | Histologi Tractus Digestivus (Suyatmi) | `ub-1-3-dosen-histo-git` | 83 |
+| Dosen · Histologi | Histologi Organa Assesoria (Lies) | `ub-1-3-dosen-histo-acc` | 80 |
+| Lintas mapel (di atas tab) | Naskah UB 1.3 kakak tingkat | `ub-1-3-ub-asli` | 105 |
 | Naskah asli | Responsi Biokimia 2023 | `ub-1-3-resp-2023` | 26 |
 | Naskah asli | Responsi Biokimia 2020 | `ub-1-3-resp-2020` | 30 |
 | Naskah asli | Latsol Responsi 2022 | `ub-1-3-latsol-2022` | 16 |
 
-Total tab 1.3 = **1425 soal** di 24 bank: aslab 996 (18 bank) + dosen 429 (6 bank). Per mata kuliah (aslab + dosen):
-Anatomi 224 + 97, Biokimia 365 + 125, Fisiologi 252 + 97, Histologi 155 + 110.
-Label topik mapel diperluas: Biokimia "Lipid, karbohidrat & pencernaan", Fisiologi "Termoregulasi & faal pencernaan", Histologi "GIT & organa assesoria".
+Total tab 1.3 = **2431 soal** di 34 bank: aslab 996 (18 bank) + dosen 1330 (15 bank) + naskah UB 105. Per mata kuliah (aslab + dosen):
+Anatomi 224 + 201, Biokimia 365 + 688, Fisiologi 252 + 278, Histologi 155 + 163.
+Label topik mapel: Biokimia "Pencernaan, metabolisme makro-mikro & xenobiotik", Fisiologi "Termoregulasi, faal pencernaan & organa accessoria", Histologi "GIT & organa assesoria".
 Naskah asli/pretest dikelompokkan per mata kuliah: resp-anat, resp-anat-fix, pre-digest → Anatomi; resp-asli, azytralis, latsol, resp-2023, resp-2020, latsol-2022 → Biokimia; pre-termo/2021/2023/2018 → Fisiologi.
+
+### Perluasan materi dosen 1.3 + naskah UB 1.3 — 1 Des 2026
+User mengirim 16 topik kuliah Blok 1.3 dan meminta **±80 soal dasar per topik, campuran easy-medium-hard**. Pemetaan topik → bank:
+1 Pengantar Blok (tidak ada berkas, dilewati) · 2 Anatomi dinding abdomen–gaster → `dosen-anat` (PPTX Siti Munawaroh; dinding
+abdomen dr. Muthmainah TIDAK dikirim, hanya tercakup bank aslab) · 3 Mekanika → `dosen-fisio` · 4 Biokim pencernaan → `dosen-pencernaan`
+(berkas versi baru, md5 `623d7116…`) · 5 Histo tractus → `dosen-histo-git` · 6 Absorpsi & pengaturan saraf-hormon → `dosen-absorpsi`
+(PDF Sinu yang sama, hlm 13–23 + 85–116; sengaja tidak menduplikasi soal `dosen-fisio`) · 7 Anatomi accessoria → `dosen-anat-acc` ·
+8 Metabolisme KH → `dosen-metkh` · 9 Regulasi → `dosen-regulasi` · 10 Histo assesoria → `dosen-histo-acc` · 11 Lipid → `dosen-lipid` ·
+12 Fisiologi accessoria → `dosen-fisio-acc` · 13 Protein → `dosen-protein` · 14 Asam nukleat + porfirin → `dosen-nukleat-porfirin`
+(porfirin 49 + nukleat 34; porfirin hanya dikirim sebagai .txt, tabel porfiria tidak terbaca) · 15 Vitamin larut air/lemak + mineral →
+`dosen-vitmin` · 16 Xenobiotik → `dosen-xenobiotik`.
+- **Field `level`** (`easy|medium|hard`) di semua bank dosen 1.3 + naskah UB. Engine: select `#fLevel` (`st.level`, ikut `filteredIdx()`,
+  `scopeLabel()`, preset URL `?level=`), otomatis tersembunyi kalau bank tidak punya `level`; badge level tampil di kepala soal.
+  Bank lama yang soalnya hafalan tetap condong easy (`dosen-fisio` 63/38/6) — label diberi jujur, soal lama tidak diubah.
+- Bank lama diperluas dengan **menambah di akhir** (n lama, q, kunciIndex, kunci tidak berubah; diverifikasi skrip pembanding).
+  Dua opsi pengecoh lama diubah teksnya agar tidak jadi prefiks kunci: metkh #38 ("Kobalamin (vitamin B12)"), anat #87.
+- **Butir UB asli di bank topik:** `ubAsli:true`, `kodeUB:"UB 1.3 #n"`, rationale diawali `**[UB asli · UB 1.3 #n]**`.
+- **Naskah `ub-1-3-ub-asli`** (PEMBAHASAN UB 1.3, 105 soal, kunci = teks merah di PDF, diekstrak pymupdf warna span). Konvensi naskah asli
+  (`asliPenuh`, `kunciDari`, `kodeAsli`, `sumberKating`). 77 opsi utuh; kunci 96 pembahasan / 9 analisis. Dirender `#b13ub` di atas tab
+  (`B13.ub`), karena lintas mata kuliah. Posisi kunci di data condong ke indeks 0 karena urutan opsi sumber dipertahankan (diacak saat render).
+- **Peta bobot UB 1.3** (105 butir): Biokimia 51–55, Fisiologi 22–26, Histologi 16, Anatomi 12. Per kuliah: Mekanika Sinu 10–14, Porfirin 9,
+  Protein 8, Biokim pencernaan 7–8, Xenobiotik 8, Lipid 7, Vit-mineral 7, Fisio accessoria 7, Regulasi 5, Absorpsi 5, Metabolisme KH 4,
+  Histo tractus 9 (kuliah + asistensi), Histo assesoria 7, Asam nukleat 0.
+- **Kunci kating UB 1.3 yang dikoreksi:** #9 (lavage linea mediana tidak menembus vagina m. recti), #52 (erosi = mukosa, bukan submukosa).
+  Di bank topik juga: #46 batas inferior oropharynx = tepi atas epiglottis (slide Siti Munawaroh sendiri; "sulcus terminalis" adalah batas
+  isthmus faucium — di naskah asli kunci kating dipertahankan karena opsi yang benar tidak ada), #92 batang "bronchus dexter" → sinister.
+  Soal dengan dua opsi yang dapat dibenarkan diberi Catatan: #14 (lisin juga ketogenik murni), #40 (demilun di mukoserous & seromukous), dll.
+- **Kesalahan slide yang ditandai `**Catatan:**`** (ringkas): Protein — SGOT/SGPT disebut "produk", definisi deaminasi = transaminasi,
+  "alanin hidroksilase", PKU "albino", ATP siklus urea 1 vs 2 di CPS I. Porfirin — jembatan metin "=NH−", bilirubin terkonjugasi "non polar",
+  fototerapi "UV". Lipid — linoleat/linolenat tertukar (18:3/18:2), VLDL "dilepas sel usus", "25-dihydroxyvitamin D3". Regulasi — HMP
+  shunt "ketoacids", "glucose 1-phosphatase", glukoneogenesis "dari lemak". Vit-mineral — penglihatan = retinol (11-cis-retinal), toksisitas
+  vit A "tekanan CSS turun", GPx "butuh FAD", "burning food", besi diserap "di lambung" (konflik dengan biokim pencernaan: jejunum/duodenum).
+  Fisio accessoria — triad porta "hepatic vein", pepsinogen sebagai zimogen pankreas. Absorpsi — misel = emulsifikasi, dua set angka
+  absorpsi air. Anatomi accessoria — rumus gigi susu, VF "menghasilkan kalsium". Histo assesoria — gastrin "hormon pulau Langerhans".
+- Berkas sumber tidak disimpan di repo (sama seperti sebelumnya). Generator per bank ada di scratchpad sesi, tidak di repo.
+- **Kurikulum berubah mulai angkatan 25 (info user, 1 Des 2026):** naskah kating angkatan SEBELUM 25 memuat farmakologi, sedangkan
+  mulai angkatan 25 blok ini tidak ada farmakologi. Jadi naskah angkatan lama kurang relevan: butir farmakologinya jangan dijadikan
+  peta bobot atau soal, dan naskah angkatan 25 diprioritaskan. Naskah PEMBAHASAN UB 1.3 tampaknya angkatan 25 (mengutip materi 2025/2026).
+  Naskah responsi/pretest 1.3 yang sudah ada (2018–2023) praktis tanpa butir farmakologi, jadi tidak ada yang dibuang.
+- Berkas `notes Anatomi Organa digestivus assesoria-2024 2.pdf` yang dikirim belakangan identik (md5 `bd1cfd34…`) dengan versi "1"
+  yang sudah dipakai `dosen-anat-acc`.
+
+### `belajar-ub-1-3.html` — ringkasan materi UB 1.3 — 7 Des 2026
+Halaman statis (permintaan user: "bagian belajar UB, mode scroll + ringkasan materi, fokus yang kemungkinan muncul").
+Ditautkan dari `B13.belajar` (dua kartu `.b3guide` di atas naskah UB dalam `#b13ub`: halaman ini + scroll naskah UB).
+- 14 section, urut menurut jumlah butir naskah UB 1.3: mekanika/absorpsi 14, porfirin 9, histo GIT 9, protein 8, xenobiotik 8,
+  biokim pencernaan 8, lipid 7, vit-mineral 7, fisio accessoria 7, histo assesoria 7, anatomi 12 (sengaja di bawah: tersebar 7 sumber),
+  regulasi 5, KH 4, asam nukleat 0. Tiap section: daftar "Pernah keluar di UB 1.3" DIRENDER dari `data/ub-1-3-ub-asli.js`
+  (atribut `data-ub` = nilai `modul` dipisah `|`), lalu konsep inti (tabel, `.rv` untuk Tutup jawaban), lalu `co bad` koreksi slide.
+- Tautan scroll dibangun dari `data-links` (`id:label`, `id@modul:label` untuk subtopik, `=href:label` untuk halaman biasa) →
+  `index.html#/quiz/<id>?view=scroll&modul=..&level=*&only=*`. Angka di label tautan (mis. "(107)") ditulis tangan; perbarui kalau bank berubah.
+- Isi ditulis dari 13 berkas yang dikirim 7 Des (11 kuliah): mekanika Sinu (md5 sama dengan 12 Nov), xenobiotik .ppt, **porfirin PDF asli
+  119 hlm** (`175dba77…`; tabel porfiria, pencetus, produk heme oksigenase, ikterus kini terbaca — bank `dosen-nukleat-porfirin` BELUM
+  diperbarui dari berkas ini), lipid .ppt 2025 (tanpa nama dosen), regulasi, KH (md5 sama), vitamin larut air/lemak, mineral, asam nukleat,
+  protein, fisio accessoria, histo assesoria (md5 sama). Biokim pencernaan, histo GIT, anatomi TIDAK dikirim: section-nya hanya butir UB +
+  tautan ke panduan/bank. Bagian dari literatur diberi tag `LIT`.
+- localStorage `persiapan-ub.belajar13.v1` = `{ _tutup, done:{<sectionId>:1} }` (kunci = id section, aman disisipi section baru).
 
 ### Bank materi dosen Blok 1.3 (`ub-1-3-dosen-*`) — 12 Nov 2026
 Satu bank per berkas dosen, **masing-masing < 100 soal** (permintaan user: "dibawah 100", prioritas soal yang kalau
@@ -113,7 +189,7 @@ bank aslab 1.3: `modul` = `"<Mapel> · <grup>"`, field `grup/bahas/diskriminator
   `KULIAH_4_8_Mekanika_Saluran_Pencernaan.pdf` (116 hlm, ±50 hlm hanya gambar Guyton/Netter), `The_histology_of_Digestive_tract-lecture_note.pdf` (62),
   `Histologi_organa_assesoria_Dr._Lies_2026.pdf` (54). Tidak disimpan di repo. Dua PPT Jarot: teks ADA di shape (berbeda dengan PPT aslab
   biokim), tetapi slide 21/27/29/49 Biokimia Pencernaan teksnya di gambar → tetap render.
-- Belum ada soal UB kating 1.3, jadi tidak ada peta bobot untuk materi dosen; prioritas hanya dari isi berkas.
+- (Dulu) belum ada soal UB kating 1.3. Sejak 1 Des 2026 ada naskah PEMBAHASAN UB 1.3; peta bobotnya di bagian "Perluasan materi dosen" di atas.
 - PDF anatomi dosen kemungkinan sama dengan "PDF dosen" yang dipakai bank aslab n 95–121, tetapi md5 berkas lama tidak pernah dicatat.
   md5 berkas sesi ini: anatomi `89278d2b…`, mekanika `c432561e…`, histo tractus `2e94b336…`, histo assesoria `0016505b…`,
   metabolisme KH `24608a60…`, biokimia pencernaan `03239830…`.
@@ -516,7 +592,7 @@ Soal yang bergantung gambar diberi awalan `[Soal bergambar]`; kalau kuncinya jug
 
 ## ALUR KERJA MENGAJAR — baca ini sebelum menanggapi PPT baru
 
-User adalah mahasiswa kedokteran FK UNS. Blok berjalan per Nov 2026: **1.3** (responsi aslab + UB). Bagian ini awalnya ditulis untuk Blok 1.2;
+User adalah mahasiswa kedokteran FK UNS. Blok berjalan per Nov–Des 2026: **1.3** (responsi aslab + UB). Bagian ini awalnya ditulis untuk Blok 1.2;
 untuk 1.3 bank kating = naskah di tabel tab 1.3 di atas, dan peta bobot dibuat per mata kuliah.
 Pola kerjanya tetap dan sudah terbukti: **user kirim PPT → ajarkan per bagian → buat soal → masukkan ke repo.**
 
